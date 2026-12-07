@@ -433,26 +433,31 @@ export const ptBr = {
       ],
       evidence: [
         {
+  "label": "Testes de recuperação da outbox",
+  "href": "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+  "description": "A suíte com PostgreSQL verifica recuperação do worker, entrega duplicada e limite de tentativas."
+},
+{
           label: "Gateway Socket.io",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/src/socket.ts",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
           description:
             "Autenticação do handshake, salas de usuário, rate limits, validação de schema, autorização de conversa, persistência, entrega, digitação e tratamento de desconexão.",
         },
         {
           label: "Modelo de domínio PostgreSQL",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/prisma/schema.prisma",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/prisma/schema.prisma",
           description:
             "Modelos Prisma para identidade, sessões, feeds, relações sociais, comunidades, conversas, mensagens e notificações.",
         },
         {
           label: "Baseline de verificação",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/docs/operations/repository-baseline.md",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/operations/repository-baseline.md",
           description:
             "Comandos reproduzíveis e limites registrados de sucesso, falha e ambiente para builds, migrações, testes unitários e testes de integração.",
         },
         {
           label: "Documentação de API e runtime",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/README.md",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md",
           description:
             "Escopo do produto, endpoints HTTP, canal real-time, integrações, configuração local e comandos de teste documentados, incluindo metadados placeholder conhecidos.",
         },

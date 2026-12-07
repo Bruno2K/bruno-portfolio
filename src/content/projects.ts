@@ -302,26 +302,31 @@ export const projects: Project[] = [
     ],
     evidence: [
       {
+  "label": "Outbox recovery tests",
+  "href": "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+  "description": "The PostgreSQL suite exercises worker recovery, duplicate delivery and the retry limit."
+},
+{
         label: "Socket.io gateway",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/src/socket.ts",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
         description:
           "Handshake authentication, user rooms, rate limits, schema validation, conversation authorization, persistence, delivery, typing, and disconnect handling.",
       },
       {
         label: "PostgreSQL domain model",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/prisma/schema.prisma",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/prisma/schema.prisma",
         description:
           "Prisma models for identity, sessions, feeds, social relationships, communities, conversations, messages, and notifications.",
       },
       {
         label: "Verification baseline",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/docs/operations/repository-baseline.md",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/operations/repository-baseline.md",
         description:
           "Reproducible commands and recorded pass, failure, and environment boundaries for builds, migrations, unit tests, and integration tests.",
       },
       {
         label: "API and runtime documentation",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/README.md",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md",
         description:
           "Documented product scope, HTTP endpoints, real-time channel, integrations, local setup, and test commands, including known placeholder metadata.",
       },
