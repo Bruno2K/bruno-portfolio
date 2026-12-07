@@ -391,7 +391,8 @@ export const ptBr = {
               "Persiste identidade, sessões de refresh, relações sociais, conversas, mensagens, notificações, feeds e participação em comunidades.",
           },
         ],
-        note: "A baseline de verificação versionada registra builds de produção e suítes de integração com banco aprovados, mas também documenta erros restantes de lint na raiz e quatro testes unitários de backend falhando no commit auditado. Esses limites não são apresentados como quality gates concluídos.",
+        note:
+          "A entrega de eventos em tempo real pelo Socket.io é de melhor esforço. As notificações persistentes do chat são processadas pelo outbox no PostgreSQL.",
       },
       criticalFlows: [
         {
@@ -423,43 +424,50 @@ export const ptBr = {
           body: "O produto reúne perfis, feeds, comunidades, amizades, scraps e conversas em um único sistema social. Endpoints HTTP tratam fluxos duráveis, enquanto Socket.io fica reservado à comunicação que se beneficia de uma conexão ao vivo, sem substituir a API da aplicação por uma camada indiferenciada de eventos.",
         },
         {
-          heading: "Identidade, validação e persistência",
-          body: "O backend resolve access tokens antes de aceitar um socket, valida payloads de mensagens, verifica a participação na conversa e persiste mensagens pelos mesmos serviços backend usados pelo produto. O Prisma modela as fronteiras relacionais de usuários, sessões de refresh, conversas, notificações, feeds e comunidades no PostgreSQL.",
+          heading: "Sessão do navegador em HTTP e Socket.io",
+          body: "O navegador mantém o JWT de acesso de curta duração em memória e o usa nas requisições HTTP e no handshake do Socket.io. Um cookie HttpOnly de renovação serve de credencial para uma sessão revogável no PostgreSQL. O login inicia a conexão, a renovação atualiza as credenciais para o próximo handshake e o logout encerra a conexão.",
         },
         {
-          heading: "Verificação com limites explícitos",
-          body: "O repositório define sequências fixadas de verificação para frontend e backend, testes unitários, testes de integração com PostgreSQL descartável, checagens de migração e builds de produção. A baseline registrada também nomeia falhas não resolvidas de lint e testes unitários, distinguindo comportamento implementado de um quality gate totalmente verde.",
+          heading: "Recuperação de notificações do chat",
+          body: "Quando uma mensagem exige notificação, o backend grava a mensagem e o evento de outbox na mesma transação. Após expirar o prazo de reserva do evento, o worker pode retomá-lo e repetir o processamento até um limite definido. O processamento ocorre pelo menos uma vez, e o ID da mensagem evita duplicatas na notificação persistida.",
         },
       ],
       evidence: [
         {
-  "label": "Testes de recuperação da outbox",
-  "href": "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
-  "description": "A suíte com PostgreSQL verifica recuperação do worker, entrega duplicada e limite de tentativas."
-},
-{
           label: "Gateway Socket.io",
           href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
           description:
-            "Autenticação do handshake, salas de usuário, rate limits, validação de schema, autorização de conversa, persistência, entrega, digitação e tratamento de desconexão.",
+            "Veja a autenticação do handshake, as salas por usuário e as verificações que antecedem a gravação e a emissão da mensagem.",
         },
         {
-          label: "Modelo de domínio PostgreSQL",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/prisma/schema.prisma",
+          label: "Teste do ciclo de vida do socket",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/src/test/chat-socket.test.tsx",
           description:
-            "Modelos Prisma para identidade, sessões, feeds, relações sociais, comunidades, conversas, mensagens e notificações.",
+            "Um cliente Socket.io simulado verifica a conexão no login, a atualização das credenciais na renovação, a reconexão e o encerramento no logout.",
         },
         {
-          label: "Baseline de verificação",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/operations/repository-baseline.md",
+          label: "Testes de integração da sessão",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/sessionLifecycle.test.ts",
           description:
-            "Comandos reproduzíveis e limites registrados de sucesso, falha e ambiente para builds, migrações, testes unitários e testes de integração.",
+            "A suíte com PostgreSQL verifica o cookie de renovação, sessões revogadas e expiradas e a separação entre o cookie e as credenciais de acesso ao produto.",
         },
         {
-          label: "Documentação de API e runtime",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md",
+          label: "Arquitetura do outbox transacional",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/architecture/transactional-outbox.md",
           description:
-            "Escopo do produto, endpoints HTTP, canal real-time, integrações, configuração local e comandos de teste documentados, incluindo metadados placeholder conhecidos.",
+            "Veja como a transação, o worker e o consumidor de notificações se relacionam e quais garantias de entrega oferecem.",
+        },
+        {
+          label: "Testes de recuperação do outbox",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+          description:
+            "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
+        },
+        {
+          label: "Como executar os testes localmente",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md#-testes",
+          description:
+            "Comandos para executar os testes de frontend e preparar um PostgreSQL descartável para os testes de integração do backend.",
         },
       ],
       accent: "ink",

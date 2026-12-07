@@ -260,7 +260,7 @@ export const projects: Project[] = [
         },
       ],
       note:
-        "The checked-in verification baseline records passing production builds and database integration suites, while also documenting remaining root lint errors and four failing backend unit tests at the audited commit. Those limits are not presented as completed quality gates.",
+        "Socket.io delivers live events on a best-effort basis. Durable chat notifications are processed separately by the PostgreSQL outbox.",
     },
     criticalFlows: [
       {
@@ -292,43 +292,50 @@ export const projects: Project[] = [
         body: "The product brings profiles, feeds, communities, friendships, scraps, and conversations into one social system. HTTP endpoints handle durable workflows, while Socket.io is reserved for communication that benefits from a live connection rather than replacing the application API with an undifferentiated event layer.",
       },
       {
-        heading: "Identity, validation, and persistence",
-        body: "The backend resolves access tokens before accepting a socket, validates message payloads, checks conversation participation, and persists messages through the same backend services used by the product. Prisma models the relational boundaries for users, refresh sessions, conversations, notifications, feeds, and communities in PostgreSQL.",
+        heading: "Browser sessions across HTTP and Socket.io",
+        body: "The browser keeps its short-lived access JWT in memory and uses it for HTTP requests and the Socket.io handshake. An HttpOnly refresh cookie backs a revocable PostgreSQL session. Login starts the socket, renewal updates its credentials for the next handshake, and logout disconnects it.",
       },
       {
-        heading: "Verification with explicit limits",
-        body: "The repository defines locked frontend and backend verification sequences, unit tests, disposable-PostgreSQL integration tests, migration checks, and production builds. Its recorded baseline also names unresolved lint and unit-test failures, so the case distinguishes implemented behavior from a fully green quality gate.",
+        heading: "Recoverable chat notifications",
+        body: "When a message requires a notification, the backend writes the message and its outbox event in one transaction. The worker can reclaim the event after a lease expires and retry within a fixed limit. Processing is at least once, and replay uses the message ID to deduplicate the stored notification.",
       },
     ],
     evidence: [
       {
-  "label": "Outbox recovery tests",
-  "href": "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
-  "description": "The PostgreSQL suite exercises worker recovery, duplicate delivery and the retry limit."
-},
-{
         label: "Socket.io gateway",
         href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
         description:
-          "Handshake authentication, user rooms, rate limits, schema validation, conversation authorization, persistence, delivery, typing, and disconnect handling.",
+          "See handshake authentication, user-scoped rooms, and the checks that run before a message is persisted and emitted.",
       },
       {
-        label: "PostgreSQL domain model",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/prisma/schema.prisma",
+        label: "Socket lifecycle test",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/src/test/chat-socket.test.tsx",
         description:
-          "Prisma models for identity, sessions, feeds, social relationships, communities, conversations, messages, and notifications.",
+          "A mocked Socket.io client verifies connection on login, credential updates on renewal, reconnection, and disconnect on logout.",
       },
       {
-        label: "Verification baseline",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/operations/repository-baseline.md",
+        label: "Session integration tests",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/sessionLifecycle.test.ts",
         description:
-          "Reproducible commands and recorded pass, failure, and environment boundaries for builds, migrations, unit tests, and integration tests.",
+          "The PostgreSQL suite checks refresh-cookie handling, revoked and expired sessions, and the separation between refresh cookies and product credentials.",
       },
       {
-        label: "API and runtime documentation",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md",
+        label: "Transactional outbox design",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/architecture/transactional-outbox.md",
         description:
-          "Documented product scope, HTTP endpoints, real-time channel, integrations, local setup, and test commands, including known placeholder metadata.",
+          "See how the transaction, worker, and notification consumer fit together and what delivery guarantees they provide.",
+      },
+      {
+        label: "Outbox recovery tests",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+        description:
+          "The PostgreSQL suite exercises crash recovery, retry limits, and deduplication of stored notifications when an event is processed twice.",
+      },
+      {
+        label: "Local test setup",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md#-testes",
+        description:
+          "Commands for running frontend tests and preparing a disposable PostgreSQL instance for backend integration tests.",
       },
     ],
     accent: "ink",
