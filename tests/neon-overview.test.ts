@@ -56,7 +56,7 @@ test("Neon dossier exposes the same three integration-test references in both lo
     const group = dictionary.neonDossier.evidenceGroups[0];
     assert.ok(group);
     const items = project?.evidence?.filter((item) =>
-      group.labels.includes(item.label),
+      group.labels.some((label) => label === item.label),
     );
     assert.ok(items);
     const urls = items.map((item) => item.href);
