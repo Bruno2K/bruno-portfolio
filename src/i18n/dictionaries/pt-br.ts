@@ -465,6 +465,45 @@ export const ptBr = {
       accent: "ink",
     },
     {
+  "slug": "amber",
+  "category": "Coordenação BIM",
+  "title": "Amber",
+  "summary": "Monólito modular para coordenar entregas BIM entre organizações. É possível acompanhar um documento desde a revisão até a aprovação.",
+  "stack": "NestJS · Prisma · PostgreSQL · Next.js",
+  "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "year": "2026",
+  "role": "Engenharia de software",
+  "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
+  "sections": [
+    {
+      "heading": "Fronteira de governança",
+      "body": "A participação na organização delimita o acesso. Quem publica uma revisão não pode aprová-la. Uma exceção formal registra a decisão de governança separadamente da aprovação normal."
+    },
+    {
+      "heading": "Escopo da entrega",
+      "body": "O repositório contém o fluxo de revisões e testes de integração. A documentação situa a candidata a lançamento em ambiente local. Lançamento comercial e adoção por clientes não estão confirmados."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Testes de revisão documental",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+      "description": "Publicação, aprovação e promoção de uma revisão."
+    },
+    {
+      "label": "Testes de isolamento entre organizações",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
+      "description": "Verificação de acesso entre organizações."
+    },
+    {
+      "label": "Decisão de governança",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
+      "description": "Como o projeto registra uma exceção formal."
+    }
+  ],
+  "accent": "wash"
+},
+{
       slug: "pokedex-98-agent",
       category: "Produto com IA · Web Interativa",
       title: "Pokédex 98 Agent",
