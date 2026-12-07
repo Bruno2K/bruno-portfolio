@@ -210,6 +210,14 @@ export const en = {
     },
     evidenceGroups: [
       {
+        title: "Integration tests",
+        labels: [
+          "Concurrent checkout",
+          "Duplicate PayPal webhooks",
+          "Transactional outbox recovery",
+        ],
+      },
+      {
         title: "Architecture",
         labels: [
           "C4 architecture",

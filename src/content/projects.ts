@@ -133,6 +133,24 @@ export const projects: Project[] = [
     ],
     evidence: [
       {
+        label: "Concurrent checkout",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts",
+        description:
+          "Eight concurrent order attempts for a single listing; exactly one reservation succeeds.",
+      },
+      {
+        label: "Duplicate PayPal webhooks",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/paypal.webhook.integration.test.ts",
+        description:
+          "Concurrent duplicate capture events produce one sale. The suite also covers events arriving out of order.",
+      },
+      {
+        label: "Transactional outbox recovery",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/outbox.integration.test.ts",
+        description:
+          "The suite checks atomic writes, recovery after a worker crash, and bounded retries.",
+      },
+      {
         label: "C4 architecture",
         href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/c4.md",
         description: "Canonical deployables, API components, external boundaries, and what is explicitly not live.",

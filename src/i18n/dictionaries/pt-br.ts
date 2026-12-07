@@ -255,6 +255,24 @@ export const ptBr = {
       ],
       evidence: [
         {
+          label: "Checkout concorrente",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts",
+          description:
+            "Oito tentativas simultâneas de pedido para um único item; só uma reserva é confirmada.",
+        },
+        {
+          label: "Webhooks duplicados do PayPal",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/paypal.webhook.integration.test.ts",
+          description:
+            "Eventos de captura duplicados e concorrentes resultam em uma única venda. A suíte também cobre eventos fora de ordem.",
+        },
+        {
+          label: "Recuperação da transactional outbox",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/outbox.integration.test.ts",
+          description:
+            "A suíte verifica gravações atômicas, recuperação após falha do worker e limite de tentativas.",
+        },
+        {
           label: "Arquitetura C4",
           href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/c4.md",
           description:
@@ -733,6 +751,14 @@ export const ptBr = {
       dossierLink: "Continuar para o dossier técnico completo",
     },
     evidenceGroups: [
+      {
+        title: "Testes de integração",
+        labels: [
+          "Checkout concorrente",
+          "Webhooks duplicados do PayPal",
+          "Recuperação da transactional outbox",
+        ],
+      },
       {
         title: "Arquitetura",
         labels: [

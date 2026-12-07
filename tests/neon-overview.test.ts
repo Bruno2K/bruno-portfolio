@@ -41,3 +41,31 @@ test("header navigation has one localized contact entry point", () => {
     );
   }
 });
+
+test("Neon dossier exposes the same three integration-test references in both locales", () => {
+  const expectedSuites = [
+    "checkout.concurrency.integration.test.ts",
+    "paypal.webhook.integration.test.ts",
+    "outbox.integration.test.ts",
+  ];
+
+  const urlsByLocale = [en, ptBr].map((dictionary) => {
+    const project = dictionary.projects.find(
+      (entry) => entry.slug === "neon-arsenal-market",
+    );
+    const group = dictionary.neonDossier.evidenceGroups[0];
+    assert.ok(group);
+    const items = project?.evidence?.filter((item) =>
+      group.labels.includes(item.label),
+    );
+    assert.ok(items);
+    const urls = items.map((item) => item.href);
+    assert.deepEqual(
+      urls.map((url) => url.split("/").at(-1)),
+      expectedSuites,
+    );
+    return urls;
+  });
+
+  assert.deepEqual(urlsByLocale[0], urlsByLocale[1]);
+});
