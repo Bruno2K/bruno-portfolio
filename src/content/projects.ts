@@ -349,50 +349,67 @@ export const projects: Project[] = [
     accent: "ink",
   },
   {
-  "slug": "amber",
-  "category": "BIM coordination",
-  "title": "Amber",
-  "summary": "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
-  "stack": "NestJS · Prisma · PostgreSQL · Next.js",
-  "liveUrl": "https://github.com/Bruno2K/monolito-amber",
-  "liveLabel": "View repository",
-  "year": "2026",
-  "role": "Software engineering for documents and revisions",
-  "overview": "Project teams need to agree on which revision they can use. Amber keeps a stable document identity across revisions and separates publishing a revision from approving it.",
-  "sections": [
-    {
-      "heading": "Release a stage with an open requirement",
-      "body": "In a fictional BIM project, a drawing revision is still under review when the team needs to start the next stage. An authorized person can explicitly release that stage once a formal exception for the drawing’s approval requirement is approved. The release record shows the exception and the requirement stays visibly unmet."
-    },
-    {
-      "heading": "Keep revision approval separate",
-      "body": "Document approval still follows its own workflow. The publisher cannot approve their own revision, and access still depends on the active organization and project permissions. The person who releases the stage needs permission to do so. The requester cannot approve their own exception or use it to release the stage. Blocking every stage until all requirements are met can delay work that could proceed. A silent override would hide the gap. A recorded exception preserves the reason the stage advanced."
-    },
-    {
-      "heading": "Delivery scope",
-      "body": "The repository contains the revision workflow and integration tests. Its release-candidate work is documented as local. Commercial release and customer adoption are unverified."
-    }
-  ],
-  "evidence": [
-    {
-      "label": "Document revision tests",
-      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
-      "description": "Publication, approval and promotion of a revision."
-    },
-    {
-      "label": "Organization isolation tests",
-      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
-      "description": "Tests that access respects organization boundaries."
-    },
-    {
-      "label": "Governance decision",
-      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "The decision record explains requirement-specific exceptions and how they are recorded at release."
-    }
-  ],
-  "accent": "wash"
-},
-
+    slug: "amber",
+    category: "BIM coordination",
+    title: "Amber",
+    summary: "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
+    stack: "NestJS · Prisma · PostgreSQL · Next.js",
+    liveUrl: "https://github.com/Bruno2K/monolito-amber",
+    liveLabel: "View repository",
+    year: "2026",
+    role: "Software engineering · Documents and revisions",
+    overview:
+      "A BIM team needs to know which drawing is under review and whether the next stage can start. I worked on Amber’s document and revision workflows. Amber treats publication, approval, and stage release as separate decisions. Integration tests show that a stage can be released under an approved exception while its original requirement remains visibly unmet.",
+    sections: [
+      {
+        heading: "Publish a drawing for review",
+        body:
+          "Take a fictional project where a coordinator uploads a revised floor plan. Amber gives the drawing a stable document ID across versions and lets the coordinator publish the new revision once the file passes scanning and naming checks. The team can now review that specific revision.",
+      },
+      {
+        heading: "Approve the revision and choose the current drawing",
+        body:
+          "An authorized reviewer other than the publisher approves the revision. Making it current is a separate, version-checked action, so a stale request cannot replace the drawing the team should use. Document access is checked against the active organization and the permissions for that project.",
+      },
+      {
+        heading: "Release the stage while approval is pending",
+        body:
+          "A ready stage still needs an explicit release. Suppose this stage requires the new revision’s approval and the review is still open. Each unmet mandatory requirement needs its own active, approved exception before someone with release permission can explicitly release the stage. The requester is ineligible to approve their own exception or release the stage using it. Amber records the decision as RELEASED_WITH_EXCEPTION, links the exceptions used, and leaves the drawing’s approval requirement unmet.",
+      },
+      {
+        heading: "Keep the release decision on record",
+        body:
+          "Waiting for every approval can delay work that could go ahead. A recorded exception lets the team proceed with the pending approval still visible. If an unmet requirement loses its exception coverage through revocation or expiry, reevaluation can block the stage again while preserving the original release record. The public evidence covers integration tests and a release candidate documented in a local environment.",
+      },
+    ],
+    evidence: [
+      {
+        label: "Document revision tests",
+        href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+        description:
+          "Covers a stable document ID, publish checks, separate approval and current revision selection, and access across organization and project boundaries.",
+      },
+      {
+        label: "Organization isolation tests",
+        href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
+        description:
+          "Exercises cross-organization access denials, including forged organization switches and attempts to manage another organization’s members.",
+      },
+      {
+        label: "Stage release decision record",
+        href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
+        description:
+          "Defines explicit release, requirement-specific exceptions, separation of duties, and the release history.",
+      },
+      {
+        label: "Stage release and exception tests",
+        href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/governance-gates-exceptions.integration.test.ts",
+        description:
+          "Checks that the requirement stays unmet after release, the decision records the exception used, and revocation preserves the historical record.",
+      },
+    ],
+    accent: "wash",
+  },
   {
     slug: "precursor",
     category: "Backend · Messaging reliability",
@@ -400,28 +417,29 @@ export const projects: Project[] = [
     summary: "Backend modernization for teams handling customer conversations over WhatsApp.",
     stack: "Messaging backend · Background processing",
     year: "2026",
-    role: "Backend engineering",
-    overview: "Precursor modernizes the backend that supports operational teams handling WhatsApp conversations. WhatsApp provides the messaging channel. The reliability work focuses on preserving what operators intend to send and keeping independent background tasks moving.",
+    role: "Backend engineering · Messaging reliability",
+    overview:
+      "When a support agent sends an attachment over WhatsApp, the conversation history should reflect the same caption the backend queued to send. My backend work focused on keeping those records in sync. The backend writes them in one transaction and preserves the original caption on retry. Internal checks on a private branch verified both behaviors, including rollback when the history write failed.",
     sections: [
       {
-        heading: "Keep WhatsApp at the boundary",
+        heading: "Keep the first caption on a retry",
         body:
-          "WhatsApp and the core support workflow were coupled. The design calls for keeping channel-specific behavior at the messaging boundary and keeping conversation history in the support core. The public case describes this as a design decision. Implementation of that split is unverified here.",
+          "Imagine an agent attaches a PDF with the caption “Schedule for Thursday.” A retry of the same request arrives with “Schedule for Friday.” The backend keeps Thursday in both the conversation history and the queued record of what to send. Both records preserve the caption from the first accepted request.",
       },
       {
-        heading: "Keep the history and send intent consistent",
+        heading: "Write the history and queued send together",
         body:
-          "Keep the attachment caption in both the conversation history and the queued send intent. A retry with conflicting data preserves the first record. If writing the history fails, roll back the operation so a send intent cannot remain without its matching history entry.",
+          "The history entry and the queued send are written in one transaction. If the history write fails, both writes roll back. This keeps a failed attempt from leaving work queued without a corresponding conversation entry.",
       },
       {
-        heading: "What an operator could see",
+        heading: "Let independent background steps continue",
         body:
-          "In a fictional example, an operator attaches schedule.pdf with “Schedule for Thursday.” A retry of the same request carries “Schedule for Friday,” but the operator would still see Thursday in the history, matching the original send intent. If a background step fails, independent steps can continue. Any internal recovery must stay separate from sending another message to the contact.",
+          "If a background step fails, other steps that can run independently keep going. Internal checks on the private branch covered this behavior alongside caption preservation, conflicting retries, and rollback.",
       },
       {
-        heading: "Validation scope",
+        heading: "Keep support history in the support backend",
         body:
-          "Internal checks on a branch covered caption preservation, conflicting retries, rollback on history-write failure, and continuation of independent background steps. These branch checks establish internal behavior only. Production rollout and exactly-once delivery remain unverified.",
+          "The proposed boundary gives WhatsApp-specific behavior to the messaging layer and keeps conversation history in the support backend. That would let the team change channel integrations without redefining how support records its conversations. The branch checks above cover message records and background processing.",
       },
     ],
     accent: "wash",
