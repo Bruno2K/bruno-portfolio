@@ -330,30 +330,12 @@ export const en = {
           "Production OTLP reception, managed backup/restore, sustained production SLOs, HA, and multi-region capacity are not claimed because they were not proven.",
       },
     ],
-    glance: {
-      eyebrow: "At a glance",
-      title: "The case in under a minute.",
-      status: "Portfolio Complete · Maintenance Mode",
-      items: [
-        { label: "System", value: "Marketplace for unique inventory" },
-        {
-          label: "Core challenge",
-          value: "Prevent double-selling while payment state remains recoverable",
-        },
-        { label: "Architecture", value: "Modular monolith · PostgreSQL source of truth" },
-        {
-          label: "Engineering focus",
-          value: "Concurrency · Idempotency · Payments · Recovery · Operability",
-        },
-      ],
-      description:
-        "The functional roadmap is closed. The project is intentionally frozen as a portfolio case study; future architecture work requires a measured problem and a new engineering decision, not a larger technology stack.",
-    },
     architecture: {
       eyebrow: "Architecture",
       title: "Documented system, without decorative infrastructure.",
       description:
         "The repository's canonical documented topology is intentionally small: a Vite SPA on Vercel calls one Express API on Render, and PostgreSQL owns business truth. External providers remain outside that trust boundary.",
+      maintenance: "The feature roadmap is complete, and the project is in maintenance mode.",
       client: "Client",
       browser: "Browser",
       staticFrontend: "Static frontend. Not a security boundary.",

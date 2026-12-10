@@ -231,7 +231,7 @@ export const projects: Project[] = [
     category: "Real-time Systems · Social Platform",
     title: "Team Scrapbook",
     summary:
-      "A community social platform combining HTTP APIs with authenticated real-time messaging, validated event contracts, PostgreSQL persistence, and an inspectable verification baseline.",
+      "When someone loses their live chat connection, Team Scrapbook can still retrieve the chat notifications it has already stored.",
     stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
     liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
     liveLabel: "Open app (login required)",
@@ -240,7 +240,7 @@ export const projects: Project[] = [
     year: "2026",
     role: "Full-stack architecture & implementation",
     overview:
-      "Team Scrapbook models a social product where identity, communities, conversations, and external integrations share one backend. The engineering problem is keeping authorization and persisted state coherent while HTTP requests and long-lived Socket.io connections serve the same users. The repository remains a development project, so this case focuses on inspectable boundaries and documented verification rather than production-scale claims.",
+      "I designed and implemented Team Scrapbook across the React client and backend. In a product built around communities and conversations, members need to be able to find their chat notifications even if the live connection drops. Socket.io sends live events on a best-effort basis. A separate PostgreSQL outbox lets the backend recover pending notification work after a failure.",
     architecture: {
       heading: "HTTP and real-time boundaries",
       intro:
@@ -268,7 +268,7 @@ export const projects: Project[] = [
         },
       ],
       note:
-        "Socket.io delivers live events on a best-effort basis. Durable chat notifications are processed separately by the PostgreSQL outbox.",
+        "The outbox recovery tests below show how the worker resumes after a crash and avoids storing duplicate notifications.",
     },
     criticalFlows: [
       {
@@ -310,6 +310,12 @@ export const projects: Project[] = [
     ],
     evidence: [
       {
+        label: "Outbox recovery tests",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+        description:
+          "The PostgreSQL suite exercises crash recovery, retry limits, and deduplication of stored notifications when an event is processed twice.",
+      },
+      {
         label: "Socket.io gateway",
         href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
         description:
@@ -332,12 +338,6 @@ export const projects: Project[] = [
         href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/architecture/transactional-outbox.md",
         description:
           "See how the transaction, worker, and notification consumer fit together and what delivery guarantees they provide.",
-      },
-      {
-        label: "Outbox recovery tests",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
-        description:
-          "The PostgreSQL suite exercises crash recovery, retry limits, and deduplication of stored notifications when an event is processed twice.",
       },
       {
         label: "Local test setup",

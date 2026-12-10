@@ -361,7 +361,7 @@ export const ptBr = {
       category: "Sistemas Real-time · Plataforma Social",
       title: "Team Scrapbook",
       summary:
-        "Uma plataforma social comunitária que combina APIs HTTP com mensageria real-time autenticada, contratos de eventos validados, persistência PostgreSQL e uma baseline de verificação inspecionável.",
+        "Se alguém perde a conexão em tempo real com o chat, o Team Scrapbook ainda consegue recuperar as notificações que já gravou.",
       stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
       liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
       liveLabel: "Abrir app (requer login)",
@@ -370,7 +370,7 @@ export const ptBr = {
       year: "2026",
       role: "Arquitetura e implementação full-stack",
       overview:
-        "Team Scrapbook modela um produto social em que identidade, comunidades, conversas e integrações externas compartilham um backend. O problema de engenharia é manter autorização e estado persistido coerentes enquanto requisições HTTP e conexões Socket.io de longa duração atendem os mesmos usuários. O repositório continua sendo um projeto em desenvolvimento, por isso este case se concentra em fronteiras inspecionáveis e verificação documentada, não em alegações de escala de produção.",
+        "Projetei e implementei o Team Scrapbook, do frontend em React ao backend. Em uma plataforma de comunidades e conversas, as pessoas precisam conseguir consultar as notificações do chat mesmo se a conexão cair. O Socket.io envia eventos em tempo real conforme a conexão permite. Um outbox separado no PostgreSQL permite que o backend retome o processamento de notificações pendentes após uma falha.",
       architecture: {
         heading: "Fronteiras HTTP e real-time",
         intro:
@@ -398,7 +398,7 @@ export const ptBr = {
           },
         ],
         note:
-          "A entrega de eventos em tempo real pelo Socket.io é de melhor esforço. As notificações persistentes do chat são processadas pelo outbox no PostgreSQL.",
+          "Os testes de recuperação do outbox, na seção de evidências, mostram como o worker retoma o processamento após uma falha e evita gravar notificações duplicadas.",
       },
       criticalFlows: [
         {
@@ -440,6 +440,12 @@ export const ptBr = {
       ],
       evidence: [
         {
+          label: "Testes de recuperação do outbox",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+          description:
+            "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
+        },
+        {
           label: "Gateway Socket.io",
           href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
           description:
@@ -462,12 +468,6 @@ export const ptBr = {
           href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/architecture/transactional-outbox.md",
           description:
             "Veja como a transação, o worker e o consumidor de notificações se relacionam e quais garantias de entrega oferecem.",
-        },
-        {
-          label: "Testes de recuperação do outbox",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
-          description:
-            "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
         },
         {
           label: "Como executar os testes localmente",
@@ -987,33 +987,12 @@ export const ptBr = {
           "Recepção OTLP em produção, backup/restore gerenciado, SLOs sustentados em produção, HA e capacidade multi-region não são alegados porque não foram comprovados.",
       },
     ],
-    glance: {
-      eyebrow: "Visão rápida",
-      title: "O case em menos de um minuto.",
-      status: "Portfólio concluído · Modo de manutenção",
-      items: [
-        { label: "Sistema", value: "Marketplace de inventário único" },
-        {
-          label: "Desafio central",
-          value: "Evitar venda duplicada mantendo o estado de pagamento recuperável",
-        },
-        {
-          label: "Arquitetura",
-          value: "Monólito modular · PostgreSQL como fonte da verdade",
-        },
-        {
-          label: "Foco de engenharia",
-          value: "Concorrência · Idempotência · Pagamentos · Recuperação · Operabilidade",
-        },
-      ],
-      description:
-        "O roadmap funcional está encerrado. O projeto foi congelado intencionalmente como case de portfólio; trabalho arquitetural futuro exige um problema medido e uma nova decisão de engenharia, não uma stack maior.",
-    },
     architecture: {
       eyebrow: "Arquitetura",
       title: "Sistema documentado, sem infraestrutura decorativa.",
       description:
         "A topologia canônica documentada no repositório é intencionalmente pequena: uma SPA Vite na Vercel chama uma API Express no Render, e o PostgreSQL detém a verdade do negócio. Provedores externos permanecem fora dessa fronteira de confiança.",
+      maintenance: "O desenvolvimento de funcionalidades foi encerrado e o projeto está em manutenção.",
       client: "Cliente",
       browser: "Navegador",
       staticFrontend: "Frontend estático. Não é uma fronteira de segurança.",
