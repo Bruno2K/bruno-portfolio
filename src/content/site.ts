@@ -1,3 +1,5 @@
+import { experiencePath } from "../i18n/routing.ts";
+
 export const site = {
   name: "Bruno Ferreira",
   role: "Senior Software Engineer",
@@ -26,14 +28,14 @@ export const site = {
 
 export const nav = [
   { label: "About", href: "/#about" },
-  { label: "Focus", href: "/#experience" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Professional Experience", href: experiencePath },
+  { label: "Personal Projects", href: "/#projects" },
 ] as const;
 
 export const footerNav = [
   { label: "About", href: "/#about" },
-  { label: "Engineering Focus", href: "/#experience" },
-  { label: "Projects", href: "/projects" },
+  { label: "Professional Experience", href: experiencePath },
+  { label: "Personal Projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

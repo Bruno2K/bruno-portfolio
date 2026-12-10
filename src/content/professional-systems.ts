@@ -14,8 +14,7 @@ export const professionalSystems: ProfessionalSystem[] = [
     domain: "Manufacturing operations",
     problem:
       "A domain-rich operation needed one system to coordinate production workflows, business rules, and data across connected modules.",
-    role:
-      "Implemented the application end to end across backend APIs, relational data models, and the operational web interface.",
+    role: "Implemented the application end to end across backend APIs, relational data models, and the operational web interface.",
     approach:
       "Modeled production flows and business rules in a relational core, exposed them through APIs, and connected the frontend across application modules.",
     delivery:
@@ -23,32 +22,41 @@ export const professionalSystems: ProfessionalSystem[] = [
     evidenceBoundary:
       "Professional experience; client identity and implementation artifacts remain private.",
   },
-  {
-    title: "Omnichannel Messaging Platform",
-    domain: "Messaging & customer operations",
-    problem:
-      "A legacy customer-support platform needed channel integrations separated from central workflows so the product could evolve with clearer boundaries.",
-    role:
-      "Led the reconstruction of a legacy customer-support platform and later guided its architectural evolution with engineering teams.",
-    approach:
-      "Across those phases, the work established clearer channel boundaries, data models, and operational workflows while keeping external integrations separate from the core.",
-    delivery:
-      "The rebuilt foundation supported continued evolution across communication channels and operational workflows.",
-    evidenceBoundary:
-      "Professional experience; client identity and implementation artifacts remain private.",
-  },
-  {
-    title: "Customer Feedback Automation",
-    domain: "Operational automation",
-    problem:
-      "Manual feedback operations required repeatable data ingestion, scheduled processing, state tracking, and result consolidation across external systems.",
-    role:
-      "Designed and implemented the automation pipeline, including Python jobs, integrations, persisted states, and operational result consolidation.",
-    approach:
-      "Ingested files and data, scheduled processing jobs, persisted state transitions, and used state-aware retries to prevent duplicate processing.",
-    delivery:
-      "The system replaced a manual sequence with an automated workflow that made processing and recovery explicit.",
-    evidenceBoundary:
-      "Professional experience; client identity and implementation artifacts remain private.",
-  },
 ];
+
+export const professionalCaseIds = ["messaging-platform", "feedback-automation"] as const;
+
+type ProfessionalCase = {
+  title: string;
+  summary: string;
+  challenge: string;
+  role: string;
+  decision: string;
+  outcome: string;
+};
+
+export const professionalCases = {
+  "messaging-platform": {
+    title: "Omnichannel Messaging Platform",
+    summary:
+      "Rebuilt a Node.js customer support platform that went on to serve multiple operations.",
+    challenge:
+      "The customer support platform was already in use, but the team had only part of the legacy codebase.",
+    role: "I led the rebuild with support from a junior engineer.",
+    decision:
+      "I reworked the Node.js backend, separated routing from the core application, and chose a relational model so operations teams could query and report on queued, active, and closed conversations.",
+    outcome: "The rebuilt platform went on to support multiple operations.",
+  },
+  "feedback-automation": {
+    title: "Customer Satisfaction Survey Automation",
+    summary:
+      "Built a Python pipeline to automate survey processing and resume after failures.",
+    challenge:
+      "A customer operations team relied on manual steps to prepare and track satisfaction surveys.",
+    role: "I designed and built the Python pipeline.",
+    decision:
+      "The pipeline ingested input files, stored processing state, scheduled follow-ups, and delivered results for analysis. If a step failed, it could resume without repeating sends it had already recorded.",
+    outcome:
+      "It replaced the semi-manual workflow and was reused across other operations.",
+  },
+} satisfies Record<(typeof professionalCaseIds)[number], ProfessionalCase>;

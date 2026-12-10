@@ -1,7 +1,7 @@
 import { about } from "../../content/about.ts";
 import { experience } from "../../content/experience.ts";
 import { faq } from "../../content/faq.ts";
-import { professionalSystems } from "../../content/professional-systems.ts";
+import { professionalCases, professionalSystems } from "../../content/professional-systems.ts";
 import { projects } from "../../content/projects.ts";
 import { sideProjects } from "../../content/side-projects.ts";
 import { footerNav, nav, site, trustedBy } from "../../content/site.ts";
@@ -17,6 +17,7 @@ export const en = {
   experience,
   faq,
   professionalSystems,
+  professionalCases,
   projects,
   sideProjects,
   stackGroups,
@@ -52,7 +53,7 @@ export const en = {
       professionalSystemsIndex: "Professional Experience",
       professionalSystemsTitle: "Professional Systems & Delivery",
       professionalSystemsIntro:
-        "A selection of professional systems I implemented or helped lead. Client identities and implementation artifacts remain private; roles and technical decisions are described without overstating outcomes.",
+        "Rebuilding a customer support platform, automating satisfaction surveys, and building software for manufacturing operations.",
       businessProblem: "Business problem",
       myRole: "My role",
       technicalApproach: "Technical approach",
@@ -96,6 +97,17 @@ export const en = {
         bodyName: "Name",
         bodyEmail: "Email",
       },
+    },
+    experiencePage: {
+      title: "Professional Experience",
+      description:
+        "Two case studies on rebuilding a Node.js customer support platform and automating customer satisfaction surveys in Python.",
+      cases: "Professional case studies",
+      chronology: "Career timeline",
+      challenge: "Challenge",
+      role: "My role",
+      decision: "Technical decision",
+      outcome: "Outcome",
     },
     projectsIndex: {
       metadataTitle: "Projects",

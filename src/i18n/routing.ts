@@ -6,6 +6,7 @@ import {
   type Locale,
 } from "./config.ts";
 
+export const experiencePath = "/experience";
 export const servicesPath = "/servicos";
 
 type LanguagePreference = {

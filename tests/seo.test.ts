@@ -55,31 +55,33 @@ test("localized sitemap contains both languages and reciprocal alternates", asyn
 });
 
 test("sitemap covers every public static and dynamic route in both languages", async () => {
-  const { createLocalizedSitemap } = await import("../src/i18n/seo.ts");
+  const { default: sitemap } = await import("../src/app/sitemap.ts");
   const paths = [
     "/",
+    "/experience",
     "/projects",
     "/side-projects",
     "/contact",
     ...en.projects.map((project) => `/projects/${project.slug}`),
     ...en.sideProjects.map((project) => `/side-projects/${project.slug}`),
   ];
-  const entries = createLocalizedSitemap(paths);
+  const entries = sitemap();
 
-  assert.equal(entries.length, paths.length * 2);
+  assert.equal(entries.length, paths.length * 2 + 1);
+  assert.ok(
+    entries.some(({ url }) => url === "https://portfolio.example/pt-br/servicos"),
+  );
   for (const path of paths) {
-    assert.ok(
-      entries.some(
-        (entry) =>
-          entry.url === `https://portfolio.example/en${path === "/" ? "/" : path}`,
-      ),
-    );
-    assert.ok(
-      entries.some(
-        (entry) =>
-          entry.url === `https://portfolio.example/pt-br${path === "/" ? "/" : path}`,
-      ),
-    );
+    const enUrl = `https://portfolio.example/en${path}`;
+    const ptBrUrl = `https://portfolio.example/pt-br${path}`;
+    for (const url of [enUrl, ptBrUrl]) {
+      const entry = entries.find((candidate) => candidate.url === url);
+      assert.deepEqual(entry?.alternates?.languages, {
+        en: enUrl,
+        "pt-BR": ptBrUrl,
+        "x-default": `https://portfolio.example${path}`,
+      });
+    }
   }
 });
 

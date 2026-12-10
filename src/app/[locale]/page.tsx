@@ -32,6 +32,8 @@ export default async function HomePage({
       <About about={dictionary.about} />
       <SelectedWork locale={locale} projects={dictionary.projects} copy={dictionary.ui} />
       <ProfessionalSystems
+        locale={locale}
+        cases={dictionary.professionalCases}
         systems={dictionary.professionalSystems}
         copy={dictionary.ui.home}
       />

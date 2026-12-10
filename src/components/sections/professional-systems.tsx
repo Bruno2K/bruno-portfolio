@@ -1,12 +1,20 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { professionalCaseIds } from "@/content/professional-systems";
+import type { Locale } from "@/i18n/config";
+import { experiencePath, localizePath } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n/types";
 
 export function ProfessionalSystems({
+  locale,
   systems,
+  cases,
   copy,
 }: {
+  locale: Locale;
+  cases: Dictionary["professionalCases"];
   systems: Dictionary["professionalSystems"];
   copy: Dictionary["ui"]["home"];
 }) {
@@ -18,10 +26,29 @@ export function ProfessionalSystems({
             index={copy.professionalSystemsIndex}
             title={copy.professionalSystemsTitle}
           />
-          <p className="text-lead mt-6 max-w-[68ch]">
-            {copy.professionalSystemsIntro}
-          </p>
-          <div className="mid:grid-cols-2 wide:grid-cols-3 mt-12 grid gap-6">
+          <p className="text-lead mt-6 max-w-[68ch]">{copy.professionalSystemsIntro}</p>
+          <div className="mid:grid-cols-2 mt-12 grid gap-6">
+            {professionalCaseIds.map((id) => {
+              const { title, summary } = cases[id];
+              return (
+                <article
+                  key={id}
+                  className="border-line rounded-[var(--radius-card)] border p-6"
+                >
+                  <h3 className="text-h4">
+                    <Link
+                      href={localizePath(locale, `${experiencePath}#${id}`)}
+                      className="inline-flex min-h-6 items-center underline underline-offset-4"
+                    >
+                      {title}
+                    </Link>
+                  </h3>
+                  <p className="text-body mt-3">{summary}</p>
+                </article>
+              );
+            })}
+          </div>
+          <div className="mt-6 grid gap-6">
             {systems.map((system) => (
               <article
                 key={system.title}
@@ -29,7 +56,7 @@ export function ProfessionalSystems({
               >
                 <p className="text-eyebrow">{system.domain}</p>
                 <h3 className="text-h4 mt-4">{system.title}</h3>
-                <dl className="mt-8 flex flex-1 flex-col gap-6">
+                <dl className="mid:grid-cols-2 mt-8 grid gap-6">
                   <div>
                     <dt className="text-eyebrow">{copy.businessProblem}</dt>
                     <dd className="text-body mt-2 text-[15px]">{system.problem}</dd>
