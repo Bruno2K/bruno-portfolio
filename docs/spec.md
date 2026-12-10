@@ -120,7 +120,7 @@ Source of truth: CSS custom properties on `:root`, mapped into Tailwind theme.
 --color-surface: #ffffff;
 --color-ink: #111111;
 --color-ink-deep: #0e0e0e;
---color-muted: #777777;
+--color-muted: #5e5e5e;
 --color-muted-2: #9a9a9a;
 --color-line: #ececec;
 --color-wash: #f5f5f5;
@@ -200,7 +200,7 @@ Requirements:
 
 - All clickable elements are `<a>` or `<button>`, not `<div onClick>`.
 - Focus: 2px accent outline, offset 2–3px, visible on keyboard only (`:focus-visible`).
-- Nav links: color `#777` → `#111` in 300ms `--ease-standard`.
+- Nav links: color `#5e5e5e` → `#111` in 300ms `--ease-standard`.
 - Primary button: filled ink or accent pill, hover darkens without changing box size. Radius 999px.
 - Secondary button: transparent / outlined pill, same padding as primary.
 - Project card hover: image scales ≤1.04 inside `overflow: hidden`; optional overlay opacity change; **no** width/height/margin change.
@@ -223,7 +223,7 @@ Implement with CSS first. Add a client component only for intersection observe /
 
 - Semantic landmarks: header, nav, main, footer.
 - Heading order: one H1 per page; section titles H2; card titles H3; role titles H4.
-- Color contrast: ink on canvas and muted `#777` on `#fafafa` must remain AA for body-sized text. If a muted size fails, darken to `#5e5e5e` and record the deviation.
+- Color contrast: ink on canvas and muted text on canvas and wash must remain AA for body-sized text. The muted token uses `#5e5e5e` for 6.21:1 on canvas and 5.95:1 on wash.
 - Images / placeholders: meaningful `alt` (empty alt only for decorative ticker logos).
 - Form labels are visible, not placeholder-only.
 - Target size ≥ 24px (pill buttons exceed this).
