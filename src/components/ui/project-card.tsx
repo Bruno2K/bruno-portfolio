@@ -52,9 +52,11 @@ export function ProjectCard({
         <p className="text-body max-w-[46ch]">{project.summary}</p>
         <p className="text-ink text-[14px] font-medium">{project.stack}</p>
         <div className="mt-2 flex flex-wrap gap-3">
-          <Button href={project.liveUrl} variant="secondary" external>
-            {copy.explore}
-          </Button>
+          {project.liveUrl ? (
+            <Button href={project.liveUrl} variant="secondary" external>
+              {copy.explore}
+            </Button>
+          ) : null}
           <Button href={`/${locale}/projects/${project.slug}`} variant="ghost">
             {copy.readStory}
           </Button>

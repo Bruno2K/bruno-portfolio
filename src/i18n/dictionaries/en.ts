@@ -48,6 +48,7 @@ export const en = {
       trustedByAccessible: "Technologies and practices",
       selectedWorkIndex: "(02) Engineering Case Studies",
       selectedWorkTitle: "Systems, trade-offs, and evidence you can inspect.",
+      viewAllCaseStudies: "View all case studies",
       professionalSystemsIndex: "Professional Experience",
       professionalSystemsTitle: "Professional Systems & Delivery",
       professionalSystemsIntro:
@@ -209,6 +210,14 @@ export const en = {
       dossierLink: "Continue to the full technical dossier",
     },
     evidenceGroups: [
+      {
+        title: "Integration tests",
+        labels: [
+          "Concurrent checkout",
+          "Duplicate PayPal webhooks",
+          "Transactional outbox recovery",
+        ],
+      },
       {
         title: "Architecture",
         labels: [

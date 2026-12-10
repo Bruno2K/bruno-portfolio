@@ -6,6 +6,8 @@ import {
   type Locale,
 } from "./config.ts";
 
+export const servicesPath = "/servicos";
+
 type LanguagePreference = {
   language: string;
   quality: number;
@@ -103,6 +105,18 @@ export function localizePath(locale: Locale, path: string): string {
   const fragment = hash ? `#${hash}` : "";
 
   return `${localizedPathname}${query}${fragment}`;
+}
+
+export function getLanguageSwitchPath(locale: Locale, currentLocation: string): string {
+  // Services is available only in Portuguese. Its query and fragment belong to that page.
+  if (
+    locale === "en" &&
+    currentLocation.split(/[?#]/, 1)[0] === `/pt-br${servicesPath}`
+  ) {
+    return "/en";
+  }
+
+  return localizePath(locale, currentLocation);
 }
 
 export function serializeLocaleCookie(locale: Locale, secure: boolean): string {

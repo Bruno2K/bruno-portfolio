@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
 import { ProjectCard } from "@/components/ui/project-card";
+import { getCaseStudies } from "@/content/projects";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { createLocalizedPageMetadata } from "@/lib/metadata";
@@ -27,10 +28,7 @@ export default async function ProjectsPage({ params }: ProjectsPageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dictionary = getDictionary(locale);
-  const featuredProjects = dictionary.projects.filter(
-    (project) =>
-      project.slug === "neon-arsenal-market" || project.slug === "team-scrapbook",
-  );
+  const caseStudies = getCaseStudies(dictionary.projects);
 
   return (
     <main id="main" className="section-block">
@@ -40,7 +38,7 @@ export default async function ProjectsPage({ params }: ProjectsPageProps) {
           {dictionary.ui.projectsIndex.title}
         </h1>
         <div className="mid:grid-cols-2 mid:gap-8 mt-16 grid gap-16">
-          {featuredProjects.map((project) => (
+          {caseStudies.map((project) => (
             <ProjectCard
               key={project.slug}
               project={project}

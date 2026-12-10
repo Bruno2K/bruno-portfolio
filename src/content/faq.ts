@@ -25,8 +25,8 @@ export const faq: FaqItem[] = [
       "As an implementation and review accelerator. Agents can write, investigate, test, and challenge ideas, but requirements, architecture, trade-offs, verification, and final acceptance remain human-owned.",
   },
   {
-    question: "Which project should I inspect first?",
+    question: "Which case study should I start with?",
     answer:
-      "Start with Neon Arsenal for backend correctness, payments, failure recovery, observability, and performance evidence. Team Scrapbook shows real-time and integration breadth; Pokédex 98 Agent shows product-oriented AI integration.",
+      "Choose Neon Arsenal for test evidence on concurrent transactions, duplicate payment webhooks, and failure recovery. Choose Team Scrapbook for real-time messaging and notification delivery. Choose Amber for governance, including document approvals and formal exceptions.",
   },
 ];

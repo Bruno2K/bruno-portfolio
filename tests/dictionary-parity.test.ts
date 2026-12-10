@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { getCaseStudies, getNextProject } from "../src/content/projects.ts";
 import { en } from "../src/i18n/dictionaries/en.ts";
 import { ptBr } from "../src/i18n/dictionaries/pt-br.ts";
+import type { Dictionary } from "../src/i18n/types.ts";
 
 function assertParity(left: unknown, right: unknown, path = "dictionary") {
   if (typeof left === "string") {
@@ -62,4 +64,29 @@ test("confirmed preview and external evidence URLs are unchanged across locales"
     en.sideProjects.map((project) => project.href),
   );
   assert.deepEqual(ptBr.site.social, en.site.social);
+});
+
+test("case studies have the same index and next links in both locales", () => {
+  const slugs = ["neon-arsenal-market", "team-scrapbook", "amber", "precursor"];
+  const dictionaries: Dictionary[] = [en, ptBr];
+  for (const { projects } of dictionaries) {
+    const caseStudies = getCaseStudies([...projects].reverse());
+    assert.deepEqual(
+      caseStudies.map((project) => project.slug),
+      slugs,
+    );
+    const precursor = caseStudies.find((project) => project.slug === "precursor");
+    assert.ok(precursor);
+    assert.equal(precursor.liveUrl, undefined);
+    assert.equal(precursor.evidence, undefined);
+    for (const [index, slug] of slugs.entries()) {
+      assert.equal(
+        getNextProject(slug, projects)?.slug,
+        slugs[(index + 1) % slugs.length],
+      );
+    }
+    for (const project of projects.filter((project) => !slugs.includes(project.slug))) {
+      assert.equal(getNextProject(project.slug, projects), undefined);
+    }
+  }
 });

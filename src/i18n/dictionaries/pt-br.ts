@@ -55,8 +55,8 @@ export const ptBr = {
     heading:
       "Engenharia de software end to end fundamentada no contexto de negócio, em sistemas backend e em entregas confiáveis.",
     paragraphs: [
-      "Comecei minha carreira em engenharia de software em 2017, construindo sistemas de negócio entre frontend, backend, bancos de dados e integrações. Depois avancei para arquitetura de sistemas e liderança de engenharia, coordenando três equipes com até 15 desenvolvedores e gerenciando diretamente seus tech leads, sem deixar de participar da descoberta de produto e das decisões técnicas.",
-      "Meu trabalho mais forte conecta restrições de negócio ao desenho técnico: modernização de fluxos legados de mensageria, construção de pipelines de automação, evolução de modelos de dados e entrega de software operacional end to end. Hoje me concentro em engenharia de software hands-on e uso desenvolvimento assistido por IA para acelerar a implementação, mantendo a responsabilidade por revisão, testes e julgamento arquitetural.",
+      "Comecei minha carreira em engenharia de software em 2017, construindo sistemas de negócio entre frontend, backend, bancos de dados e integrações. Depois avancei para arquitetura de sistemas e liderança de engenharia, coordenando três equipes e gerenciando diretamente seus tech leads, sem deixar de participar da descoberta de produto e das decisões técnicas.",
+      "Meu trabalho mais forte conecta restrições de negócio ao desenho técnico: modernização de fluxos legados de mensageria, construção de pipelines de automação, evolução de modelos de dados e entrega de software operacional end to end. Hoje atuo diretamente na entrega e manutenção de software e uso desenvolvimento assistido por IA para acelerar a implementação, mantendo a responsabilidade por revisão, testes e julgamento arquitetural.",
     ],
     stats: [
       { value: "Desde 2017", label: "Engenharia de software" },
@@ -67,23 +67,23 @@ export const ptBr = {
   },
   experience: [
     {
-      period: "2024 — PRESENTE",
+      period: "Fase atual",
       title: "Engenharia de Software Hands-on e Manutenção de Sistemas",
       context: "Engenharia de Software no Setor Privado",
       summary:
-        "Após uma reestruturação organizacional, retornei à entrega técnica individual, mantendo sistemas de negócio existentes e construindo projetos independentes. O trabalho atual enfatiza implementação end to end, confiabilidade de backend, integrações e desenvolvimento disciplinado assistido por IA, com revisão e testes mantidos como responsabilidades de engenharia.",
+        "Atuo diretamente na entrega de ponta a ponta e na manutenção de sistemas de negócio e desenvolvo projetos independentes. Meu foco é a confiabilidade de backend e as integrações, com revisão e testes como parte do desenvolvimento assistido por IA.",
       focus: "Implementação · Manutenção · Confiabilidade · Assistido por IA",
     },
     {
-      period: "2019 — 2024",
+      period: "Fase de liderança",
       title: "Liderança de Engenharia e Arquitetura",
       context: "Engenharia de Software no Setor Privado",
       summary:
-        "Avancei para arquitetura de sistemas e liderança de desenvolvimento, coordenando três equipes com até 15 desenvolvedores e gerenciando diretamente seus tech leads. Trabalhei com stakeholders da descoberta à entrega e contribuí para contratação, mentoria, planejamento, estimativas e negociação de escopo, permanecendo hands-on em sistemas e integrações selecionados.",
+        "Avancei para arquitetura de sistemas e liderança de desenvolvimento, coordenando três equipes e gerenciando diretamente seus tech leads. Trabalhei com stakeholders da descoberta à entrega e contribuí para contratação, mentoria, planejamento, estimativas e negociação de escopo, permanecendo hands-on em sistemas e integrações selecionados.",
       focus: "Arquitetura · Descoberta · Liderança de Equipes · Entrega",
     },
     {
-      period: "2017 — 2019",
+      period: "Início da carreira · 2017",
       title: "Engenharia Full-stack",
       context: "Engenharia de Software no Setor Privado",
       summary:
@@ -113,9 +113,9 @@ export const ptBr = {
         "Como acelerador de implementação e revisão. Agentes podem escrever, investigar, testar e questionar ideias, mas requisitos, arquitetura, trade-offs, verificação e aceite final continuam sob responsabilidade humana.",
     },
     {
-      question: "Qual projeto devo avaliar primeiro?",
+      question: "Por qual estudo de caso devo começar?",
       answer:
-        "Comece pelo Neon Arsenal para correção de backend, pagamentos, recuperação de falhas, observabilidade e evidências de performance. O Team Scrapbook mostra amplitude em real-time e integrações; o Pokédex 98 Agent mostra integração de IA orientada a produto.",
+        "Veja o Neon Arsenal para evidências de testes de transações concorrentes, webhooks de pagamento duplicados e recuperação de falhas. Veja o Team Scrapbook para mensageria em tempo real e entrega de notificações. Veja o Amber para governança, incluindo aprovações de documentos e exceções formais.",
     },
   ],
   professionalSystems: [
@@ -255,6 +255,24 @@ export const ptBr = {
       ],
       evidence: [
         {
+          label: "Checkout concorrente",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts",
+          description:
+            "Oito tentativas simultâneas de pedido para um único item; só uma reserva é confirmada.",
+        },
+        {
+          label: "Webhooks duplicados do PayPal",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/paypal.webhook.integration.test.ts",
+          description:
+            "Eventos de captura duplicados e concorrentes resultam em uma única venda. A suíte também cobre eventos fora de ordem.",
+        },
+        {
+          label: "Recuperação da transactional outbox",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/outbox.integration.test.ts",
+          description:
+            "A suíte verifica gravações atômicas, recuperação após falha do worker e limite de tentativas.",
+        },
+        {
           label: "Arquitetura C4",
           href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/c4.md",
           description:
@@ -373,7 +391,8 @@ export const ptBr = {
               "Persiste identidade, sessões de refresh, relações sociais, conversas, mensagens, notificações, feeds e participação em comunidades.",
           },
         ],
-        note: "A baseline de verificação versionada registra builds de produção e suítes de integração com banco aprovados, mas também documenta erros restantes de lint na raiz e quatro testes unitários de backend falhando no commit auditado. Esses limites não são apresentados como quality gates concluídos.",
+        note:
+          "A entrega de eventos em tempo real pelo Socket.io é de melhor esforço. As notificações persistentes do chat são processadas pelo outbox no PostgreSQL.",
       },
       criticalFlows: [
         {
@@ -405,41 +424,126 @@ export const ptBr = {
           body: "O produto reúne perfis, feeds, comunidades, amizades, scraps e conversas em um único sistema social. Endpoints HTTP tratam fluxos duráveis, enquanto Socket.io fica reservado à comunicação que se beneficia de uma conexão ao vivo, sem substituir a API da aplicação por uma camada indiferenciada de eventos.",
         },
         {
-          heading: "Identidade, validação e persistência",
-          body: "O backend resolve access tokens antes de aceitar um socket, valida payloads de mensagens, verifica a participação na conversa e persiste mensagens pelos mesmos serviços backend usados pelo produto. O Prisma modela as fronteiras relacionais de usuários, sessões de refresh, conversas, notificações, feeds e comunidades no PostgreSQL.",
+          heading: "Sessão do navegador em HTTP e Socket.io",
+          body: "O navegador mantém o JWT de acesso de curta duração em memória e o usa nas requisições HTTP e no handshake do Socket.io. Um cookie HttpOnly de renovação serve de credencial para uma sessão revogável no PostgreSQL. O login inicia a conexão, a renovação atualiza as credenciais para o próximo handshake e o logout encerra a conexão.",
         },
         {
-          heading: "Verificação com limites explícitos",
-          body: "O repositório define sequências fixadas de verificação para frontend e backend, testes unitários, testes de integração com PostgreSQL descartável, checagens de migração e builds de produção. A baseline registrada também nomeia falhas não resolvidas de lint e testes unitários, distinguindo comportamento implementado de um quality gate totalmente verde.",
+          heading: "Recuperação de notificações do chat",
+          body: "Quando uma mensagem exige notificação, o backend grava a mensagem e o evento de outbox na mesma transação. Após expirar o prazo de reserva do evento, o worker pode retomá-lo e repetir o processamento até um limite definido. O processamento ocorre pelo menos uma vez, e o ID da mensagem evita duplicatas na notificação persistida.",
         },
       ],
       evidence: [
         {
           label: "Gateway Socket.io",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/src/socket.ts",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
           description:
-            "Autenticação do handshake, salas de usuário, rate limits, validação de schema, autorização de conversa, persistência, entrega, digitação e tratamento de desconexão.",
+            "Veja a autenticação do handshake, as salas por usuário e as verificações que antecedem a gravação e a emissão da mensagem.",
         },
         {
-          label: "Modelo de domínio PostgreSQL",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/prisma/schema.prisma",
+          label: "Teste do ciclo de vida do socket",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/src/test/chat-socket.test.tsx",
           description:
-            "Modelos Prisma para identidade, sessões, feeds, relações sociais, comunidades, conversas, mensagens e notificações.",
+            "Um cliente Socket.io simulado verifica a conexão no login, a atualização das credenciais na renovação, a reconexão e o encerramento no logout.",
         },
         {
-          label: "Baseline de verificação",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/docs/operations/repository-baseline.md",
+          label: "Testes de integração da sessão",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/sessionLifecycle.test.ts",
           description:
-            "Comandos reproduzíveis e limites registrados de sucesso, falha e ambiente para builds, migrações, testes unitários e testes de integração.",
+            "A suíte com PostgreSQL verifica o cookie de renovação, sessões revogadas e expiradas e a separação entre o cookie e as credenciais de acesso ao produto.",
         },
         {
-          label: "Documentação de API e runtime",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/main/README.md",
+          label: "Arquitetura do outbox transacional",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/architecture/transactional-outbox.md",
           description:
-            "Escopo do produto, endpoints HTTP, canal real-time, integrações, configuração local e comandos de teste documentados, incluindo metadados placeholder conhecidos.",
+            "Veja como a transação, o worker e o consumidor de notificações se relacionam e quais garantias de entrega oferecem.",
+        },
+        {
+          label: "Testes de recuperação do outbox",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+          description:
+            "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
+        },
+        {
+          label: "Como executar os testes localmente",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md#-testes",
+          description:
+            "Comandos para executar os testes de frontend e preparar um PostgreSQL descartável para os testes de integração do backend.",
         },
       ],
       accent: "ink",
+    },
+    {
+  "slug": "amber",
+  "category": "Coordenação BIM",
+  "title": "Amber",
+  "summary": "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
+  "stack": "NestJS · Prisma · PostgreSQL · Next.js",
+  "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "year": "2026",
+  "role": "Engenharia de software em documentos e revisões",
+  "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
+  "sections": [
+    {
+      "heading": "Fronteira de governança",
+      "body": "O acesso aos documentos depende da organização ativa e das permissões do usuário no projeto. Quem publica uma revisão não pode aprová-la. Uma exceção formal aprovada permite liberar uma etapa do projeto mantendo visível o requisito pendente. A aprovação documental segue seu próprio fluxo de revisão."
+    },
+    {
+      "heading": "Escopo da entrega",
+      "body": "O repositório contém o fluxo de revisões e testes de integração. A documentação situa a candidata a lançamento em ambiente local. Lançamento comercial e adoção por clientes não estão confirmados."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Testes de revisão documental",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+      "description": "Publicação, aprovação e promoção de uma revisão."
+    },
+    {
+      "label": "Testes de isolamento entre organizações",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
+      "description": "Testes que verificam se o acesso respeita os limites de cada organização."
+    },
+    {
+      "label": "Decisão de governança",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
+      "description": "Como uma exceção aprovada permite liberar uma etapa com um requisito ainda pendente e visível."
+    }
+  ],
+  "accent": "wash"
+},
+
+    {
+      slug: "precursor",
+      category: "Backend · Confiabilidade de mensagens",
+      title: "Precursor",
+      summary: "Modernização do backend de atendimento por WhatsApp para equipes operacionais.",
+      stack: "Backend de mensageria · Processamento em segundo plano",
+      year: "2026",
+      role: "Engenharia de backend",
+      overview: "O Precursor moderniza o backend usado por equipes operacionais no atendimento por WhatsApp. O WhatsApp é o canal de mensageria. O trabalho de confiabilidade preserva o que os atendentes pretendem enviar e permite que tarefas independentes prossigam em segundo plano.",
+      sections: [
+        {
+          heading: "Manter o conteúdo da mensagem consistente",
+          body:
+            "A legenda de um anexo fica no registro da conversa e na intenção de envio enfileirada. Quando uma nova tentativa traz dados conflitantes, o backend preserva o conteúdo da solicitação original.",
+        },
+        {
+          heading: "Isolar falhas no processamento em segundo plano",
+          body:
+            "Cada etapa independente tem a oportunidade de rodar mesmo quando uma etapa anterior falha.",
+        },
+        {
+          heading: "Exemplo ilustrativo com dados fictícios",
+          body:
+            "Um atendente anexa agenda.pdf com a legenda “Agenda de quinta-feira”. Uma nova tentativa envia “Agenda de sexta-feira” para a mesma solicitação. A legenda original de quinta-feira permanece no registro da conversa e na intenção de envio.",
+        },
+        {
+          heading: "Escopo da validação",
+          body:
+            "Testes internos verificaram a preservação da legenda, as novas tentativas com dados conflitantes e o isolamento entre etapas em segundo plano. A verificação automatizada passou em uma branch que aguarda integração à principal.",
+        },
+      ],
+      accent: "wash",
     },
     {
       slug: "pokedex-98-agent",
@@ -517,7 +621,7 @@ export const ptBr = {
     { label: "Dados e Consistência", items: ["PostgreSQL", "Prisma", "Redis"] },
     { label: "Sistemas Distribuídos", items: ["Mensageria", "Caching", "Idempotência"] },
     {
-      label: "Engenharia de Produção",
+      label: "Entrega e Operações",
       items: ["Linux", "Docker", "GitHub Actions", "OpenAPI", "k6"],
     },
   ],
@@ -571,6 +675,7 @@ export const ptBr = {
       trustedByAccessible: "Tecnologias e práticas",
       selectedWorkIndex: "(02) Cases de Engenharia",
       selectedWorkTitle: "Sistemas, trade-offs e evidências que você pode inspecionar.",
+      viewAllCaseStudies: "Ver todos os estudos de caso",
       professionalSystemsIndex: "Experiência Profissional",
       professionalSystemsTitle: "Sistemas Profissionais e Entrega",
       professionalSystemsIntro:
@@ -733,6 +838,14 @@ export const ptBr = {
       dossierLink: "Continuar para o dossier técnico completo",
     },
     evidenceGroups: [
+      {
+        title: "Testes de integração",
+        labels: [
+          "Checkout concorrente",
+          "Webhooks duplicados do PayPal",
+          "Recuperação da transactional outbox",
+        ],
+      },
       {
         title: "Arquitetura",
         labels: [

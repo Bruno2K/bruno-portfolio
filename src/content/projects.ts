@@ -15,7 +15,7 @@ export type Project = {
   title: string;
   summary: string;
   stack: string;
-  liveUrl: string;
+  liveUrl?: string;
   year: string;
   role: string;
   overview: string;
@@ -133,6 +133,24 @@ export const projects: Project[] = [
     ],
     evidence: [
       {
+        label: "Concurrent checkout",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts",
+        description:
+          "Eight concurrent order attempts for a single listing; exactly one reservation succeeds.",
+      },
+      {
+        label: "Duplicate PayPal webhooks",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/paypal.webhook.integration.test.ts",
+        description:
+          "Concurrent duplicate capture events produce one sale. The suite also covers events arriving out of order.",
+      },
+      {
+        label: "Transactional outbox recovery",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/outbox.integration.test.ts",
+        description:
+          "The suite checks atomic writes, recovery after a worker crash, and bounded retries.",
+      },
+      {
         label: "C4 architecture",
         href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/c4.md",
         description: "Canonical deployables, API components, external boundaries, and what is explicitly not live.",
@@ -242,7 +260,7 @@ export const projects: Project[] = [
         },
       ],
       note:
-        "The checked-in verification baseline records passing production builds and database integration suites, while also documenting remaining root lint errors and four failing backend unit tests at the audited commit. Those limits are not presented as completed quality gates.",
+        "Socket.io delivers live events on a best-effort basis. Durable chat notifications are processed separately by the PostgreSQL outbox.",
     },
     criticalFlows: [
       {
@@ -274,41 +292,126 @@ export const projects: Project[] = [
         body: "The product brings profiles, feeds, communities, friendships, scraps, and conversations into one social system. HTTP endpoints handle durable workflows, while Socket.io is reserved for communication that benefits from a live connection rather than replacing the application API with an undifferentiated event layer.",
       },
       {
-        heading: "Identity, validation, and persistence",
-        body: "The backend resolves access tokens before accepting a socket, validates message payloads, checks conversation participation, and persists messages through the same backend services used by the product. Prisma models the relational boundaries for users, refresh sessions, conversations, notifications, feeds, and communities in PostgreSQL.",
+        heading: "Browser sessions across HTTP and Socket.io",
+        body: "The browser keeps its short-lived access JWT in memory and uses it for HTTP requests and the Socket.io handshake. An HttpOnly refresh cookie backs a revocable PostgreSQL session. Login starts the socket, renewal updates its credentials for the next handshake, and logout disconnects it.",
       },
       {
-        heading: "Verification with explicit limits",
-        body: "The repository defines locked frontend and backend verification sequences, unit tests, disposable-PostgreSQL integration tests, migration checks, and production builds. Its recorded baseline also names unresolved lint and unit-test failures, so the case distinguishes implemented behavior from a fully green quality gate.",
+        heading: "Recoverable chat notifications",
+        body: "When a message requires a notification, the backend writes the message and its outbox event in one transaction. The worker can reclaim the event after a lease expires and retry within a fixed limit. Processing is at least once, and replay uses the message ID to deduplicate the stored notification.",
       },
     ],
     evidence: [
       {
         label: "Socket.io gateway",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/src/socket.ts",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
         description:
-          "Handshake authentication, user rooms, rate limits, schema validation, conversation authorization, persistence, delivery, typing, and disconnect handling.",
+          "See handshake authentication, user-scoped rooms, and the checks that run before a message is persisted and emitted.",
       },
       {
-        label: "PostgreSQL domain model",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/backend/prisma/schema.prisma",
+        label: "Socket lifecycle test",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/src/test/chat-socket.test.tsx",
         description:
-          "Prisma models for identity, sessions, feeds, social relationships, communities, conversations, messages, and notifications.",
+          "A mocked Socket.io client verifies connection on login, credential updates on renewal, reconnection, and disconnect on logout.",
       },
       {
-        label: "Verification baseline",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/docs/operations/repository-baseline.md",
+        label: "Session integration tests",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/sessionLifecycle.test.ts",
         description:
-          "Reproducible commands and recorded pass, failure, and environment boundaries for builds, migrations, unit tests, and integration tests.",
+          "The PostgreSQL suite checks refresh-cookie handling, revoked and expired sessions, and the separation between refresh cookies and product credentials.",
       },
       {
-        label: "API and runtime documentation",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/main/README.md",
+        label: "Transactional outbox design",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/docs/architecture/transactional-outbox.md",
         description:
-          "Documented product scope, HTTP endpoints, real-time channel, integrations, local setup, and test commands, including known placeholder metadata.",
+          "See how the transaction, worker, and notification consumer fit together and what delivery guarantees they provide.",
+      },
+      {
+        label: "Outbox recovery tests",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+        description:
+          "The PostgreSQL suite exercises crash recovery, retry limits, and deduplication of stored notifications when an event is processed twice.",
+      },
+      {
+        label: "Local test setup",
+        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md#-testes",
+        description:
+          "Commands for running frontend tests and preparing a disposable PostgreSQL instance for backend integration tests.",
       },
     ],
     accent: "ink",
+  },
+  {
+  "slug": "amber",
+  "category": "BIM coordination",
+  "title": "Amber",
+  "summary": "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
+  "stack": "NestJS · Prisma · PostgreSQL · Next.js",
+  "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "year": "2026",
+  "role": "Software engineering for documents and revisions",
+  "overview": "Project teams need to agree on which revision they can use. Amber keeps a stable document identity across revisions and separates publishing a revision from approving it.",
+  "sections": [
+    {
+      "heading": "Governance boundary",
+      "body": "Document access depends on the active organization and the user’s permissions in the project. A publisher cannot approve their own revision. An approved formal exception allows a project stage to be released while the unmet requirement remains visible. Document approval follows its own revision workflow."
+    },
+    {
+      "heading": "Delivery scope",
+      "body": "The repository contains the revision workflow and integration tests. Its release-candidate work is documented as local. Commercial release and customer adoption are unverified."
+    }
+  ],
+  "evidence": [
+    {
+      "label": "Document revision tests",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+      "description": "Publication, approval and promotion of a revision."
+    },
+    {
+      "label": "Organization isolation tests",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
+      "description": "Tests that access respects organization boundaries."
+    },
+    {
+      "label": "Governance decision",
+      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
+      "description": "How an approved exception allows a stage to be released with an unmet requirement still visible."
+    }
+  ],
+  "accent": "wash"
+},
+
+  {
+    slug: "precursor",
+    category: "Backend · Messaging reliability",
+    title: "Precursor",
+    summary: "Backend modernization for teams handling customer conversations over WhatsApp.",
+    stack: "Messaging backend · Background processing",
+    year: "2026",
+    role: "Backend engineering",
+    overview: "Precursor modernizes the backend that supports operational teams handling WhatsApp conversations. WhatsApp provides the messaging channel. The reliability work focuses on preserving what operators intend to send and keeping independent background tasks moving.",
+    sections: [
+      {
+        heading: "Keep message content consistent",
+        body:
+          "An attachment caption belongs in both the conversation record and the queued send intent. When a request is retried with conflicting data, the backend preserves the content from the original request.",
+      },
+      {
+        heading: "Isolate failures in background processing",
+        body:
+          "Each independent processing step gets a chance to run even when an earlier step fails.",
+      },
+      {
+        heading: "Illustrative example with fictional data",
+        body:
+          "An operator attaches schedule.pdf with the caption “Schedule for Thursday.” A retry submits “Schedule for Friday” for the same request. The original Thursday caption stays in both the conversation record and the send intent.",
+      },
+      {
+        heading: "Validation scope",
+        body:
+          "Internal tests verified caption preservation, conflicting retries, and isolation between background steps. The automated check passed on a branch awaiting integration into the main branch.",
+      },
+    ],
+    accent: "wash",
   },
   {
     slug: "pokedex-98-agent",
@@ -344,10 +447,17 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter(
-  (project) =>
-    project.slug === "neon-arsenal-market" || project.slug === "team-scrapbook",
-);
+const caseStudySlugs = ["neon-arsenal-market", "team-scrapbook", "amber", "precursor"];
+
+export function getCaseStudies<T extends { slug: string }>(
+  localizedProjects: readonly T[],
+): T[] {
+  return caseStudySlugs
+    .map((slug) => localizedProjects.find((project) => project.slug === slug))
+    .filter((project) => project !== undefined);
+}
+
+export const featuredProjects = getCaseStudies(projects).slice(0, 2);
 
 export function getProjectMedia(project: Project): ProjectImage | undefined {
   return project.detail ?? project.cover;
@@ -357,10 +467,14 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getNextProject(slug: string): Project | undefined {
-  const index = featuredProjects.findIndex((project) => project.slug === slug);
+export function getNextProject<T extends { slug: string }>(
+  slug: string,
+  localizedProjects: readonly T[],
+): T | undefined {
+  const caseStudies = getCaseStudies(localizedProjects);
+  const index = caseStudies.findIndex((project) => project.slug === slug);
   if (index === -1) {
     return undefined;
   }
-  return featuredProjects[(index + 1) % featuredProjects.length];
+  return caseStudies[(index + 1) % caseStudies.length];
 }
