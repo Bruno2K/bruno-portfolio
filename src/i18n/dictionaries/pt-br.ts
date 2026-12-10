@@ -484,8 +484,12 @@ export const ptBr = {
   "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
   "sections": [
     {
-      "heading": "Fronteira de governança",
-      "body": "O acesso aos documentos depende da organização ativa e das permissões do usuário no projeto. Quem publica uma revisão não pode aprová-la. Uma exceção formal aprovada permite liberar uma etapa do projeto mantendo visível o requisito pendente. A aprovação documental segue seu próprio fluxo de revisão."
+      "heading": "Liberar uma etapa com um requisito pendente",
+      "body": "Em um projeto BIM fictício, a revisão de um desenho ainda está em análise quando a equipe precisa iniciar a próxima etapa. Uma pessoa autorizada pode liberar essa etapa explicitamente após a aprovação de uma exceção formal para o requisito de aprovação do desenho. O registro da liberação mostra a exceção e o requisito continua visivelmente pendente."
+    },
+    {
+      "heading": "Manter a aprovação documental separada",
+      "body": "A aprovação documental continua seguindo seu próprio fluxo. Quem publica uma revisão não pode aprová-la, e o acesso continua sujeito à organização ativa e às permissões do projeto. Só quem tem permissão para liberar a etapa pode fazê-lo. Quem solicitou a exceção não pode aprová-la nem usá-la para liberar a etapa. Bloquear toda etapa até cumprir todos os requisitos pode atrasar trabalho que já poderia começar. Uma liberação sem registro ocultaria a pendência. A exceção registrada preserva o motivo pelo qual a etapa avançou."
     },
     {
       "heading": "Escopo da entrega",
@@ -506,7 +510,7 @@ export const ptBr = {
     {
       "label": "Decisão de governança",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "Como uma exceção aprovada permite liberar uma etapa com um requisito ainda pendente e visível."
+      "description": "A decisão de arquitetura explica as exceções por requisito e como elas são registradas na liberação."
     }
   ],
   "accent": "wash"

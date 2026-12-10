@@ -352,8 +352,12 @@ export const projects: Project[] = [
   "overview": "Project teams need to agree on which revision they can use. Amber keeps a stable document identity across revisions and separates publishing a revision from approving it.",
   "sections": [
     {
-      "heading": "Governance boundary",
-      "body": "Document access depends on the active organization and the user’s permissions in the project. A publisher cannot approve their own revision. An approved formal exception allows a project stage to be released while the unmet requirement remains visible. Document approval follows its own revision workflow."
+      "heading": "Release a stage with an open requirement",
+      "body": "In a fictional BIM project, a drawing revision is still under review when the team needs to start the next stage. An authorized person can explicitly release that stage once a formal exception for the drawing’s approval requirement is approved. The release record shows the exception and the requirement stays visibly unmet."
+    },
+    {
+      "heading": "Keep revision approval separate",
+      "body": "Document approval still follows its own workflow. The publisher cannot approve their own revision, and access still depends on the active organization and project permissions. The person who releases the stage needs permission to do so. The requester cannot approve their own exception or use it to release the stage. Blocking every stage until all requirements are met can delay work that could proceed. A silent override would hide the gap. A recorded exception preserves the reason the stage advanced."
     },
     {
       "heading": "Delivery scope",
@@ -374,7 +378,7 @@ export const projects: Project[] = [
     {
       "label": "Governance decision",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "How an approved exception allows a stage to be released with an unmet requirement still visible."
+      "description": "The decision record explains requirement-specific exceptions and how they are recorded at release."
     }
   ],
   "accent": "wash"
