@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/ui/contact-form";
+import { CopyEmail } from "@/components/ui/copy-email";
 import { Container } from "@/components/layout/container";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -35,10 +36,15 @@ export default async function ContactPage({ params }: ContactPageProps) {
           <p className="text-eyebrow">{copy.eyebrow}</p>
           <h1 className="text-display">{copy.title}</h1>
           <p className="text-lead">{copy.intro}</p>
-          <div className="flex gap-5 text-[15px] font-medium">
-            <a href={`mailto:${dictionary.site.contactEmail}`} className="nav-link">
-              Email
-            </a>
+          <CopyEmail
+            email={dictionary.site.contactEmail}
+            copy={{
+              copyEmail: copy.copyEmail,
+              emailCopied: copy.emailCopied,
+              copyEmailFallback: copy.copyEmailFallback,
+            }}
+          />
+          <div className="flex flex-wrap gap-5 text-[15px] font-medium">
             <a
               href={dictionary.site.social.linkedin}
               className="nav-link"

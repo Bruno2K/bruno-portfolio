@@ -7,6 +7,8 @@ import {
 } from "./config.ts";
 
 export const experiencePath = "/experience";
+export const projectsPath = "/projects";
+export const selectedWorkAnchor = "projects";
 export const servicesPath = "/servicos";
 
 export function experienceCasePath(slug: string): string {

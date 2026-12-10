@@ -1,16 +1,15 @@
 import { notFound } from "next/navigation";
+import { Container } from "@/components/layout/container";
 import { About } from "@/components/sections/about";
-import { Experience } from "@/components/sections/experience";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
-import { ProfessionalSystems } from "@/components/sections/professional-systems";
 import { SelectedWork } from "@/components/sections/selected-work";
-import { SideProjects } from "@/components/sections/side-projects";
 import { Stack } from "@/components/sections/stack";
-import { Testimonials } from "@/components/sections/testimonials";
-import { TrustedBy } from "@/components/sections/trusted-by";
+import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { localizePath } from "@/i18n/routing";
 
 export default async function HomePage({
   params,
@@ -19,31 +18,23 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const dictionary = getDictionary(locale);
+  const { site, about, faq, stack, ui } = getDictionary(locale);
 
   return (
     <main id="main">
-      <Hero locale={locale} site={dictionary.site} copy={dictionary.ui.home} />
-      <TrustedBy
-        items={dictionary.trustedBy}
-        label={dictionary.ui.home.trustedBy}
-        accessibleLabel={dictionary.ui.home.trustedByAccessible}
-      />
-      <About about={dictionary.about} />
-      <SelectedWork locale={locale} projects={dictionary.projects} copy={dictionary.ui} />
-      <ProfessionalSystems locale={locale} copy={dictionary.ui.home} />
-      <Experience experience={dictionary.experience} copy={dictionary.ui.home} />
-      <Stack groups={dictionary.stackGroups} copy={dictionary.ui.home} />
-      <SideProjects
-        locale={locale}
-        projects={dictionary.sideProjects}
-        copy={dictionary.ui.home}
-      />
-      <Testimonials
-        items={dictionary.testimonials}
-        label={dictionary.ui.home.principlesIndex}
-      />
-      <Faq faq={dictionary.faq} copy={dictionary.ui.home} />
+      <Hero site={site} copy={ui.home} emailLabel={ui.footer.email} />
+      <SelectedWork locale={locale} copy={ui} />
+      <About locale={locale} about={about} linkLabel={ui.home.viewCareer} />
+      <Stack stack={stack} title={ui.home.stackTitle} />
+      <Faq locale={locale} faq={faq} copy={ui.home} />
+      <section className="section-block border-line border-t">
+        <Container className="flex flex-wrap items-center justify-between gap-6">
+          <SectionHeading title={ui.home.contactTitle} />
+          <Button href={localizePath(locale, "/contact")} icon="out">
+            {ui.header.contact}
+          </Button>
+        </Container>
+      </section>
     </main>
   );
 }

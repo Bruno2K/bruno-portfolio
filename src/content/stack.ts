@@ -1,18 +1,13 @@
-export const stackGroups = [
-  {
-    label: "Backend & Runtime",
-    items: ["TypeScript", "Node.js", "Express"],
-  },
-  {
-    label: "Data & Consistency",
-    items: ["PostgreSQL", "Prisma", "Redis"],
-  },
-  {
-    label: "Distributed Systems",
-    items: ["Messaging", "Caching", "Idempotency"],
-  },
-  {
-    label: "Delivery & Operations",
-    items: ["Linux", "Docker", "GitHub Actions", "OpenAPI", "k6"],
-  },
+export const stack = [
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "PostgreSQL",
+  "MariaDB",
+  "Python",
+  "Redis",
+  "Docker",
+  "GitHub Actions",
+  "OpenAPI",
+  "k6",
 ] as const;

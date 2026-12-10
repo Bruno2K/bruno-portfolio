@@ -596,13 +596,3 @@ export const professionalCases: readonly ProfessionalCase[] = [
     },
   },
 ];
-
-const homepageCaseSlugs = [
-  "messaging-platform",
-  "feedback-automation",
-  "manufacturing-operations",
-];
-
-export const homepageProfessionalCases = professionalCases.filter(({ slug }) =>
-  homepageCaseSlugs.includes(slug),
-);
