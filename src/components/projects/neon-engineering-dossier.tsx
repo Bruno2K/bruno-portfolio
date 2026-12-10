@@ -10,30 +10,12 @@ export function NeonEngineeringDossier({ project, copy }: NeonEngineeringDossier
 
   return (
     <div id="technical-dossier" className="flex scroll-mt-24 flex-col gap-16">
-      <section className="border-line flex flex-col gap-6 border-y py-10">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-col gap-3">
-            <p className="text-eyebrow">{copy.glance.eyebrow}</p>
-            <h2 className="text-h3">{copy.glance.title}</h2>
-          </div>
-          <span className="border-line text-eyebrow border px-3 py-2">{copy.glance.status}</span>
-        </div>
-        <dl className="mid:grid-cols-2 grid gap-3">
-          {copy.glance.items.map((item) => (
-            <div key={item.label} className="border-line border p-5">
-              <dt className="text-eyebrow">{item.label}</dt>
-              <dd className="text-h4 mt-3">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="text-body">{copy.glance.description}</p>
-      </section>
-
       <section className="flex flex-col gap-7">
         <div className="flex flex-col gap-3">
           <p className="text-eyebrow">{copy.architecture.eyebrow}</p>
           <h2 className="text-h3">{copy.architecture.title}</h2>
           <p className="text-body">{copy.architecture.description}</p>
+          <p className="text-body">{copy.architecture.maintenance}</p>
         </div>
         <div className="border-line border p-5 mid:p-7">
           <div className="mx-auto flex max-w-[620px] flex-col items-center gap-3 text-center">

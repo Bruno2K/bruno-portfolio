@@ -361,7 +361,7 @@ export const ptBr = {
       category: "Sistemas Real-time · Plataforma Social",
       title: "Team Scrapbook",
       summary:
-        "Uma plataforma social comunitária que combina APIs HTTP com mensageria real-time autenticada, contratos de eventos validados, persistência PostgreSQL e uma baseline de verificação inspecionável.",
+        "Se alguém perde a conexão em tempo real com o chat, o Team Scrapbook ainda consegue recuperar as notificações que já gravou.",
       stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
       liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
       liveLabel: "Abrir app (requer login)",
@@ -370,7 +370,7 @@ export const ptBr = {
       year: "2026",
       role: "Arquitetura e implementação full-stack",
       overview:
-        "Team Scrapbook modela um produto social em que identidade, comunidades, conversas e integrações externas compartilham um backend. O problema de engenharia é manter autorização e estado persistido coerentes enquanto requisições HTTP e conexões Socket.io de longa duração atendem os mesmos usuários. O repositório continua sendo um projeto em desenvolvimento, por isso este case se concentra em fronteiras inspecionáveis e verificação documentada, não em alegações de escala de produção.",
+        "Projetei e implementei o Team Scrapbook, do frontend em React ao backend. Em uma plataforma de comunidades e conversas, as pessoas precisam conseguir consultar as notificações do chat mesmo se a conexão cair. O Socket.io envia eventos em tempo real conforme a conexão permite. Um outbox separado no PostgreSQL permite que o backend retome o processamento de notificações pendentes após uma falha.",
       architecture: {
         heading: "Fronteiras HTTP e real-time",
         intro:
@@ -398,7 +398,7 @@ export const ptBr = {
           },
         ],
         note:
-          "A entrega de eventos em tempo real pelo Socket.io é de melhor esforço. As notificações persistentes do chat são processadas pelo outbox no PostgreSQL.",
+          "Os testes de recuperação do outbox, na seção de evidências, mostram como o worker retoma o processamento após uma falha e evita gravar notificações duplicadas.",
       },
       criticalFlows: [
         {
@@ -440,6 +440,12 @@ export const ptBr = {
       ],
       evidence: [
         {
+          label: "Testes de recuperação do outbox",
+          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+          description:
+            "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
+        },
+        {
           label: "Gateway Socket.io",
           href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/src/socket.ts",
           description:
@@ -464,12 +470,6 @@ export const ptBr = {
             "Veja como a transação, o worker e o consumidor de notificações se relacionam e quais garantias de entrega oferecem.",
         },
         {
-          label: "Testes de recuperação do outbox",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
-          description:
-            "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
-        },
-        {
           label: "Como executar os testes localmente",
           href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/README.md#-testes",
           description:
@@ -479,50 +479,67 @@ export const ptBr = {
       accent: "ink",
     },
     {
-  "slug": "amber",
-  "category": "Coordenação BIM",
-  "title": "Amber",
-  "summary": "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
-  "stack": "NestJS · Prisma · PostgreSQL · Next.js",
-  "liveUrl": "https://github.com/Bruno2K/monolito-amber",
-  "liveLabel": "Ver repositório",
-  "year": "2026",
-  "role": "Engenharia de software em documentos e revisões",
-  "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
-  "sections": [
-    {
-      "heading": "Liberar uma etapa com um requisito pendente",
-      "body": "Em um projeto BIM fictício, a revisão de um desenho ainda está em análise quando a equipe precisa iniciar a próxima etapa. Uma pessoa autorizada pode liberar essa etapa explicitamente após a aprovação de uma exceção formal para o requisito de aprovação do desenho. O registro da liberação mostra a exceção e o requisito continua visivelmente pendente."
+      slug: "amber",
+      category: "Coordenação BIM",
+      title: "Amber",
+      summary: "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
+      stack: "NestJS · Prisma · PostgreSQL · Next.js",
+      liveUrl: "https://github.com/Bruno2K/monolito-amber",
+      liveLabel: "Ver repositório",
+      year: "2026",
+      role: "Engenharia de software · Documentos e revisões",
+      overview:
+        "Uma equipe de BIM precisa saber qual desenho está em análise e se já pode começar a próxima etapa. Trabalhei nos fluxos de documentos e revisões do Amber. O sistema trata publicação, aprovação e liberação da etapa como decisões distintas. Os testes de integração mostram que uma etapa pode ser liberada com uma exceção aprovada, mantendo visível o requisito que continua pendente.",
+      sections: [
+        {
+          heading: "Publicar um desenho para análise",
+          body:
+            "Em um projeto fictício, a coordenação envia uma nova revisão da planta. O Amber mantém o mesmo identificador para o documento ao longo das revisões e permite publicar a nova versão depois que o arquivo passa pela verificação de segurança e atende às regras de nomenclatura. A equipe pode então analisar aquela revisão específica.",
+        },
+        {
+          heading: "Aprovar a revisão e definir o desenho vigente",
+          body:
+            "A aprovação cabe a outra pessoa com permissão de revisão. Tornar a revisão vigente é uma ação separada que verifica a versão do registro, evitando que uma solicitação desatualizada troque o desenho de referência da equipe. O acesso aos documentos depende da organização ativa e das permissões no projeto.",
+        },
+        {
+          heading: "Liberar a etapa com a aprovação pendente",
+          body:
+            "Mesmo quando a etapa está pronta, a liberação exige uma ação explícita. Imagine que essa etapa depende da aprovação da nova revisão e a análise ainda está em andamento. Cada requisito obrigatório que ainda estiver pendente precisa de uma exceção própria, aprovada e vigente, para que alguém com permissão libere a etapa explicitamente. Quem solicitou a exceção fica impedido de aprová-la ou usá-la para liberar a etapa. O Amber registra a decisão como RELEASED_WITH_EXCEPTION, vincula as exceções usadas e mantém pendente a aprovação do desenho.",
+        },
+        {
+          heading: "Preservar o registro da liberação",
+          body:
+            "Esperar por todas as aprovações pode atrasar trabalhos que já poderiam começar. Uma exceção registrada permite que a equipe avance com a aprovação ainda visível como pendência. Se uma revogação ou expiração deixar um requisito pendente sem cobertura, uma reavaliação pode bloquear a etapa de novo e preservar o registro original da liberação. A evidência pública cobre os testes de integração e uma versão candidata a lançamento documentada em ambiente local.",
+        },
+      ],
+      evidence: [
+        {
+          label: "Testes de revisão documental",
+          href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+          description:
+            "Verificam o identificador estável do documento, as regras para publicar, aprovar e definir a revisão vigente e os limites de acesso entre organizações e projetos.",
+        },
+        {
+          label: "Testes de isolamento entre organizações",
+          href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
+          description:
+            "Verificam bloqueios de acesso entre organizações, incluindo tentativas de trocar de organização com um ID forjado e de gerenciar membros de outra organização.",
+        },
+        {
+          label: "Decisão de arquitetura sobre a liberação",
+          href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
+          description:
+            "Define a liberação explícita, as exceções por requisito, a separação de responsabilidades e o histórico de liberações.",
+        },
+        {
+          label: "Testes de liberação e exceções",
+          href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/governance-gates-exceptions.integration.test.ts",
+          description:
+            "Verificam que o requisito continua pendente após a liberação, que a decisão registra a exceção usada e que a revogação preserva o histórico.",
+        },
+      ],
+      accent: "wash",
     },
-    {
-      "heading": "Manter a aprovação documental separada",
-      "body": "A aprovação documental continua seguindo seu próprio fluxo. Quem publica uma revisão não pode aprová-la, e o acesso continua sujeito à organização ativa e às permissões do projeto. Só quem tem permissão para liberar a etapa pode fazê-lo. Quem solicitou a exceção não pode aprová-la nem usá-la para liberar a etapa. Bloquear toda etapa até cumprir todos os requisitos pode atrasar trabalho que já poderia começar. Uma liberação sem registro ocultaria a pendência. A exceção registrada preserva o motivo pelo qual a etapa avançou."
-    },
-    {
-      "heading": "Escopo da entrega",
-      "body": "O repositório contém o fluxo de revisões e testes de integração. A documentação situa a candidata a lançamento em ambiente local. Lançamento comercial e adoção por clientes não estão confirmados."
-    }
-  ],
-  "evidence": [
-    {
-      "label": "Testes de revisão documental",
-      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
-      "description": "Publicação, aprovação e promoção de uma revisão."
-    },
-    {
-      "label": "Testes de isolamento entre organizações",
-      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
-      "description": "Testes que verificam se o acesso respeita os limites de cada organização."
-    },
-    {
-      "label": "Decisão de governança",
-      "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "A decisão de arquitetura explica as exceções por requisito e como elas são registradas na liberação."
-    }
-  ],
-  "accent": "wash"
-},
-
     {
       slug: "precursor",
       category: "Backend · Confiabilidade de mensagens",
@@ -530,28 +547,29 @@ export const ptBr = {
       summary: "Modernização do backend de atendimento por WhatsApp para equipes operacionais.",
       stack: "Backend de mensageria · Processamento em segundo plano",
       year: "2026",
-      role: "Engenharia de backend",
-      overview: "O Precursor moderniza o backend usado por equipes operacionais no atendimento por WhatsApp. O WhatsApp é o canal de mensageria. O trabalho de confiabilidade preserva o que os atendentes pretendem enviar e permite que tarefas independentes prossigam em segundo plano.",
+      role: "Engenharia de backend · Confiabilidade de mensagens",
+      overview:
+        "Quando um atendente envia um anexo pelo WhatsApp, o histórico da conversa deve refletir a mesma legenda que o backend colocou na fila de envio. Meu trabalho no backend foi manter esses registros consistentes. O sistema grava os dois na mesma transação e preserva a legenda original em novas tentativas. Verificações internas em uma branch privada confirmaram esses comportamentos, inclusive a reversão quando a gravação do histórico falhava.",
       sections: [
         {
-          heading: "Separar o canal do núcleo de atendimento",
+          heading: "Preservar a primeira legenda em uma nova tentativa",
           body:
-            "O WhatsApp e o núcleo do atendimento estavam acoplados. A decisão de design é concentrar o comportamento específico do canal na camada de mensageria e manter o histórico das conversas no núcleo do atendimento. A implementação dessa separação segue sem verificação pública.",
+            "Imagine que um atendente anexe um PDF com a legenda “Agenda de quinta-feira”. Uma nova tentativa da mesma solicitação chega com “Agenda de sexta-feira”. O backend mantém quinta-feira tanto no histórico da conversa quanto no registro do que está na fila para envio. Os dois registros preservam a legenda da primeira solicitação aceita.",
         },
         {
-          heading: "Manter o histórico e a intenção de envio consistentes",
+          heading: "Gravar o histórico e o registro na fila em conjunto",
           body:
-            "A legenda do anexo fica tanto no histórico da conversa quanto na intenção de envio enfileirada. Uma nova tentativa com dados divergentes preserva o primeiro registro. Se a gravação do histórico falhar, a operação é revertida para evitar que fique uma intenção de envio sem a entrada correspondente no histórico.",
+            "O backend grava a entrada no histórico e o registro na fila na mesma transação. Se a gravação do histórico falha, a transação desfaz as duas gravações. Assim, uma tentativa que falhou não deixa um envio na fila sem a entrada correspondente na conversa.",
         },
         {
-          heading: "O que um atendente poderia ver",
+          heading: "Deixar as etapas independentes seguir",
           body:
-            "Em um exemplo fictício, um atendente anexa agenda.pdf com “Agenda de quinta-feira”. Uma nova tentativa da mesma solicitação traz “Agenda de sexta-feira”, mas o atendente ainda veria quinta-feira no histórico, como na intenção de envio original. Se uma etapa em segundo plano falhar, as etapas independentes podem continuar. Qualquer recuperação interna deve ocorrer separadamente de um novo envio ao contato.",
+            "Se uma etapa em segundo plano falha, as etapas que podem rodar de forma independente seguem. As verificações internas na branch privada cobriram esse comportamento, a preservação da legenda, as tentativas com dados divergentes e a reversão das gravações.",
         },
         {
-          heading: "Escopo da validação",
+          heading: "Manter o histórico no backend de atendimento",
           body:
-            "Verificações internas em uma branch cobriram a preservação da legenda, novas tentativas com dados divergentes, a reversão em caso de falha ao gravar o histórico e a continuidade de etapas independentes em segundo plano. Essas verificações se limitam ao comportamento interno na branch. A implantação em produção e a garantia de uma única entrega ao contato seguem sem confirmação.",
+            "A proposta prevê que a camada de mensageria cuide do comportamento específico do WhatsApp e que o backend de atendimento mantenha o histórico das conversas. Essa divisão permitiria mudar a integração do canal sem redefinir como o atendimento registra as conversas. As verificações da branch cobrem os registros das mensagens e o processamento em segundo plano.",
         },
       ],
       accent: "wash",
@@ -969,33 +987,12 @@ export const ptBr = {
           "Recepção OTLP em produção, backup/restore gerenciado, SLOs sustentados em produção, HA e capacidade multi-region não são alegados porque não foram comprovados.",
       },
     ],
-    glance: {
-      eyebrow: "Visão rápida",
-      title: "O case em menos de um minuto.",
-      status: "Portfólio concluído · Modo de manutenção",
-      items: [
-        { label: "Sistema", value: "Marketplace de inventário único" },
-        {
-          label: "Desafio central",
-          value: "Evitar venda duplicada mantendo o estado de pagamento recuperável",
-        },
-        {
-          label: "Arquitetura",
-          value: "Monólito modular · PostgreSQL como fonte da verdade",
-        },
-        {
-          label: "Foco de engenharia",
-          value: "Concorrência · Idempotência · Pagamentos · Recuperação · Operabilidade",
-        },
-      ],
-      description:
-        "O roadmap funcional está encerrado. O projeto foi congelado intencionalmente como case de portfólio; trabalho arquitetural futuro exige um problema medido e uma nova decisão de engenharia, não uma stack maior.",
-    },
     architecture: {
       eyebrow: "Arquitetura",
       title: "Sistema documentado, sem infraestrutura decorativa.",
       description:
         "A topologia canônica documentada no repositório é intencionalmente pequena: uma SPA Vite na Vercel chama uma API Express no Render, e o PostgreSQL detém a verdade do negócio. Provedores externos permanecem fora dessa fronteira de confiança.",
+      maintenance: "O desenvolvimento de funcionalidades foi encerrado e o projeto está em manutenção.",
       client: "Cliente",
       browser: "Navegador",
       staticFrontend: "Frontend estático. Não é uma fronteira de segurança.",
