@@ -12,7 +12,7 @@ export const stackGroups = [
     items: ["Messaging", "Caching", "Idempotency"],
   },
   {
-    label: "Production Engineering",
+    label: "Delivery & Operations",
     items: ["Linux", "Docker", "GitHub Actions", "OpenAPI", "k6"],
   },
 ] as const;

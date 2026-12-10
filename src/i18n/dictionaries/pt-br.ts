@@ -55,8 +55,8 @@ export const ptBr = {
     heading:
       "Engenharia de software end to end fundamentada no contexto de negócio, em sistemas backend e em entregas confiáveis.",
     paragraphs: [
-      "Comecei minha carreira em engenharia de software em 2017, construindo sistemas de negócio entre frontend, backend, bancos de dados e integrações. Depois avancei para arquitetura de sistemas e liderança de engenharia, coordenando três equipes com até 15 desenvolvedores e gerenciando diretamente seus tech leads, sem deixar de participar da descoberta de produto e das decisões técnicas.",
-      "Meu trabalho mais forte conecta restrições de negócio ao desenho técnico: modernização de fluxos legados de mensageria, construção de pipelines de automação, evolução de modelos de dados e entrega de software operacional end to end. Hoje me concentro em engenharia de software hands-on e uso desenvolvimento assistido por IA para acelerar a implementação, mantendo a responsabilidade por revisão, testes e julgamento arquitetural.",
+      "Comecei minha carreira em engenharia de software em 2017, construindo sistemas de negócio entre frontend, backend, bancos de dados e integrações. Depois avancei para arquitetura de sistemas e liderança de engenharia, coordenando três equipes e gerenciando diretamente seus tech leads, sem deixar de participar da descoberta de produto e das decisões técnicas.",
+      "Meu trabalho mais forte conecta restrições de negócio ao desenho técnico: modernização de fluxos legados de mensageria, construção de pipelines de automação, evolução de modelos de dados e entrega de software operacional end to end. Hoje atuo diretamente na entrega e manutenção de software e uso desenvolvimento assistido por IA para acelerar a implementação, mantendo a responsabilidade por revisão, testes e julgamento arquitetural.",
     ],
     stats: [
       { value: "Desde 2017", label: "Engenharia de software" },
@@ -67,23 +67,23 @@ export const ptBr = {
   },
   experience: [
     {
-      period: "2024 — PRESENTE",
+      period: "Fase atual",
       title: "Engenharia de Software Hands-on e Manutenção de Sistemas",
       context: "Engenharia de Software no Setor Privado",
       summary:
-        "Após uma reestruturação organizacional, retornei à entrega técnica individual, mantendo sistemas de negócio existentes e construindo projetos independentes. O trabalho atual enfatiza implementação end to end, confiabilidade de backend, integrações e desenvolvimento disciplinado assistido por IA, com revisão e testes mantidos como responsabilidades de engenharia.",
+        "Atuo diretamente na entrega de ponta a ponta e na manutenção de sistemas de negócio e desenvolvo projetos independentes. Meu foco é a confiabilidade de backend e as integrações, com revisão e testes como parte do desenvolvimento assistido por IA.",
       focus: "Implementação · Manutenção · Confiabilidade · Assistido por IA",
     },
     {
-      period: "2019 — 2024",
+      period: "Fase de liderança",
       title: "Liderança de Engenharia e Arquitetura",
       context: "Engenharia de Software no Setor Privado",
       summary:
-        "Avancei para arquitetura de sistemas e liderança de desenvolvimento, coordenando três equipes com até 15 desenvolvedores e gerenciando diretamente seus tech leads. Trabalhei com stakeholders da descoberta à entrega e contribuí para contratação, mentoria, planejamento, estimativas e negociação de escopo, permanecendo hands-on em sistemas e integrações selecionados.",
+        "Avancei para arquitetura de sistemas e liderança de desenvolvimento, coordenando três equipes e gerenciando diretamente seus tech leads. Trabalhei com stakeholders da descoberta à entrega e contribuí para contratação, mentoria, planejamento, estimativas e negociação de escopo, permanecendo hands-on em sistemas e integrações selecionados.",
       focus: "Arquitetura · Descoberta · Liderança de Equipes · Entrega",
     },
     {
-      period: "2017 — 2019",
+      period: "Início da carreira · 2017",
       title: "Engenharia Full-stack",
       context: "Engenharia de Software no Setor Privado",
       summary:
@@ -113,9 +113,9 @@ export const ptBr = {
         "Como acelerador de implementação e revisão. Agentes podem escrever, investigar, testar e questionar ideias, mas requisitos, arquitetura, trade-offs, verificação e aceite final continuam sob responsabilidade humana.",
     },
     {
-      question: "Qual projeto devo avaliar primeiro?",
+      question: "Por qual estudo de caso devo começar?",
       answer:
-        "Comece pelo Neon Arsenal para correção de backend, pagamentos, recuperação de falhas, observabilidade e evidências de performance. O Team Scrapbook mostra amplitude em real-time e integrações; o Pokédex 98 Agent mostra integração de IA orientada a produto.",
+        "Veja o Neon Arsenal para evidências de testes de transações concorrentes, webhooks de pagamento duplicados e recuperação de falhas. Veja o Team Scrapbook para mensageria em tempo real e entrega de notificações. Veja o Amber para governança, incluindo aprovações de documentos e exceções formais.",
     },
   ],
   professionalSystems: [
@@ -587,7 +587,7 @@ export const ptBr = {
     { label: "Dados e Consistência", items: ["PostgreSQL", "Prisma", "Redis"] },
     { label: "Sistemas Distribuídos", items: ["Mensageria", "Caching", "Idempotência"] },
     {
-      label: "Engenharia de Produção",
+      label: "Entrega e Operações",
       items: ["Linux", "Docker", "GitHub Actions", "OpenAPI", "k6"],
     },
   ],

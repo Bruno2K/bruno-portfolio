@@ -8,23 +8,23 @@ export type ExperiencePhase = {
 
 export const experience: ExperiencePhase[] = [
   {
-    period: "2024 — PRESENT",
+    period: "Current phase",
     title: "Hands-on Software Engineering & Systems Maintenance",
     context: "Private-sector Software Engineering",
     summary:
-      "Following an organizational restructuring, returned to individual technical delivery while continuing to maintain existing business systems and build independent projects. Current work emphasizes end-to-end implementation, backend reliability, integrations, and disciplined AI-assisted development with review and testing retained as engineering responsibilities.",
+      "Work directly on end-to-end delivery and maintenance of business systems and build independent projects. Focus on backend reliability and integrations, with review and testing as part of AI-assisted development.",
     focus: "Implementation · Maintenance · Reliability · AI-assisted",
   },
   {
-    period: "2019 — 2024",
+    period: "Leadership phase",
     title: "Engineering Leadership & Architecture",
     context: "Private-sector Software Engineering",
     summary:
-      "Progressed into system architecture and development leadership, coordinating three teams with up to 15 developers while directly managing their tech leads. Worked with stakeholders from discovery through delivery and contributed to hiring, mentoring, planning, estimates, and scope negotiation, while remaining hands-on on selected systems and integrations.",
+      "Progressed into system architecture and development leadership, coordinating three teams and directly managing their tech leads. Worked with stakeholders from discovery through delivery and contributed to hiring, mentoring, planning, estimates, and scope negotiation, while remaining hands-on on selected systems and integrations.",
     focus: "Architecture · Discovery · Team Leadership · Delivery",
   },
   {
-    period: "2017 — 2019",
+    period: "Career start · 2017",
     title: "Full-stack Engineering",
     context: "Private-sector Software Engineering",
     summary:
