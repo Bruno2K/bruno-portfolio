@@ -1,20 +1,39 @@
+import Link from "next/link";
 import type { ExperiencePhase } from "@/content/experience";
+import { professionalCases } from "@/content/professional-cases";
+import type { Locale } from "@/i18n/config";
+import { experienceCasePath, localizePath } from "@/i18n/routing";
 
-export function ExperienceItem({ phase }: { phase: ExperiencePhase }) {
+export function ExperienceItem({
+  phase: { period, title, summary, cases },
+  locale,
+}: {
+  phase: ExperiencePhase;
+  locale: Locale;
+}) {
   return (
-    <article className="border-line mid:grid-cols-[200px_1fr] mid:gap-10 wide:grid-cols-[240px_1fr_220px] grid gap-4 border-b py-8">
-      <p className="text-eyebrow pt-1">{phase.period}</p>
+    <li className="border-line mid:grid-cols-[200px_1fr] mid:gap-10 grid gap-3 border-b py-5">
+      <p className="text-eyebrow pt-1">{period}</p>
       <div className="flex flex-col gap-3">
-        <h3 className="text-h4">
-          {phase.title}
-          <span className="text-muted"> — {phase.context}</span>
-        </h3>
-        <p className="text-body max-w-[52ch]">{phase.summary}</p>
-        <p className="text-ink mid:hidden text-[14px] font-medium">{phase.focus}</p>
+        <h3 className="text-h4">{title}</h3>
+        <p className="text-body max-w-[60ch]">{summary}</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          {cases.map((slug) => {
+            const caseStudy = professionalCases.find((entry) => entry.slug === slug);
+            if (!caseStudy) return null;
+            return (
+              <li key={slug}>
+                <Link
+                  href={localizePath(locale, experienceCasePath(slug))}
+                  className="nav-link inline-flex min-h-6 items-center underline underline-offset-4"
+                >
+                  {caseStudy.copy[locale].title}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <p className="text-ink wide:block hidden self-start pt-1 text-right text-[14px] font-medium">
-        {phase.focus}
-      </p>
-    </article>
+    </li>
   );
 }

@@ -1,10 +1,12 @@
 import { experiencePath, projectsPath } from "../i18n/routing.ts";
 
+export const resumePath = "/bruno-ferreira-resume-en.pdf";
+
 export const site = {
   name: "Bruno Ferreira",
   role: "Senior Backend Engineer",
   location: "Based in Brazil · Open to remote roles",
-  contactEmail: "brunoharry2009@gmail.com",
+  contactEmail: "brunop2.ferreira@gmail.com",
   contactAvailability: "Open to senior software engineering conversations",
   lead: "I build and modernize backend systems for customer support, payments, and business operations, working hands-on with APIs, databases, and integrations.",
   description:

@@ -1,13 +1,15 @@
+import { getExperience } from "../../content/experience.ts";
+import { site } from "../../content/site.ts";
 import { experiencePath, projectsPath } from "../routing.ts";
 import { stack } from "../../content/stack.ts";
 import type { Dictionary } from "../types.ts";
 
 export const ptBr = {
   site: {
-    name: "Bruno Ferreira",
+    name: site.name,
     role: "Engenheiro de Backend Sênior",
     location: "No Brasil · Disponível para trabalho remoto",
-    contactEmail: "brunoharry2009@gmail.com",
+    contactEmail: site.contactEmail,
     contactAvailability: "Aberto a conversas sobre engenharia de software sênior",
     lead: "Construo e modernizo sistemas de backend para atendimento ao cliente, pagamentos e operações de negócio, atuando diretamente com APIs, bancos de dados e integrações.",
     description:
@@ -16,12 +18,9 @@ export const ptBr = {
       "Engenheiro de Backend Sênior que constrói sistemas de atendimento, pagamentos e operações de negócio.",
     ogTitle: "Bruno Ferreira — Engenheiro de Backend Sênior",
     ogImageAlt: "Bruno Ferreira — Portfólio de Engenharia de Software",
-    social: {
-      github: "https://github.com/Bruno2K",
-      linkedin: "https://www.linkedin.com/in/bruno-patrick-a70a5115a/",
-    },
+    social: site.social,
     portrait: {
-      src: "/images/portfolio/bruno-ferreira-portrait.jpg",
+      src: site.portrait.src,
       alt: "Bruno Ferreira sorrindo em um deck de madeira ao ar livre, usando óculos e camiseta branca.",
     },
   },
@@ -41,32 +40,7 @@ export const ptBr = {
     summary:
       "Comecei no desenvolvimento full-stack e passei para arquitetura de sistemas e liderança de engenharia. Na implementação, modernizei sistemas legados de mensageria, reformulei modelos de dados e automatizei fluxos operacionais.",
   },
-  experience: [
-    {
-      period: "Fase atual",
-      title: "Engenharia de Software Hands-on e Manutenção de Sistemas",
-      context: "Engenharia de Software no Setor Privado",
-      summary:
-        "Atuo diretamente na entrega de ponta a ponta e na manutenção de sistemas de negócio e desenvolvo projetos independentes. Meu foco é a confiabilidade de backend e as integrações, com revisão e testes como parte do desenvolvimento assistido por IA.",
-      focus: "Implementação · Manutenção · Confiabilidade · Assistido por IA",
-    },
-    {
-      period: "Fase de liderança",
-      title: "Liderança de Engenharia e Arquitetura",
-      context: "Engenharia de Software no Setor Privado",
-      summary:
-        "Avancei para arquitetura de sistemas e liderança de desenvolvimento, coordenando três equipes e gerenciando diretamente seus tech leads. Trabalhei com stakeholders da descoberta à entrega e contribuí para contratação, mentoria, planejamento, estimativas e negociação de escopo, permanecendo hands-on em sistemas e integrações selecionados.",
-      focus: "Arquitetura · Descoberta · Liderança de Equipes · Entrega",
-    },
-    {
-      period: "Início da carreira · 2017",
-      title: "Engenharia Full-stack",
-      context: "Engenharia de Software no Setor Privado",
-      summary:
-        "Comecei a atuar profissionalmente em engenharia de software entre frontend, backend, bancos de dados, APIs e integrações. Evoluí do trabalho de implementação para responsabilidades mais amplas sobre modelos de dados, modernização de legado, fluxos de automação e manutenção de software crítico para o negócio.",
-      focus: "Frontend · Backend · Bancos de Dados · APIs · Integrações",
-    },
-  ],
+  experience: getExperience("pt-br"),
   faq: [
     {
       question: "Como você usa IA em engenharia?",
@@ -581,6 +555,7 @@ export const ptBr = {
       email: "Email",
       copyright: "© 2026 Bruno Ferreira. Todos os direitos reservados.",
     },
+    resumeLink: "Currículo (PDF em inglês)",
     home: {
       heroPrimary: "Ver trabalhos selecionados",
       selectedWorkTitle: "Trabalhos selecionados",
@@ -592,7 +567,7 @@ export const ptBr = {
           context: "Trabalho profissional · Sistema em produção",
           challenge: "Uma plataforma de atendimento com forte acoplamento precisava de um roteamento mais claro e de um modelo de dados que permitisse gerar relatórios operacionais.",
           contribution: "Liderei a reconstrução e atuei na implementação com o apoio de um desenvolvedor júnior. Reestruturei o backend em Node.js, reescrevi o roteador em Python e escolhi o MariaDB.",
-          outcome: "As equipes de atendimento passaram a gerar relatórios sobre filas, sessões ativas e histórico de conversas.",
+          outcome: "Atendentes e administradores usaram um painel com indicadores de fila, nível de serviço, abandono e tempo de atendimento.",
         },
         neon: {
           title: "Neon Arsenal Market",
@@ -643,7 +618,7 @@ export const ptBr = {
     experiencePage: {
       title: "Experiência Profissional",
       description:
-        "Estudos de caso sobre engenharia de backend e liderança técnica, seguidos da minha trajetória profissional.",
+        "Minha trajetória profissional e estudos de caso sobre engenharia de backend e liderança técnica.",
       cases: "Estudos de caso profissionais",
       chronology: "Trajetória profissional",
       challenge: "Desafio",

@@ -1,5 +1,5 @@
 import { about } from "../../content/about.ts";
-import { experience } from "../../content/experience.ts";
+import { getExperience } from "../../content/experience.ts";
 import { faq } from "../../content/faq.ts";
 import { projects } from "../../content/projects.ts";
 import { sideProjects } from "../../content/side-projects.ts";
@@ -11,7 +11,7 @@ export const en = {
   nav,
   footerNav,
   about,
-  experience,
+  experience: getExperience("en"),
   faq,
   projects,
   sideProjects,
@@ -36,6 +36,7 @@ export const en = {
       email: "Email",
       copyright: "© 2026 Bruno Ferreira. All rights reserved.",
     },
+    resumeLink: "Résumé (PDF, English)",
     home: {
       heroPrimary: "View selected work",
       selectedWorkTitle: "Selected work",
@@ -47,7 +48,7 @@ export const en = {
           context: "Professional work · Production system",
           challenge: "A tightly coupled support platform needed clearer routing and a data model that could support operational reporting.",
           contribution: "I led the hands-on rebuild with support from a junior engineer. I restructured the Node.js backend, rewrote the router in Python, and chose MariaDB.",
-          outcome: "Support teams could report on queues, active sessions, and conversation history.",
+          outcome: "Support operators and administrators used a dashboard for queues, service levels, abandonment, and handling time.",
         },
         neon: {
           title: "Neon Arsenal Market",
@@ -97,7 +98,7 @@ export const en = {
     experiencePage: {
       title: "Professional Experience",
       description:
-        "Case studies on backend engineering and technical leadership, followed by my career timeline.",
+        "My career timeline and case studies on backend engineering and technical leadership.",
       cases: "Professional case studies",
       chronology: "Career timeline",
       challenge: "Challenge",

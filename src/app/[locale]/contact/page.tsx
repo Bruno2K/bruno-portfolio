@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/ui/contact-form";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { Container } from "@/components/layout/container";
+import { resumePath } from "@/content/site";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { createLocalizedPageMetadata } from "@/lib/metadata";
@@ -60,6 +61,13 @@ export default async function ContactPage({ params }: ContactPageProps) {
               rel="noreferrer"
             >
               GitHub
+            </a>
+            <a
+              href={resumePath}
+              hrefLang="en"
+              className="nav-link inline-flex min-h-6 items-center"
+            >
+              {dictionary.ui.resumeLink}
             </a>
           </div>
           <p className="text-eyebrow">{dictionary.site.contactAvailability}</p>

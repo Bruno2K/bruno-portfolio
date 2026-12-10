@@ -15,7 +15,7 @@ type CaseDetails = {
   before: readonly string[];
   after: readonly string[];
   decisions: readonly [CaseDecision, CaseDecision, ...CaseDecision[]];
-  failure: { title: string; steps: readonly string[]; boundary: string };
+  failure: { heading?: string; title: string; steps: readonly string[]; boundary: string };
   evidence: string;
 };
 
@@ -31,92 +31,94 @@ export const professionalCases: readonly ProfessionalCase[] = [
       en: {
         title: "Omnichannel Messaging Platform",
         summary:
-          "Rebuilt a live customer support platform so teams could route conversations and report on queues, active sessions, and completed work.",
+          "I led the hands-on rebuild of a live support platform with partial access to legacy code and support from a junior engineer. I chose MariaDB to simplify reporting and rewrote the separate router in Python. Support operators and their administrators used a dashboard to track queues, service levels, abandonment, and handling time.",
         introduction:
-          "Support teams were already using the platform when the rebuild began, and our team had access to only part of the legacy code. An incoming message needed to reach the right conversation. The operations team also needed to see what was waiting and what had happened after a conversation closed.",
+          "Support teams were already using the platform when the rebuild began. We had access to only part of the existing code, so I had to understand how conversations moved from the queue to an agent while working from an incomplete view of the system.",
         problem:
-          "Cassandra made it hard to query across the queue, active sessions, and completed conversations for operational dashboards.",
+          "The legacy database had performance problems, and the Cassandra data model made it difficult to query across queue entries, open sessions, and completed conversations.",
         contribution:
-          "I was responsible for the technical rebuild, with support from a junior engineer. I restructured the Node.js backend, rewrote the existing Java router in Python, and selected MariaDB for the new version.",
+          "I was the primary engineer on the rebuild, with support from a junior engineer. I restructured the Node.js backend, kept Socket.IO for live updates, chose MariaDB for persistence and reporting, and rewrote the Java routing process in Python.",
         outcome:
-          "The rebuilt platform went on to serve more operations and supported reporting on queue activity, wait time, handling time, and abandonment.",
+          "Support operators and their administrators used a dashboard showing queue activity, service levels, abandonment, and handling time. When a support number was replaced, they could still see conversation history the platform had already captured.",
         before: [
-          "A tightly coupled Node.js backend handled the core support workflow alongside an existing Java routing component.",
-          "The Cassandra storage model made it difficult to bring together records from different stages of a conversation in one report.",
+          "A tightly coupled Node.js backend handled the support workflow. A separate Java process handled routing.",
+          "Reporting had to bring together records that the legacy Cassandra model stored for different stages of a conversation.",
         ],
         after: [
-          "When a message starts a new conversation, it enters the support queue.",
-          "When a message arrives during an active session, the routing logic sends it to the existing conversation.",
-          "Operational queries in MariaDB can follow conversations from the queue through active handling to completion.",
+          "The Python router handled queue entry, identified open sessions, and assigned work to agents.",
+          "The Node.js backend persisted events, session state, and conversation history independently of the messaging channel. Socket.IO continued to deliver live updates.",
+          "MariaDB let the team query queue, session, and conversation records together for the dashboard.",
         ],
         decisions: [
           {
-            title: "Keep the existing routing boundary",
+            title: "Use MariaDB for relational reporting",
             explanation:
-              "I rewrote the Java router in Python and kept it separate as I restructured the Node.js backend. Folding the routing rules into the core would have placed them alongside the rest of the support workflow. Keeping that boundary gave session routing a defined place in the rebuild.",
+              "Keeping Cassandra would have required designing additional query paths for the reports. I chose MariaDB after database performance problems in the legacy system. This let us use SQL to relate records from different stages of the same conversation.",
           },
           {
-            title: "Use a relational model for operational reporting",
+            title: "Replace the Java router and keep its boundary",
             explanation:
-              "Keeping Cassandra would have meant designing additional query paths around the reports the old model made difficult. I chose MariaDB so reporting could relate queue entries, active sessions, and completed conversations in SQL. That fit dashboards that needed to follow the same work across stages.",
+              "I rewrote the routing process in Python. Its job was to decide whether a message should enter the queue or join an open session and how work should reach an agent. The Node.js backend retained responsibility for persisting the conversation.",
           },
         ],
         failure: {
-          title: "A support channel stops receiving",
+          heading: "Support number replacement",
+          title: "What operators could still see",
           steps: [
-            "A customer’s first message starts a conversation and enters the queue. A second message arrives while an agent is handling it and goes to the same conversation.",
-            "The channel stops receiving messages. The team can still consult the messages the platform already captured.",
+            "The team replaced the blocked number. Operators could still open the conversation history already stored by the platform.",
+            "Users had to contact support again using the replacement number.",
           ],
           boundary:
-            "Persistence preserves the captured conversation. It cannot recover new messages sent to the unavailable channel that never reached the platform.",
+            "The stored history covered messages the platform had received. Later messages sent to the blocked number never reached the platform and could not be recovered.",
         },
         evidence:
-          "The flow and example describe the routing and reporting design. Use across more operations and the resulting reporting capabilities are historical observations. The implementation and operational records are private, so readers cannot independently verify those outcomes from this portfolio.",
+          "The dashboard use and number replacement are observations from production. The number replacement describes continuity within the rebuilt platform. The cutover between the legacy and rebuilt systems, including data validation, is outside the documented scope of this case.",
       },
       "pt-br": {
         title: "Plataforma de Mensageria Omnichannel",
         summary:
-          "Reconstruí uma plataforma de atendimento em uso para encaminhar conversas e gerar relatórios sobre filas, atendimentos em curso e conversas encerradas.",
+          "Liderei e implementei a reconstrução de uma plataforma de atendimento em uso, com acesso parcial ao código legado e apoio de um desenvolvedor júnior. Escolhi MariaDB para facilitar os relatórios e reescrevi em Python o roteador separado. Atendentes e administradores usaram um painel para acompanhar filas, nível de serviço, abandono e tempo de atendimento.",
         introduction:
-          "As equipes de atendimento já usavam a plataforma quando a reconstrução começou, e nossa equipe tinha acesso a apenas parte do código legado. Cada mensagem precisava chegar à conversa certa. A operação também precisava enxergar o que estava na fila e consultar o que aconteceu depois que um atendimento terminou.",
+          "As equipes de atendimento já usavam a plataforma quando a reconstrução começou. Tínhamos acesso a apenas parte do código. Precisei entender como as conversas passavam da fila para os atendentes a partir de uma visão incompleta do sistema.",
         problem:
-          "O modelo de dados no Cassandra dificultava cruzar registros da fila, das sessões ativas e dos atendimentos encerrados para montar painéis operacionais.",
+          "O banco legado apresentava problemas de desempenho, e o modelo de dados no Cassandra dificultava cruzar registros da fila, das sessões abertas e dos atendimentos encerrados.",
         contribution:
-          "Assumi a responsabilidade técnica pela reconstrução, com o apoio de um desenvolvedor júnior. Reestruturei o backend em Node.js, reescrevi em Python o componente de roteamento que já existia em Java e escolhi MariaDB para a nova versão.",
+          "Fui o principal responsável pela implementação, com apoio de um desenvolvedor júnior. Reestruturei o backend em Node.js, mantive Socket.IO para atualizações em tempo real, escolhi MariaDB para persistência e relatórios e reescrevi em Python o processo de roteamento antes em Java.",
         outcome:
-          "A plataforma reconstruída passou a atender mais operações e permitiu gerar relatórios sobre filas, tempo de espera, tempo de atendimento e abandono.",
+          "Atendentes e administradores usaram um painel com indicadores de fila, nível de serviço, abandono e tempo de atendimento. Quando um número de atendimento foi substituído, continuaram a consultar o histórico de conversas já capturado pela plataforma.",
         before: [
-          "Um backend em Node.js com forte acoplamento concentrava o fluxo de atendimento. O roteamento já tinha um componente próprio em Java.",
-          "O modelo de armazenamento no Cassandra dificultava reunir, em um mesmo relatório, os registros das diferentes etapas de uma conversa.",
+          "Um backend em Node.js com forte acoplamento concentrava o fluxo de atendimento. Um processo separado em Java fazia o roteamento.",
+          "Os relatórios precisavam reunir registros que o modelo legado no Cassandra armazenava para etapas diferentes de um atendimento.",
         ],
         after: [
-          "Quando uma mensagem inicia uma conversa, ela entra na fila de atendimento.",
-          "Quando uma mensagem chega durante uma sessão ativa, o roteamento encaminha a mensagem para a conversa em andamento.",
-          "As consultas operacionais no MariaDB acompanham a conversa desde a fila, passando pelo atendimento, até o encerramento.",
+          "O roteador em Python cuidava da entrada na fila, identificava sessões abertas e atribuía atendimentos aos agentes.",
+          "O backend em Node.js persistia eventos, estado das sessões e histórico de conversas independentemente do canal. Socket.IO continuou a entregar atualizações em tempo real.",
+          "O MariaDB permitiu consultar juntos os registros da fila, das sessões e dos atendimentos para alimentar o painel.",
         ],
         decisions: [
           {
-            title: "Manter o roteamento como componente separado",
+            title: "Usar MariaDB para relatórios relacionais",
             explanation:
-              "Reescrevi o componente Java em Python e o mantive separado ao reestruturar o backend em Node.js. Incorporar as regras de roteamento ao núcleo concentraria ali também as decisões sobre o destino das mensagens. Mantê-las em um componente próprio deu a essa responsabilidade um lugar definido na reconstrução.",
+              "Manter o Cassandra exigiria criar caminhos de consulta adicionais para os relatórios. Escolhi MariaDB depois dos problemas de desempenho no banco legado. Assim, pudemos relacionar em SQL os registros das diferentes etapas de um mesmo atendimento.",
           },
           {
-            title: "Adotar um modelo relacional para os relatórios",
+            title: "Substituir o roteador Java e manter o componente separado",
             explanation:
-              "Manter o Cassandra exigiria criar caminhos de consulta específicos para os relatórios que o modelo anterior dificultava. Escolhi MariaDB para relacionar em SQL os registros de fila, as sessões ativas e as conversas encerradas. Assim, os painéis podiam acompanhar o mesmo atendimento ao longo dessas etapas.",
+              "Reescrevi o processo de roteamento em Python. Ele decidia se uma mensagem entrava na fila ou seguia para uma sessão aberta e como o atendimento chegava ao agente. A persistência da conversa continuou sob responsabilidade do backend em Node.js.",
           },
         ],
         failure: {
-          title: "Um canal de atendimento deixa de receber mensagens",
+          heading: "Substituição de número de atendimento",
+          title: "O que os atendentes ainda podiam consultar",
           steps: [
-            "A primeira mensagem de um cliente abre uma conversa e entra na fila. A segunda chega enquanto um atendente está com a sessão ativa e segue para a mesma conversa.",
-            "O canal deixa de receber mensagens. A equipe ainda consegue consultar as mensagens que a plataforma já registrou.",
+            "A equipe substituiu o número bloqueado. Os atendentes ainda conseguiam abrir o histórico de conversas já armazenado pela plataforma.",
+            "Os usuários precisaram entrar em contato novamente pelo novo número.",
           ],
           boundary:
-            "A persistência preserva o histórico capturado. Ela não recupera novas mensagens enviadas ao canal indisponível que nunca chegaram à plataforma.",
+            "O histórico armazenado incluía as mensagens recebidas pela plataforma. As mensagens posteriores enviadas ao número bloqueado não chegaram à plataforma e não puderam ser recuperadas.",
         },
         evidence:
-          "O fluxo e o exemplo descrevem o desenho do roteamento e dos relatórios. O uso em mais operações e os recursos de relatório são resultados observados na época. A implementação e os registros operacionais são privados, por isso esses resultados não podem ser verificados de forma independente pelo portfólio.",
+          "O uso do painel e a troca de número foram observados em produção. A troca de número descreve a continuidade dentro da plataforma já reconstruída. A transição entre o legado e a nova arquitetura, incluindo a validação de dados, está fora do escopo documentado deste estudo.",
       },
     },
   },
@@ -126,92 +128,92 @@ export const professionalCases: readonly ProfessionalCase[] = [
       en: {
         title: "Customer Satisfaction Survey Automation",
         summary:
-          "Built a Python pipeline that replaced semi-manual survey processing and could resume work from recorded progress.",
+          "Starting in 2019, I built a Python workflow to pick up survey lists over SFTP, dispatch surveys mainly by SMS, follow up weekly, and deliver NPS reports. Multiple divisions of the same client reused the modules.",
         introduction:
-          "A semi-manual survey workflow sometimes sent the same survey again. Automating the schedule alone would leave the team with the same question after an interruption: which sends had already happened, and which work was still pending?",
+          "Previously, the team received a list and triggered survey links in a manual or semi-manual process. I designed and implemented an automated workflow while moving into engineering management in 2019.",
         problem:
-          "File intake, dispatch, and follow-up needed a shared record of progress that survived a restart.",
+          "Scheduled jobs needed a way to know which files and stages had finished, which work could be resumed, and which files to exclude after validation.",
         contribution:
-          "I designed and built the modular Python pipeline and its schedulers from scratch, from file ingestion and dispatch through follow-ups, analysis, and export.",
+          "I built the Python scheduler and modules for SFTP intake, file tracking, ingestion, survey dispatch, follow-up, and report delivery. The scheduler cataloged each file key and processing state in the database.",
         outcome:
-          "The pipeline replaced the semi-manual workflow and was reused across operations.",
+          "The workflow replaced the team's manual or semi-manual handling of survey lists and link dispatch. Multiple divisions of the same client used the same modules. An interrupted job could resume from the last consistent state recorded for that file.",
         before: [
-          "The operation prepared and tracked surveys with a mix of manual steps and automation.",
+          "The team received a list and triggered the survey links manually or with partial automation.",
           "Running the workflow again could repeat a send.",
         ],
         after: [
-          "At ingestion, the pipeline records the identity of each input batch and its status, such as seen, invalid, or processed.",
-          "Scheduled stages check the stored progress before dispatch and follow-up. Stages can pick up unfinished work and skip sends already recorded.",
-          "The pipeline analyzes survey results and exports the output.",
+          "The scheduler monitors an inbound SFTP location, records each file's key and state in the database, ingests valid files, and triggers survey sends, mainly by SMS.",
+          "A weekly job follows up on surveys without responses.",
+          "A periodic job generates a CSV with Net Promoter Score (NPS) analysis and delivers it to a separate outbound SFTP location.",
         ],
         decisions: [
           {
-            title: "Store progress in the database",
+            title: "Persist identity and progress for each file",
             explanation:
-              "A scheduler can remember progress in memory only while its process is alive. I stored batch identity and stage progress in the database so a later run could look up where that batch had stopped.",
+              "The scheduler records the file key and progress in the database so a restarted job can look up the last consistent state for that file.",
           },
           {
-            title: "Record progress by stage instead of marking the whole batch done",
+            title: "Track progress by stage",
             explanation:
-              "A single completion flag would leave a partial run ambiguous. With stage-level progress, a scheduled job can distinguish an invalid input from pending work and skip a recorded send while allowing the remaining stages to proceed.",
+              "Stage-level records let a later run skip invalid files and sends already recorded as complete while picking up unfinished work on valid input.",
           },
         ],
         failure: {
-          title: "A restarted job sees the same batch again",
+          title: "A restarted job sees the same file again",
           steps: [
-            "A job reads the batch after a restart and sees that its campaign was already recorded as sent. It skips that dispatch.",
-            "A batch marked invalid stays out of dispatch. A batch with a valid input and an unfinished stage can be picked up from its recorded progress.",
+            "An invalid file stays out of dispatch. For a valid file, the job reads the last consistent state recorded for it and resumes the unfinished stages.",
+            "If the job finds a send already recorded as complete, it skips that send.",
           ],
           boundary:
-            "The check prevents repeats for sends already recorded. If a dispatch succeeds just before a failure and the send record was never written, the check alone cannot rule out a duplicate.",
+            "If the external send succeeds before the job saves that success locally and the job is interrupted, a retry can still send a duplicate.",
         },
         evidence:
-          "The flow explains what the stored state can tell a restarted job. The example illustrates the design. Replacement and reuse are historical observations. The implementation and operational records are private, so readers cannot independently verify those outcomes from this portfolio.",
+          "Replacement of the semi-manual workflow and module reuse were observed in operation. The restart example illustrates what the recorded state can establish. Source code and operational records are private.",
       },
       "pt-br": {
         title: "Automação de Pesquisas de Satisfação",
         summary:
-          "Criei um pipeline em Python que substituiu o fluxo semimanual de pesquisas e permitiu retomar o processamento a partir do progresso registrado.",
+          "A partir de 2019, construí um fluxo em Python para receber listas por SFTP, enviar pesquisas principalmente por SMS, fazer lembretes semanais e entregar relatórios de NPS. Várias divisões do mesmo cliente reutilizaram os módulos.",
         introduction:
-          "O fluxo semimanual de pesquisas de satisfação às vezes disparava a mesma pesquisa de novo. Automatizar só o agendamento deixaria a equipe com a mesma dúvida depois de uma interrupção: quais disparos já aconteceram e o que ainda ficou pendente?",
+          "Antes, a equipe recebia uma lista e disparava os links de pesquisa em um processo manual ou semimanual. Projetei e implementei um fluxo automatizado durante minha transição para a gestão de engenharia em 2019.",
         problem:
-          "A entrada de arquivos, o disparo e o acompanhamento precisavam consultar um registro de progresso que sobrevivesse a reinicializações.",
+          "As rotinas agendadas precisavam identificar quais arquivos e etapas já tinham sido concluídos, quais tarefas podiam ser retomadas e quais arquivos deveriam ficar fora do envio após a validação.",
         contribution:
-          "Projetei e implementei do zero o pipeline modular em Python e o agendamento das rotinas, da leitura dos arquivos e do disparo até o acompanhamento, a análise e a exportação.",
+          "Construí o agendador em Python e os módulos de recebimento por SFTP, controle de arquivos, leitura dos dados, disparo, lembretes e entrega de relatórios. O agendador catalogava no banco a chave e o estado de processamento de cada arquivo.",
         outcome:
-          "O pipeline substituiu o fluxo semimanual e foi reutilizado em outras operações.",
+          "O fluxo substituiu o processo manual ou semimanual de receber listas e disparar links. Várias divisões do mesmo cliente usaram os mesmos módulos. Após uma interrupção, a rotina podia retomar o processamento a partir do último estado consistente registrado para o arquivo.",
         before: [
-          "A operação preparava e acompanhava as pesquisas combinando etapas manuais e automatizadas.",
-          "Executar o fluxo de novo podia repetir um disparo.",
+          "A equipe recebia uma lista e disparava os links de pesquisa manualmente ou com automação parcial.",
+          "Executar novamente o fluxo podia repetir um disparo.",
         ],
         after: [
-          "Na entrada, o pipeline registra a identidade de cada lote e seu estado, como recebido, inválido ou processado.",
-          "As rotinas agendadas consultam o progresso registrado antes do disparo e do acompanhamento. Assim, podem retomar etapas pendentes e pular disparos já registrados.",
-          "O pipeline analisa as respostas e exporta os resultados.",
+          "O agendador monitora um local de entrada via SFTP, registra no banco a chave e o estado de cada arquivo, processa os arquivos válidos e dispara as pesquisas, principalmente por SMS.",
+          "Uma rotina semanal envia lembretes para as pesquisas sem resposta.",
+          "Uma rotina periódica gera um CSV com a análise de Net Promoter Score (NPS) e o entrega em outro local via SFTP, dedicado à saída.",
         ],
         decisions: [
           {
-            title: "Persistir o progresso no banco de dados",
+            title: "Persistir a identidade e o progresso de cada arquivo",
             explanation:
-              "O agendador só consegue manter o progresso em memória enquanto o processo está ativo. Registrei no banco a identidade do lote e o progresso por etapa para que uma execução posterior pudesse identificar onde o processamento havia parado.",
+              "O agendador registra no banco a chave do arquivo e seu progresso. Após reiniciar, a rotina consegue consultar o último estado consistente salvo para aquele arquivo.",
           },
           {
             title: "Registrar o progresso por etapa",
             explanation:
-              "Uma única marca de conclusão deixaria em aberto o que aconteceu numa execução parcial. Com o progresso por etapa, a rotina consegue distinguir uma entrada inválida de trabalho pendente e pular um disparo já registrado enquanto dá sequência às demais etapas.",
+              "Os registros por etapa permitem que uma execução posterior pule arquivos inválidos e disparos já registrados como concluídos e retome as etapas pendentes dos arquivos válidos.",
           },
         ],
         failure: {
-          title: "Após reiniciar, a rotina encontra o mesmo lote",
+          title: "Após reiniciar, a rotina encontra o mesmo arquivo",
           steps: [
-            "A rotina lê o lote depois de reiniciar e encontra a campanha registrada como enviada. Ela pula esse disparo.",
-            "Um lote marcado como inválido fica fora do disparo. Quando a entrada é válida e há uma etapa pendente, a rotina pode retomar o lote a partir do progresso registrado.",
+            "Um arquivo inválido fica fora do disparo. Para um arquivo válido, a rotina consulta o último estado consistente registrado e retoma as etapas pendentes.",
+            "Se encontrar um disparo registrado como concluído, a rotina pula esse disparo.",
           ],
           boundary:
-            "A consulta evita repetir disparos já registrados. Se o envio acontecer pouco antes de uma falha e seu registro não chegar a ser gravado, essa consulta por si só não impede um disparo duplicado.",
+            "Se o envio externo for bem-sucedido e a rotina for interrompida antes de salvar esse sucesso localmente, uma nova tentativa ainda pode duplicar o disparo.",
         },
         evidence:
-          "O fluxo explica o que a rotina consegue determinar pelo estado registrado ao reiniciar. O exemplo ilustra o desenho. A substituição do fluxo e o reaproveitamento são observações da época. A implementação e os registros operacionais são privados, por isso esses resultados não podem ser verificados de forma independente pelo portfólio.",
+          "A substituição do fluxo semimanual e o reaproveitamento dos módulos foram observados em operação. O exemplo de retomada ilustra o que se pode determinar a partir do estado registrado. O código e os registros operacionais são privados.",
       },
     },
   },
