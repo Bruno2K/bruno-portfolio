@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { type Locale } from "@/i18n/config";
-import { localizePath, serializeLocaleCookie } from "@/i18n/routing";
+import { getLanguageSwitchPath, serializeLocaleCookie } from "@/i18n/routing";
 import { cx } from "@/lib/cx";
 
 type LanguageSwitcherProps = {
@@ -31,7 +31,7 @@ export function LanguageSwitcher({ locale, labels, onNavigate }: LanguageSwitche
     );
     const currentLocation = `${pathname}${window.location.search}${window.location.hash}`;
     onNavigate?.();
-    window.location.assign(localizePath(nextLocale, currentLocation));
+    window.location.assign(getLanguageSwitchPath(nextLocale, currentLocation));
   };
 
   return (

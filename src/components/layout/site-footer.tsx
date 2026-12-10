@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import type { Locale } from "@/i18n/config";
-import { localizePath } from "@/i18n/routing";
+import { localizePath, servicesPath } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n/types";
 
 type SiteFooterProps = {
@@ -29,6 +29,13 @@ export function SiteFooter({ locale, site, footerNav, copy }: SiteFooterProps) {
                 </Link>
               </li>
             ))}
+            {locale === "pt-br" && (
+              <li>
+                <Link href={localizePath(locale, servicesPath)} className="nav-link">
+                  Serviços
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
         <div>

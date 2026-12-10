@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  getLanguageSwitchPath,
   getLocaleFromPathname,
   localizePath,
   negotiateLocale,
@@ -58,5 +59,16 @@ test("manual preference cookie is persistent, site-wide, Lax, and Secure on HTTP
   assert.equal(
     serializeLocaleCookie("en", false),
     "NEXT_LOCALE=en; Max-Age=31536000; Path=/; SameSite=Lax",
+  );
+});
+
+test("switching from Portuguese-only services opens the English home", () => {
+  assert.equal(
+    getLanguageSwitchPath("en", "/pt-br/servicos?source=footer#contato"),
+    "/en",
+  );
+  assert.equal(
+    getLanguageSwitchPath("en", "/pt-br/contact?source=services#main"),
+    "/en/contact?source=services#main",
   );
 });

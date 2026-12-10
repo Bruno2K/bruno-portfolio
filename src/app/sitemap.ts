@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { en } from "@/i18n/dictionaries/en";
+import { servicesPath } from "@/i18n/routing";
+import { getLocalizedCanonicalUrl } from "@/lib/metadata";
 import { createLocalizedSitemap } from "@/i18n/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,9 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (project) => `/side-projects/${project.slug}`,
   );
 
-  return createLocalizedSitemap([
+  const entries = createLocalizedSitemap([
     ...staticPaths,
     ...projectPaths,
     ...evidencePaths,
   ]);
+  const servicesUrl = getLocalizedCanonicalUrl("pt-br", servicesPath);
+  if (servicesUrl) entries.push({ url: servicesUrl });
+
+  return entries;
 }
