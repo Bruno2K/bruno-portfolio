@@ -168,6 +168,9 @@ export const ptBr = {
         "Um marketplace de itens únicos projetado para evitar overselling e divergência de estado por meio de reservas transacionais, pedidos idempotentes, reconciliação de pagamentos e evidências documentadas de modos de falha.",
       stack: "TypeScript · Node.js · Express · PostgreSQL · Prisma · Docker · k6",
       liveUrl: "https://neon.brunoalgumacoisa.com/",
+      liveLabel: "Navegar pelo marketplace",
+      liveNote:
+        "O catálogo público pode estar vazio. Os testes e a documentação de arquitetura mostram como o checkout funciona.",
       year: "2026",
       role: "Arquitetura e implementação de backend",
       overview:
@@ -361,6 +364,9 @@ export const ptBr = {
         "Uma plataforma social comunitária que combina APIs HTTP com mensageria real-time autenticada, contratos de eventos validados, persistência PostgreSQL e uma baseline de verificação inspecionável.",
       stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
       liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
+      liveLabel: "Abrir app (requer login)",
+      liveNote:
+        "Para avaliar a mensageria sem conta, consulte os testes de chat e de sessão na seção de evidências de engenharia acima.",
       year: "2026",
       role: "Arquitetura e implementação full-stack",
       overview:
@@ -479,13 +485,18 @@ export const ptBr = {
   "summary": "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
   "stack": "NestJS · Prisma · PostgreSQL · Next.js",
   "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "liveLabel": "Ver repositório",
   "year": "2026",
   "role": "Engenharia de software em documentos e revisões",
   "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
   "sections": [
     {
-      "heading": "Fronteira de governança",
-      "body": "O acesso aos documentos depende da organização ativa e das permissões do usuário no projeto. Quem publica uma revisão não pode aprová-la. Uma exceção formal aprovada permite liberar uma etapa do projeto mantendo visível o requisito pendente. A aprovação documental segue seu próprio fluxo de revisão."
+      "heading": "Liberar uma etapa com um requisito pendente",
+      "body": "Em um projeto BIM fictício, a revisão de um desenho ainda está em análise quando a equipe precisa iniciar a próxima etapa. Uma pessoa autorizada pode liberar essa etapa explicitamente após a aprovação de uma exceção formal para o requisito de aprovação do desenho. O registro da liberação mostra a exceção e o requisito continua visivelmente pendente."
+    },
+    {
+      "heading": "Manter a aprovação documental separada",
+      "body": "A aprovação documental continua seguindo seu próprio fluxo. Quem publica uma revisão não pode aprová-la, e o acesso continua sujeito à organização ativa e às permissões do projeto. Só quem tem permissão para liberar a etapa pode fazê-lo. Quem solicitou a exceção não pode aprová-la nem usá-la para liberar a etapa. Bloquear toda etapa até cumprir todos os requisitos pode atrasar trabalho que já poderia começar. Uma liberação sem registro ocultaria a pendência. A exceção registrada preserva o motivo pelo qual a etapa avançou."
     },
     {
       "heading": "Escopo da entrega",
@@ -506,7 +517,7 @@ export const ptBr = {
     {
       "label": "Decisão de governança",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "Como uma exceção aprovada permite liberar uma etapa com um requisito ainda pendente e visível."
+      "description": "A decisão de arquitetura explica as exceções por requisito e como elas são registradas na liberação."
     }
   ],
   "accent": "wash"
@@ -523,24 +534,24 @@ export const ptBr = {
       overview: "O Precursor moderniza o backend usado por equipes operacionais no atendimento por WhatsApp. O WhatsApp é o canal de mensageria. O trabalho de confiabilidade preserva o que os atendentes pretendem enviar e permite que tarefas independentes prossigam em segundo plano.",
       sections: [
         {
-          heading: "Manter o conteúdo da mensagem consistente",
+          heading: "Separar o canal do núcleo de atendimento",
           body:
-            "A legenda de um anexo fica no registro da conversa e na intenção de envio enfileirada. Quando uma nova tentativa traz dados conflitantes, o backend preserva o conteúdo da solicitação original.",
+            "O WhatsApp e o núcleo do atendimento estavam acoplados. A decisão de design é concentrar o comportamento específico do canal na camada de mensageria e manter o histórico das conversas no núcleo do atendimento. A implementação dessa separação segue sem verificação pública.",
         },
         {
-          heading: "Isolar falhas no processamento em segundo plano",
+          heading: "Manter o histórico e a intenção de envio consistentes",
           body:
-            "Cada etapa independente tem a oportunidade de rodar mesmo quando uma etapa anterior falha.",
+            "A legenda do anexo fica tanto no histórico da conversa quanto na intenção de envio enfileirada. Uma nova tentativa com dados divergentes preserva o primeiro registro. Se a gravação do histórico falhar, a operação é revertida para evitar que fique uma intenção de envio sem a entrada correspondente no histórico.",
         },
         {
-          heading: "Exemplo ilustrativo com dados fictícios",
+          heading: "O que um atendente poderia ver",
           body:
-            "Um atendente anexa agenda.pdf com a legenda “Agenda de quinta-feira”. Uma nova tentativa envia “Agenda de sexta-feira” para a mesma solicitação. A legenda original de quinta-feira permanece no registro da conversa e na intenção de envio.",
+            "Em um exemplo fictício, um atendente anexa agenda.pdf com “Agenda de quinta-feira”. Uma nova tentativa da mesma solicitação traz “Agenda de sexta-feira”, mas o atendente ainda veria quinta-feira no histórico, como na intenção de envio original. Se uma etapa em segundo plano falhar, as etapas independentes podem continuar. Qualquer recuperação interna deve ocorrer separadamente de um novo envio ao contato.",
         },
         {
           heading: "Escopo da validação",
           body:
-            "Testes internos verificaram a preservação da legenda, as novas tentativas com dados conflitantes e o isolamento entre etapas em segundo plano. A verificação automatizada passou em uma branch que aguarda integração à principal.",
+            "Verificações internas em uma branch cobriram a preservação da legenda, novas tentativas com dados divergentes, a reversão em caso de falha ao gravar o histórico e a continuidade de etapas independentes em segundo plano. Essas verificações se limitam ao comportamento interno na branch. A implantação em produção e a garantia de uma única entrega ao contato seguem sem confirmação.",
         },
       ],
       accent: "wash",
@@ -744,13 +755,10 @@ export const ptBr = {
       evidenceTitle: "Inspecione as afirmações.",
       evidenceIntro:
         "Estes links apontam para os artefatos do repositório que sustentam as afirmações de arquitetura e confiabilidade acima.",
-      viewLiveProduct: "Ver produto online",
       exploreProject: "Explorar projeto",
       inspectSource: "Inspecionar código",
       exploreArchitecture: "Explorar arquitetura",
       allProjects: "Todos os projetos",
-      liveProductNote:
-        "O produto online mostra a experiência do cliente. O repositório e os links de arquitetura mostram as decisões de engenharia, o tratamento de falhas e as evidências por trás dele.",
       next: "Próximo",
     },
     sideProjectsIndex: {

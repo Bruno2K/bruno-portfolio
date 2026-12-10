@@ -116,13 +116,10 @@ export const en = {
       evidenceTitle: "Inspect the claims.",
       evidenceIntro:
         "These links point to the repository artifacts behind the architecture and reliability claims above.",
-      viewLiveProduct: "View Live Product",
       exploreProject: "Explore Project",
       inspectSource: "Inspect Source",
       exploreArchitecture: "Explore Architecture",
       allProjects: "All projects",
-      liveProductNote:
-        "The live product shows the customer experience. The repository and architecture links show the engineering decisions, failure handling, and evidence behind it.",
       next: "Next",
     },
     sideProjectsIndex: {

@@ -16,6 +16,8 @@ export type Project = {
   summary: string;
   stack: string;
   liveUrl?: string;
+  liveLabel?: string;
+  liveNote?: string;
   year: string;
   role: string;
   overview: string;
@@ -46,6 +48,9 @@ export const projects: Project[] = [
       "A unique-item marketplace designed to prevent overselling and state drift through transactional reservations, idempotent orders, payment reconciliation, and documented failure-mode evidence.",
     stack: "TypeScript · Node.js · Express · PostgreSQL · Prisma · Docker · k6",
     liveUrl: "https://neon.brunoalgumacoisa.com/",
+    liveLabel: "Browse the marketplace",
+    liveNote:
+      "The public catalog may be empty. The linked tests and architecture documentation show how checkout works.",
     year: "2026",
     role: "Backend architecture & implementation",
     overview:
@@ -229,6 +234,9 @@ export const projects: Project[] = [
       "A community social platform combining HTTP APIs with authenticated real-time messaging, validated event contracts, PostgreSQL persistence, and an inspectable verification baseline.",
     stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
     liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
+    liveLabel: "Open app (login required)",
+    liveNote:
+      "To review messaging without an account, see the chat and session tests in the engineering evidence section above.",
     year: "2026",
     role: "Full-stack architecture & implementation",
     overview:
@@ -347,13 +355,18 @@ export const projects: Project[] = [
   "summary": "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
   "stack": "NestJS · Prisma · PostgreSQL · Next.js",
   "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "liveLabel": "View repository",
   "year": "2026",
   "role": "Software engineering for documents and revisions",
   "overview": "Project teams need to agree on which revision they can use. Amber keeps a stable document identity across revisions and separates publishing a revision from approving it.",
   "sections": [
     {
-      "heading": "Governance boundary",
-      "body": "Document access depends on the active organization and the user’s permissions in the project. A publisher cannot approve their own revision. An approved formal exception allows a project stage to be released while the unmet requirement remains visible. Document approval follows its own revision workflow."
+      "heading": "Release a stage with an open requirement",
+      "body": "In a fictional BIM project, a drawing revision is still under review when the team needs to start the next stage. An authorized person can explicitly release that stage once a formal exception for the drawing’s approval requirement is approved. The release record shows the exception and the requirement stays visibly unmet."
+    },
+    {
+      "heading": "Keep revision approval separate",
+      "body": "Document approval still follows its own workflow. The publisher cannot approve their own revision, and access still depends on the active organization and project permissions. The person who releases the stage needs permission to do so. The requester cannot approve their own exception or use it to release the stage. Blocking every stage until all requirements are met can delay work that could proceed. A silent override would hide the gap. A recorded exception preserves the reason the stage advanced."
     },
     {
       "heading": "Delivery scope",
@@ -374,7 +387,7 @@ export const projects: Project[] = [
     {
       "label": "Governance decision",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "How an approved exception allows a stage to be released with an unmet requirement still visible."
+      "description": "The decision record explains requirement-specific exceptions and how they are recorded at release."
     }
   ],
   "accent": "wash"
@@ -391,24 +404,24 @@ export const projects: Project[] = [
     overview: "Precursor modernizes the backend that supports operational teams handling WhatsApp conversations. WhatsApp provides the messaging channel. The reliability work focuses on preserving what operators intend to send and keeping independent background tasks moving.",
     sections: [
       {
-        heading: "Keep message content consistent",
+        heading: "Keep WhatsApp at the boundary",
         body:
-          "An attachment caption belongs in both the conversation record and the queued send intent. When a request is retried with conflicting data, the backend preserves the content from the original request.",
+          "WhatsApp and the core support workflow were coupled. The design calls for keeping channel-specific behavior at the messaging boundary and keeping conversation history in the support core. The public case describes this as a design decision. Implementation of that split is unverified here.",
       },
       {
-        heading: "Isolate failures in background processing",
+        heading: "Keep the history and send intent consistent",
         body:
-          "Each independent processing step gets a chance to run even when an earlier step fails.",
+          "Keep the attachment caption in both the conversation history and the queued send intent. A retry with conflicting data preserves the first record. If writing the history fails, roll back the operation so a send intent cannot remain without its matching history entry.",
       },
       {
-        heading: "Illustrative example with fictional data",
+        heading: "What an operator could see",
         body:
-          "An operator attaches schedule.pdf with the caption “Schedule for Thursday.” A retry submits “Schedule for Friday” for the same request. The original Thursday caption stays in both the conversation record and the send intent.",
+          "In a fictional example, an operator attaches schedule.pdf with “Schedule for Thursday.” A retry of the same request carries “Schedule for Friday,” but the operator would still see Thursday in the history, matching the original send intent. If a background step fails, independent steps can continue. Any internal recovery must stay separate from sending another message to the contact.",
       },
       {
         heading: "Validation scope",
         body:
-          "Internal tests verified caption preservation, conflicting retries, and isolation between background steps. The automated check passed on a branch awaiting integration into the main branch.",
+          "Internal checks on a branch covered caption preservation, conflicting retries, rollback on history-write failure, and continuation of independent background steps. These branch checks establish internal behavior only. Production rollout and exactly-once delivery remain unverified.",
       },
     ],
     accent: "wash",
