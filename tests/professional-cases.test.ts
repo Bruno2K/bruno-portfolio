@@ -11,8 +11,11 @@ import {
 test("professional cases keep stable, unique slugs and complete copy for both locales", () => {
   const slugs = professionalCases.map(({ slug }) => slug);
   assert.equal(new Set(slugs).size, slugs.length);
-  assert.ok(slugs.includes("messaging-platform"));
-  assert.ok(slugs.includes("feedback-automation"));
+  assert.deepEqual(slugs, [
+    "messaging-platform",
+    "feedback-automation",
+    "manufacturing-operations",
+  ]);
 
   for (const { slug, copy } of professionalCases) {
     assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);

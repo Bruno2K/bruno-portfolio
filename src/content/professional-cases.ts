@@ -215,4 +215,101 @@ export const professionalCases: readonly ProfessionalCase[] = [
       },
     },
   },
+  {
+    slug: "manufacturing-operations",
+    copy: {
+      en: {
+        title: "Manufacturing Operations Platform",
+        summary:
+          "Worked across APIs, relational data models, and the operations dashboard to connect product engineering, costing, and production orders in a modular monolith.",
+        introduction:
+          "Measurements and pilot samples are part of the engineering work captured in a product’s technical sheet. The platform connects that product information with costing and production orders. When an operator opens an order to review a revision, the application has to resolve the right order before it can show the right revision.",
+        problem:
+          "Older and newer modules coexist in the same application. Changes to order and revision handling had to preserve established business rules across module boundaries.",
+        contribution:
+          "I worked hands-on across the APIs, relational data models, and operations dashboard, carrying changes through those layers as the application evolved.",
+        outcome:
+          "In a synthetic before-and-after check, the revised lookup returned the intended revision over HTTP. A database check confirmed that the revision belonged to the intended order.",
+        before: [
+          "An operator opens a production order from the dashboard and requests its revision.",
+          "In the synthetic example, the lookup uses the order number the operator sees as the internal order ID. It finds a revision linked to a different order.",
+        ],
+        after: [
+          "The operator opens the same order by its visible order number.",
+          "The API resolves that number to the intended order and uses the internal ID to load its revision.",
+          "The dashboard receives the revision for the order the operator selected.",
+        ],
+        decisions: [
+          {
+            title: "Keep changes within the modular monolith",
+            explanation:
+              "Older and newer modules could coexist while changes were delivered one workflow at a time. Each slice could be checked against the business rules the connected modules already relied on.",
+          },
+          {
+            title: "Separate the order number from the internal ID",
+            explanation:
+              "The order number identifies the order in the operator’s workflow. The internal ID identifies the database row that revisions reference. Resolving the order number at the API boundary gives the revision query the key its relationship expects.",
+          },
+        ],
+        failure: {
+          title: "An order number matches another order’s internal ID",
+          steps: [
+            "Create two synthetic orders with distinct revisions. Give the first order a visible number equal to the second order’s internal ID.",
+            "Request the first order’s revision over HTTP. With the two identifiers treated as interchangeable, the response contains the second order’s revision. Check the revision’s order relationship in the database to confirm the mismatch.",
+            "Repeat the request after separating the identifiers in the lookup. Check that the HTTP response contains the first order’s revision and that the database links it to the first order’s internal ID.",
+          ],
+          boundary:
+            "This check establishes which order the revision lookup resolves in the synthetic scenario. Production behavior and business impact are outside its scope.",
+        },
+        evidence:
+          "A standalone reproduction compares the before-and-after HTTP responses with the revision’s order relationship in a relational database. The reproduction uses synthetic records.",
+      },
+      "pt-br": {
+        title: "Plataforma de Operações Industriais",
+        summary:
+          "Atuei nas APIs, nos modelos relacionais e no painel operacional de um monólito modular que conecta engenharia de produto, custos e ordens de produção.",
+        introduction:
+          "Medidas e amostras piloto fazem parte do trabalho de engenharia registrado na ficha técnica do produto. A plataforma conecta essas informações à apuração de custos e às ordens de produção. Quando alguém abre uma ordem para consultar uma revisão, o sistema precisa localizar a ordem certa para exibir a revisão correspondente.",
+        problem:
+          "Módulos mais antigos e mais novos convivem na mesma aplicação. Alterações na consulta de ordens e revisões precisavam preservar as regras de negócio já usadas pelos módulos envolvidos.",
+        contribution:
+          "Trabalhei diretamente nas APIs, nos modelos relacionais e no painel operacional, implementando mudanças de ponta a ponta nessas camadas conforme a aplicação evoluía.",
+        outcome:
+          "Na comparação com dados sintéticos, a consulta revisada retornou por HTTP a revisão esperada. A conferência no banco confirmou que ela pertencia à ordem selecionada.",
+        before: [
+          "Uma pessoa da operação abre uma ordem de produção no painel e solicita a revisão.",
+          "No exemplo sintético, a consulta usa o número da ordem exibido no painel como se fosse seu identificador interno. Ela encontra uma revisão vinculada a outra ordem.",
+        ],
+        after: [
+          "A pessoa abre a mesma ordem pelo número exibido no painel.",
+          "A API localiza a ordem por esse número e usa o identificador interno para buscar a revisão.",
+          "O painel recebe a revisão da ordem selecionada.",
+        ],
+        decisions: [
+          {
+            title: "Evoluir os fluxos dentro do monólito modular",
+            explanation:
+              "A convivência entre módulos antigos e novos permitia entregar as mudanças em etapas, um fluxo por vez. Assim, cada entrega podia ser conferida com as regras de negócio que os módulos envolvidos já usavam.",
+          },
+          {
+            title: "Distinguir o número da ordem do identificador interno",
+            explanation:
+              "O número identifica a ordem no fluxo da operação. O identificador interno aponta para o registro no banco ao qual as revisões estão vinculadas. Resolver o número na API permite usar na consulta a chave prevista nesse relacionamento.",
+          },
+        ],
+        failure: {
+          title: "O número de uma ordem coincide com o identificador interno de outra",
+          steps: [
+            "Crie duas ordens sintéticas, cada uma com sua própria revisão. Use como número da primeira ordem o identificador interno da segunda.",
+            "Solicite por HTTP a revisão da primeira ordem. Com os identificadores tratados como equivalentes, a resposta traz a revisão da segunda. Confira o vínculo da revisão no banco para confirmar a divergência.",
+            "Repita a solicitação após distinguir os identificadores na consulta. Confira se a resposta HTTP traz a revisão da primeira ordem e se o banco vincula essa revisão ao identificador interno da primeira ordem.",
+          ],
+          boundary:
+            "A verificação confirma qual ordem a consulta resolve no cenário sintético. Comportamento em produção e impacto no negócio estão fora do escopo.",
+        },
+        evidence:
+          "Uma reprodução isolada com dados sintéticos compara as respostas HTTP de antes e depois com o vínculo entre revisão e ordem em um banco relacional.",
+      },
+    },
+  },
 ];

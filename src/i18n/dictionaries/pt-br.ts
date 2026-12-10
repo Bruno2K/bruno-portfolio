@@ -119,21 +119,6 @@ export const ptBr = {
         "Veja o Neon Arsenal para evidências de testes de transações concorrentes, webhooks de pagamento duplicados e recuperação de falhas. Veja o Team Scrapbook para mensageria em tempo real e entrega de notificações. Veja o Amber para governança, incluindo aprovações de documentos e exceções formais.",
     },
   ],
-  professionalSystems: [
-    {
-      title: "Plataforma de Operações Industriais",
-      domain: "Operações industriais",
-      problem:
-        "Uma operação rica em regras de domínio precisava de um único sistema para coordenar fluxos de produção, regras de negócio e dados entre módulos conectados.",
-      role: "Implementei a aplicação end to end entre APIs backend, modelos relacionais de dados e a interface web operacional.",
-      approach:
-        "Modelei fluxos de produção e regras de negócio em um núcleo relacional, expus esses comportamentos por APIs e conectei o frontend entre os módulos da aplicação.",
-      delivery:
-        "A implementação reuniu dados, serviços e fluxos voltados aos operadores em uma única aplicação coesa.",
-      evidenceBoundary:
-        "Experiência profissional; a identidade do cliente e os artefatos de implementação permanecem privados.",
-    },
-  ],
   projects: [
     {
       slug: "neon-arsenal-market",
@@ -684,10 +669,6 @@ export const ptBr = {
       professionalSystemsTitle: "Sistemas Profissionais e Entrega",
       professionalSystemsIntro:
         "Reconstrução de um sistema de atendimento, automação de pesquisas de satisfação e desenvolvimento de software para operações industriais.",
-      businessProblem: "Problema de negócio",
-      myRole: "Meu papel",
-      technicalApproach: "Abordagem técnica",
-      delivery: "Entrega",
       experienceIndex: "(03) Experiência Profissional",
       experienceTitle:
         "Da engenharia full-stack à liderança — e de volta à entrega hands-on.",
