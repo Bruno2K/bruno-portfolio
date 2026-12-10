@@ -61,7 +61,8 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
                 key={item.label}
                 href={localizePath(locale, item.href)}
                 className="nav-link"
-                data-active={pathname === item.href ? "true" : undefined}
+                aria-current={pathname === localizePath(locale, item.href) ? "page" : undefined}
+                data-active={pathname === localizePath(locale, item.href) ? "true" : undefined}
               >
                 {item.label}
               </Link>
@@ -115,6 +116,7 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
                 key={item.label}
                 href={localizePath(locale, item.href)}
                 className="font-display text-ink text-[22px] tracking-[-0.01em]"
+                aria-current={pathname === localizePath(locale, item.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {item.label}

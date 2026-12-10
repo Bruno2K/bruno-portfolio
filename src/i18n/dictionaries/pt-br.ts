@@ -1,3 +1,4 @@
+import { experiencePath } from "../routing.ts";
 import type { Dictionary } from "../types.ts";
 
 export const ptBr = {
@@ -27,13 +28,13 @@ export const ptBr = {
   },
   nav: [
     { label: "Sobre", href: "/#about" },
-    { label: "Foco", href: "/#experience" },
-    { label: "Projetos", href: "/#projects" },
+    { label: "Experiência Profissional", href: experiencePath },
+    { label: "Projetos Pessoais", href: "/#projects" },
   ],
   footerNav: [
     { label: "Sobre", href: "/#about" },
-    { label: "Foco de engenharia", href: "/#experience" },
-    { label: "Projetos", href: "/projects" },
+    { label: "Experiência Profissional", href: experiencePath },
+    { label: "Projetos Pessoais", href: "/projects" },
     { label: "Contato", href: "/contact" },
   ],
   trustedBy: [
@@ -132,33 +133,29 @@ export const ptBr = {
       evidenceBoundary:
         "Experiência profissional; a identidade do cliente e os artefatos de implementação permanecem privados.",
     },
-    {
-      title: "Plataforma de Mensageria Omnichannel",
-      domain: "Mensageria e operações de atendimento",
-      problem:
-        "Uma plataforma legada de atendimento precisava separar integrações de canais dos fluxos centrais para evoluir com fronteiras mais claras.",
-      role: "Liderei a reconstrução de uma plataforma legada de atendimento e, depois, orientei sua evolução arquitetural com equipes de engenharia.",
-      approach:
-        "Ao longo dessas fases, o trabalho estabeleceu fronteiras mais claras entre canais, modelos de dados e fluxos operacionais, mantendo integrações externas separadas do núcleo.",
-      delivery:
-        "A base reconstruída sustentou a evolução contínua entre canais de comunicação e fluxos operacionais.",
-      evidenceBoundary:
-        "Experiência profissional; a identidade do cliente e os artefatos de implementação permanecem privados.",
-    },
-    {
-      title: "Automação de Feedback de Clientes",
-      domain: "Automação operacional",
-      problem:
-        "Operações manuais de feedback exigiam ingestão repetível de dados, processamento agendado, rastreamento de estado e consolidação de resultados entre sistemas externos.",
-      role: "Projetei e implementei o pipeline de automação, incluindo jobs em Python, integrações, estados persistidos e consolidação operacional dos resultados.",
-      approach:
-        "Ingeri arquivos e dados, agendei jobs de processamento, persisti transições de estado e usei retries conscientes do estado para evitar processamento duplicado.",
-      delivery:
-        "O sistema substituiu uma sequência manual por um fluxo automatizado que tornou o processamento e a recuperação explícitos.",
-      evidenceBoundary:
-        "Experiência profissional; a identidade do cliente e os artefatos de implementação permanecem privados.",
-    },
   ],
+  professionalCases: {
+    "messaging-platform": {
+      title: "Plataforma de Mensageria Omnichannel",
+      summary: "Reconstruí em Node.js uma plataforma de atendimento que passou a servir mais de uma operação.",
+      challenge:
+        "O sistema de atendimento já existia, mas a equipe tinha acesso a apenas parte do código legado.",
+      role: "Fui o responsável técnico pela reconstrução, com o apoio de um desenvolvedor júnior.",
+      decision:
+        "Reestruturei o backend Node.js e separei o roteamento do atendimento do núcleo da aplicação. Adotei um banco relacional para facilitar consultas operacionais e relatórios sobre conversas em fila, em atendimento e encerradas.",
+      outcome: "A plataforma passou a atender mais de uma operação.",
+    },
+    "feedback-automation": {
+      title: "Automação de Pesquisas de Satisfação",
+      summary: "Criei um pipeline em Python para automatizar o processamento de pesquisas e retomar o fluxo após falhas.",
+      challenge:
+        "Uma operação de atendimento preparava e acompanhava pesquisas de satisfação com etapas manuais.",
+      role: "Projetei e implementei o pipeline em Python.",
+      decision:
+        "O pipeline recebia os arquivos, registrava o estado de cada processamento, agendava o acompanhamento e entregava os resultados para análise. Se uma etapa falhasse, o processo podia ser retomado sem repetir os disparos já registrados.",
+      outcome: "A automação substituiu o fluxo semimanual e foi reutilizada em outras operações.",
+    },
+  },
   projects: [
     {
       slug: "neon-arsenal-market",
@@ -708,7 +705,7 @@ export const ptBr = {
       professionalSystemsIndex: "Experiência Profissional",
       professionalSystemsTitle: "Sistemas Profissionais e Entrega",
       professionalSystemsIntro:
-        "Uma seleção de sistemas profissionais que implementei ou ajudei a liderar. Identidades de clientes e artefatos de implementação permanecem privados; papéis e decisões técnicas são descritos sem exagerar resultados.",
+        "Reconstrução de um sistema de atendimento, automação de pesquisas de satisfação e desenvolvimento de software para operações industriais.",
       businessProblem: "Problema de negócio",
       myRole: "Meu papel",
       technicalApproach: "Abordagem técnica",
@@ -753,6 +750,17 @@ export const ptBr = {
         bodyName: "Nome",
         bodyEmail: "Email",
       },
+    },
+    experiencePage: {
+      title: "Experiência Profissional",
+      description:
+        "Dois estudos de caso sobre a reconstrução de uma plataforma de atendimento em Node.js e a automação de pesquisas de satisfação em Python.",
+      cases: "Estudos de caso profissionais",
+      chronology: "Trajetória profissional",
+      challenge: "Desafio",
+      role: "Meu papel",
+      decision: "Decisão técnica",
+      outcome: "Resultado",
     },
     projectsIndex: {
       metadataTitle: "Projetos",
