@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="flex flex-wrap gap-3">
           {project.liveUrl ? (
             <Button href={project.liveUrl} external>
-              {isNeon ? copy.viewLiveProduct : copy.exploreProject}
+              {project.liveLabel ?? copy.exploreProject}
             </Button>
           ) : null}
           {isNeon ? (
@@ -220,9 +220,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </Button>
         </div>
 
-        {isNeon ? (
+        {project.liveNote ? (
           <p className="text-body border-line border-t pt-8 text-[15px]">
-            {copy.liveProductNote}
+            {project.liveNote}
           </p>
         ) : null}
 

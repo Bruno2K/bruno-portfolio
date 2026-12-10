@@ -168,6 +168,9 @@ export const ptBr = {
         "Um marketplace de itens únicos projetado para evitar overselling e divergência de estado por meio de reservas transacionais, pedidos idempotentes, reconciliação de pagamentos e evidências documentadas de modos de falha.",
       stack: "TypeScript · Node.js · Express · PostgreSQL · Prisma · Docker · k6",
       liveUrl: "https://neon.brunoalgumacoisa.com/",
+      liveLabel: "Navegar pelo marketplace",
+      liveNote:
+        "O catálogo público pode estar vazio. Os testes e a documentação de arquitetura mostram como o checkout funciona.",
       year: "2026",
       role: "Arquitetura e implementação de backend",
       overview:
@@ -361,6 +364,9 @@ export const ptBr = {
         "Uma plataforma social comunitária que combina APIs HTTP com mensageria real-time autenticada, contratos de eventos validados, persistência PostgreSQL e uma baseline de verificação inspecionável.",
       stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
       liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
+      liveLabel: "Abrir app (requer login)",
+      liveNote:
+        "Para avaliar a mensageria sem conta, consulte os testes de chat e de sessão na seção de evidências de engenharia acima.",
       year: "2026",
       role: "Arquitetura e implementação full-stack",
       overview:
@@ -479,6 +485,7 @@ export const ptBr = {
   "summary": "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
   "stack": "NestJS · Prisma · PostgreSQL · Next.js",
   "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "liveLabel": "Ver repositório",
   "year": "2026",
   "role": "Engenharia de software em documentos e revisões",
   "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
@@ -748,13 +755,10 @@ export const ptBr = {
       evidenceTitle: "Inspecione as afirmações.",
       evidenceIntro:
         "Estes links apontam para os artefatos do repositório que sustentam as afirmações de arquitetura e confiabilidade acima.",
-      viewLiveProduct: "Ver produto online",
       exploreProject: "Explorar projeto",
       inspectSource: "Inspecionar código",
       exploreArchitecture: "Explorar arquitetura",
       allProjects: "Todos os projetos",
-      liveProductNote:
-        "O produto online mostra a experiência do cliente. O repositório e os links de arquitetura mostram as decisões de engenharia, o tratamento de falhas e as evidências por trás dele.",
       next: "Próximo",
     },
     sideProjectsIndex: {

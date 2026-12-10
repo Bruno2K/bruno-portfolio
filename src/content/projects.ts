@@ -16,6 +16,8 @@ export type Project = {
   summary: string;
   stack: string;
   liveUrl?: string;
+  liveLabel?: string;
+  liveNote?: string;
   year: string;
   role: string;
   overview: string;
@@ -46,6 +48,9 @@ export const projects: Project[] = [
       "A unique-item marketplace designed to prevent overselling and state drift through transactional reservations, idempotent orders, payment reconciliation, and documented failure-mode evidence.",
     stack: "TypeScript · Node.js · Express · PostgreSQL · Prisma · Docker · k6",
     liveUrl: "https://neon.brunoalgumacoisa.com/",
+    liveLabel: "Browse the marketplace",
+    liveNote:
+      "The public catalog may be empty. The linked tests and architecture documentation show how checkout works.",
     year: "2026",
     role: "Backend architecture & implementation",
     overview:
@@ -229,6 +234,9 @@ export const projects: Project[] = [
       "A community social platform combining HTTP APIs with authenticated real-time messaging, validated event contracts, PostgreSQL persistence, and an inspectable verification baseline.",
     stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
     liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
+    liveLabel: "Open app (login required)",
+    liveNote:
+      "To review messaging without an account, see the chat and session tests in the engineering evidence section above.",
     year: "2026",
     role: "Full-stack architecture & implementation",
     overview:
@@ -347,6 +355,7 @@ export const projects: Project[] = [
   "summary": "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
   "stack": "NestJS · Prisma · PostgreSQL · Next.js",
   "liveUrl": "https://github.com/Bruno2K/monolito-amber",
+  "liveLabel": "View repository",
   "year": "2026",
   "role": "Software engineering for documents and revisions",
   "overview": "Project teams need to agree on which revision they can use. Amber keeps a stable document identity across revisions and separates publishing a revision from approving it.",

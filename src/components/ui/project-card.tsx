@@ -54,7 +54,7 @@ export function ProjectCard({
         <div className="mt-2 flex flex-wrap gap-3">
           {project.liveUrl ? (
             <Button href={project.liveUrl} variant="secondary" external>
-              {copy.explore}
+              {project.liveLabel ?? copy.explore}
             </Button>
           ) : null}
           <Button href={`/${locale}/projects/${project.slug}`} variant="ghost">
