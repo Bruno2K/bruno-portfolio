@@ -134,28 +134,6 @@ export const ptBr = {
         "Experiência profissional; a identidade do cliente e os artefatos de implementação permanecem privados.",
     },
   ],
-  professionalCases: {
-    "messaging-platform": {
-      title: "Plataforma de Mensageria Omnichannel",
-      summary: "Reconstruí em Node.js uma plataforma de atendimento que passou a servir mais de uma operação.",
-      challenge:
-        "O sistema de atendimento já existia, mas a equipe tinha acesso a apenas parte do código legado.",
-      role: "Fui o responsável técnico pela reconstrução, com o apoio de um desenvolvedor júnior.",
-      decision:
-        "Reestruturei o backend Node.js e separei o roteamento do atendimento do núcleo da aplicação. Adotei um banco relacional para facilitar consultas operacionais e relatórios sobre conversas em fila, em atendimento e encerradas.",
-      outcome: "A plataforma passou a atender mais de uma operação.",
-    },
-    "feedback-automation": {
-      title: "Automação de Pesquisas de Satisfação",
-      summary: "Criei um pipeline em Python para automatizar o processamento de pesquisas e retomar o fluxo após falhas.",
-      challenge:
-        "Uma operação de atendimento preparava e acompanhava pesquisas de satisfação com etapas manuais.",
-      role: "Projetei e implementei o pipeline em Python.",
-      decision:
-        "O pipeline recebia os arquivos, registrava o estado de cada processamento, agendava o acompanhamento e entregava os resultados para análise. Se uma etapa falhasse, o processo podia ser retomado sem repetir os disparos já registrados.",
-      outcome: "A automação substituiu o fluxo semimanual e foi reutilizada em outras operações.",
-    },
-  },
   projects: [
     {
       slug: "neon-arsenal-market",
@@ -754,13 +732,21 @@ export const ptBr = {
     experiencePage: {
       title: "Experiência Profissional",
       description:
-        "Dois estudos de caso sobre a reconstrução de uma plataforma de atendimento em Node.js e a automação de pesquisas de satisfação em Python.",
+        "Estudos de caso sobre sistemas backend que desenvolvi para operações de atendimento, seguidos da minha trajetória profissional.",
       cases: "Estudos de caso profissionais",
       chronology: "Trajetória profissional",
       challenge: "Desafio",
-      role: "Meu papel",
-      decision: "Decisão técnica",
+      role: "Minha contribuição",
       outcome: "Resultado",
+      back: "Voltar à experiência profissional",
+      overview: "Visão geral",
+      flow: "Como o fluxo mudou",
+      before: "Antes",
+      after: "Depois",
+      decisions: "Decisões de engenharia",
+      failure: "Cenário ilustrativo de falha",
+      evidence: "Evidências e limites",
+      next: "Próximo estudo de caso",
     },
     projectsIndex: {
       metadataTitle: "Projetos",

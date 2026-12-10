@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/container";
-import { professionalCaseIds } from "@/content/professional-systems";
+import { professionalCases } from "@/content/professional-cases";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { experiencePath } from "@/i18n/routing";
+import { experienceCasePath, experiencePath, localizePath } from "@/i18n/routing";
 import { createLocalizedPageMetadata } from "@/lib/metadata";
 
 type ExperiencePageProps = { params: Promise<{ locale: string }> };
@@ -28,7 +29,7 @@ export async function generateMetadata({
 export default async function ExperiencePage({ params }: ExperiencePageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { experience, professionalCases, ui } = getDictionary(locale);
+  const { experience, ui } = getDictionary(locale);
   const copy = ui.experiencePage;
 
   return (
@@ -42,52 +43,27 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
             {copy.cases}
           </h2>
           <ul className="mid:grid-cols-2 mt-8 grid gap-6">
-            {professionalCaseIds.map((id) => {
-              const { title, summary } = professionalCases[id];
+            {professionalCases.map(({ slug, copy: caseCopy }) => {
+              const { title, summary } = caseCopy[locale];
               return (
                 <li
-                  key={id}
-                  className="border-line rounded-[var(--radius-card)] border p-6"
+                  key={slug}
+                  id={slug}
+                  className="border-line scroll-mt-[calc(var(--header-height)+12px)] rounded-[var(--radius-card)] border p-6"
                 >
-                  <a
-                    href={`#${id}`}
-                    className="nav-link inline-flex min-h-6 items-center underline underline-offset-4"
-                  >
-                    {title}
-                  </a>
+                  <h3 className="text-h4">
+                    <Link
+                      href={localizePath(locale, experienceCasePath(slug))}
+                      className="inline-flex min-h-6 items-center underline underline-offset-4"
+                    >
+                      {title}
+                    </Link>
+                  </h3>
                   <p className="text-body mt-3">{summary}</p>
                 </li>
               );
             })}
           </ul>
-
-          <div className="mt-12">
-            {professionalCaseIds.map((id) => {
-              const { title, challenge, role, decision, outcome } = professionalCases[id];
-              return (
-                <article
-                  key={id}
-                  id={id}
-                  className="border-line scroll-mt-[calc(var(--header-height)+12px)] border-t py-8"
-                >
-                  <h3 className="text-h3">{title}</h3>
-                  <dl className="mid:grid-cols-2 mt-6 grid max-w-[1000px] gap-6">
-                    {[
-                      [copy.challenge, challenge],
-                      [copy.role, role],
-                      [copy.decision, decision],
-                      [copy.outcome, outcome],
-                    ].map(([label, text]) => (
-                      <div key={label}>
-                        <dt className="text-eyebrow">{label}</dt>
-                        <dd className="text-body mt-2 max-w-[52ch]">{text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              );
-            })}
-          </div>
         </section>
 
         <section className="mt-12" aria-labelledby="career-timeline">
