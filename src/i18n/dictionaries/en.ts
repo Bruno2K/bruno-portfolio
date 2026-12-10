@@ -1,7 +1,6 @@
 import { about } from "../../content/about.ts";
 import { experience } from "../../content/experience.ts";
 import { faq } from "../../content/faq.ts";
-import { professionalSystems } from "../../content/professional-systems.ts";
 import { projects } from "../../content/projects.ts";
 import { sideProjects } from "../../content/side-projects.ts";
 import { footerNav, nav, site, trustedBy } from "../../content/site.ts";
@@ -16,7 +15,6 @@ export const en = {
   about,
   experience,
   faq,
-  professionalSystems,
   projects,
   sideProjects,
   stackGroups,
@@ -53,10 +51,6 @@ export const en = {
       professionalSystemsTitle: "Professional Systems & Delivery",
       professionalSystemsIntro:
         "Rebuilding a customer support platform, automating satisfaction surveys, and building software for manufacturing operations.",
-      businessProblem: "Business problem",
-      myRole: "My role",
-      technicalApproach: "Technical approach",
-      delivery: "Delivery",
       experienceIndex: "(03) Professional Experience",
       experienceTitle:
         "From full-stack engineering to leadership — and back to hands-on delivery.",
@@ -100,7 +94,7 @@ export const en = {
     experiencePage: {
       title: "Professional Experience",
       description:
-        "Case studies on backend systems I built for customer operations, followed by my career timeline.",
+        "Case studies on backend engineering and technical leadership, followed by my career timeline.",
       cases: "Professional case studies",
       chronology: "Career timeline",
       challenge: "Challenge",

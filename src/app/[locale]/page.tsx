@@ -31,11 +31,7 @@ export default async function HomePage({
       />
       <About about={dictionary.about} />
       <SelectedWork locale={locale} projects={dictionary.projects} copy={dictionary.ui} />
-      <ProfessionalSystems
-        locale={locale}
-        systems={dictionary.professionalSystems}
-        copy={dictionary.ui.home}
-      />
+      <ProfessionalSystems locale={locale} copy={dictionary.ui.home} />
       <Experience experience={dictionary.experience} copy={dictionary.ui.home} />
       <Stack groups={dictionary.stackGroups} copy={dictionary.ui.home} />
       <SideProjects
