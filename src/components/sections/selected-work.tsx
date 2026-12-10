@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { ProjectCard } from "@/components/ui/project-card";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { getCaseStudies } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
@@ -14,10 +16,7 @@ export function SelectedWork({
   projects: Dictionary["projects"];
   copy: Dictionary["ui"];
 }) {
-  const featuredProjects = projects.filter(
-    (project) =>
-      project.slug === "neon-arsenal-market" || project.slug === "team-scrapbook",
-  );
+  const featuredProjects = getCaseStudies(projects).slice(0, 2);
   return (
     <section id="projects" className="section-block">
       <Container>
@@ -36,6 +35,14 @@ export function SelectedWork({
               />
             ))}
           </div>
+          <p className="mt-8">
+            <Link
+              href={`/${locale}/projects`}
+              className="nav-link inline-flex min-h-6 items-center underline underline-offset-4"
+            >
+              {copy.home.viewAllCaseStudies}
+            </Link>
+          </p>
         </Reveal>
       </Container>
     </section>

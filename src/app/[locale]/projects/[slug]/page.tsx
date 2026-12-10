@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/container";
 import { MediaPlaceholder, type Accent } from "@/components/ui/media-placeholder";
 import { NeonCaseOverview } from "@/components/projects/neon-case-overview";
 import { NeonEngineeringDossier } from "@/components/projects/neon-engineering-dossier";
+import { getNextProject } from "@/content/projects";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { createLocalizedPageMetadata } from "@/lib/metadata";
@@ -43,14 +44,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = dictionary.projects.find((item) => item.slug === slug);
   if (!project) notFound();
 
-  const featuredProjects = dictionary.projects.filter(
-    (item) => item.slug === "neon-arsenal-market" || item.slug === "team-scrapbook",
-  );
-  const currentIndex = featuredProjects.findIndex((item) => item.slug === project.slug);
-  const next =
-    currentIndex === -1
-      ? undefined
-      : featuredProjects[(currentIndex + 1) % featuredProjects.length];
+  const next = getNextProject(project.slug, dictionary.projects);
   const media = project.detail ?? project.cover;
   const isNeon = project.slug === "neon-arsenal-market";
   const copy = dictionary.ui.projectPage;
@@ -218,11 +212,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {copy.exploreArchitecture}
               </Button>
             </>
-          ) : (
-            <Button href={`/${locale}/projects`} variant="secondary">
-              {copy.allProjects}
-            </Button>
-          )}
+          ) : null}
+          <Button href={`/${locale}/projects`} variant="secondary">
+            {copy.allProjects}
+          </Button>
         </div>
 
         {isNeon ? (

@@ -413,10 +413,17 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter(
-  (project) =>
-    project.slug === "neon-arsenal-market" || project.slug === "team-scrapbook",
-);
+const caseStudySlugs = ["neon-arsenal-market", "team-scrapbook", "amber"];
+
+export function getCaseStudies<T extends { slug: string }>(
+  localizedProjects: readonly T[],
+): T[] {
+  return caseStudySlugs
+    .map((slug) => localizedProjects.find((project) => project.slug === slug))
+    .filter((project) => project !== undefined);
+}
+
+export const featuredProjects = getCaseStudies(projects).slice(0, 2);
 
 export function getProjectMedia(project: Project): ProjectImage | undefined {
   return project.detail ?? project.cover;
@@ -426,10 +433,14 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-export function getNextProject(slug: string): Project | undefined {
-  const index = featuredProjects.findIndex((project) => project.slug === slug);
+export function getNextProject<T extends { slug: string }>(
+  slug: string,
+  localizedProjects: readonly T[],
+): T | undefined {
+  const caseStudies = getCaseStudies(localizedProjects);
+  const index = caseStudies.findIndex((project) => project.slug === slug);
   if (index === -1) {
     return undefined;
   }
-  return featuredProjects[(index + 1) % featuredProjects.length];
+  return caseStudies[(index + 1) % caseStudies.length];
 }

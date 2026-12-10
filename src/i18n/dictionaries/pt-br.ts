@@ -641,6 +641,7 @@ export const ptBr = {
       trustedByAccessible: "Tecnologias e práticas",
       selectedWorkIndex: "(02) Cases de Engenharia",
       selectedWorkTitle: "Sistemas, trade-offs e evidências que você pode inspecionar.",
+      viewAllCaseStudies: "Ver todos os estudos de caso",
       professionalSystemsIndex: "Experiência Profissional",
       professionalSystemsTitle: "Sistemas Profissionais e Entrega",
       professionalSystemsIntro:
