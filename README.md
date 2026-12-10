@@ -75,3 +75,18 @@ Canonical remote is `origin`. Publish feature branches normally and never use `-
 ```bash
 git push -u origin <branch>
 ```
+
+### Updating the English résumé
+
+The PDF uses career dates and case links from the portfolio content. Edit the
+résumé-specific profile, outcomes, or skills in `scripts/generate-resume.mjs`.
+Run the generator with Node 22+ (with type stripping enabled), Python 3, and
+ReportLab 4.4.9. Install Liberation Sans 2.1.5 regular and bold, and set
+`RESUME_FONT_DIR` to their directory if it differs from the default
+`/usr/share/fonts/truetype/liberation`. Commit the regenerated PDF alongside the
+source changes.
+
+```bash
+python3 -m pip install reportlab==4.4.9
+node --experimental-strip-types scripts/generate-resume.mjs
+```

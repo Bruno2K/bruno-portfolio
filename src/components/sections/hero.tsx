@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
+import { resumePath } from "@/content/site";
 import { selectedWorkAnchor } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n/types";
 
@@ -8,10 +9,12 @@ export function Hero({
   site,
   copy,
   emailLabel,
+  resumeLabel,
 }: {
   site: Dictionary["site"];
   copy: Dictionary["ui"]["home"];
   emailLabel: string;
+  resumeLabel: string;
 }) {
   return (
     <section id="top" className="pt-10 pb-8 max-[809px]:pt-8 max-[809px]:pb-6">
@@ -41,6 +44,15 @@ export function Hero({
                 aria-label={`${emailLabel} · ${site.contactEmail}`}
               >
                 {site.contactEmail}
+              </a>
+            </li>
+            <li>
+              <a
+                href={resumePath}
+                hrefLang="en"
+                className="nav-link inline-flex min-h-6 items-center underline underline-offset-4"
+              >
+                {resumeLabel}
               </a>
             </li>
           </ul>

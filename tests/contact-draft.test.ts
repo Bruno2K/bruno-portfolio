@@ -4,7 +4,7 @@ import { en } from "../src/i18n/dictionaries/en.ts";
 import { ptBr } from "../src/i18n/dictionaries/pt-br.ts";
 import { contactDraftUrl } from "../src/lib/contact-draft.ts";
 
-test("contact form builds a localized draft for the existing public address", () => {
+test("contact form builds a localized draft for the approved public address", () => {
   const formData = new FormData();
   formData.set("name", "  Ana São & Co  ");
   formData.set("email", "  ana+work@example.com ");
@@ -14,6 +14,7 @@ test("contact form builds a localized draft for the existing public address", ()
     const copy = ui.contact.form;
     const draft = new URL(contactDraftUrl(site.contactEmail, formData, copy));
     assert.equal(draft.protocol, "mailto:");
+    assert.equal(site.contactEmail, "brunop2.ferreira@gmail.com");
     assert.equal(draft.pathname, site.contactEmail);
     assert.deepEqual([...draft.searchParams.keys()], ["subject", "body"]);
     assert.equal(draft.searchParams.get("subject"), `${copy.subjectPrefix} Ana São & Co`);

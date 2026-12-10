@@ -22,7 +22,12 @@ export default async function HomePage({
 
   return (
     <main id="main">
-      <Hero site={site} copy={ui.home} emailLabel={ui.footer.email} />
+      <Hero
+        site={site}
+        copy={ui.home}
+        emailLabel={ui.footer.email}
+        resumeLabel={ui.resumeLink}
+      />
       <SelectedWork locale={locale} copy={ui} />
       <About locale={locale} about={about} linkLabel={ui.home.viewCareer} />
       <Stack stack={stack} title={ui.home.stackTitle} />
