@@ -511,7 +511,41 @@ export const ptBr = {
   ],
   "accent": "wash"
 },
-{
+
+    {
+      slug: "precursor",
+      category: "Backend · Confiabilidade de mensagens",
+      title: "Precursor",
+      summary: "Modernização do backend de atendimento por WhatsApp para equipes operacionais.",
+      stack: "Backend de mensageria · Processamento em segundo plano",
+      year: "2026",
+      role: "Engenharia de backend",
+      overview: "O Precursor moderniza o backend usado por equipes operacionais no atendimento por WhatsApp. O WhatsApp é o canal de mensageria. O trabalho de confiabilidade preserva o que os atendentes pretendem enviar e permite que tarefas independentes prossigam em segundo plano.",
+      sections: [
+        {
+          heading: "Manter o conteúdo da mensagem consistente",
+          body:
+            "A legenda de um anexo fica no registro da conversa e na intenção de envio enfileirada. Quando uma nova tentativa traz dados conflitantes, o backend preserva o conteúdo da solicitação original.",
+        },
+        {
+          heading: "Isolar falhas no processamento em segundo plano",
+          body:
+            "Cada etapa independente tem a oportunidade de rodar mesmo quando uma etapa anterior falha.",
+        },
+        {
+          heading: "Exemplo ilustrativo com dados fictícios",
+          body:
+            "Um atendente anexa agenda.pdf com a legenda “Agenda de quinta-feira”. Uma nova tentativa envia “Agenda de sexta-feira” para a mesma solicitação. A legenda original de quinta-feira permanece no registro da conversa e na intenção de envio.",
+        },
+        {
+          heading: "Escopo da validação",
+          body:
+            "Testes internos verificaram a preservação da legenda, as novas tentativas com dados conflitantes e o isolamento entre etapas em segundo plano. A verificação automatizada passou em uma branch que aguarda integração à principal.",
+        },
+      ],
+      accent: "wash",
+    },
+    {
       slug: "pokedex-98-agent",
       category: "Produto com IA · Web Interativa",
       title: "Pokédex 98 Agent",

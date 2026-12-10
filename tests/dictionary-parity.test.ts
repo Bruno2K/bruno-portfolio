@@ -67,7 +67,7 @@ test("confirmed preview and external evidence URLs are unchanged across locales"
 });
 
 test("case studies have the same index and next links in both locales", () => {
-  const slugs = ["neon-arsenal-market", "team-scrapbook", "amber"];
+  const slugs = ["neon-arsenal-market", "team-scrapbook", "amber", "precursor"];
   const dictionaries: Dictionary[] = [en, ptBr];
   for (const { projects } of dictionaries) {
     const caseStudies = getCaseStudies([...projects].reverse());
@@ -75,6 +75,10 @@ test("case studies have the same index and next links in both locales", () => {
       caseStudies.map((project) => project.slug),
       slugs,
     );
+    const precursor = caseStudies.find((project) => project.slug === "precursor");
+    assert.ok(precursor);
+    assert.equal(precursor.liveUrl, undefined);
+    assert.equal(precursor.evidence, undefined);
     for (const [index, slug] of slugs.entries()) {
       assert.equal(
         getNextProject(slug, projects)?.slug,

@@ -15,7 +15,7 @@ export type Project = {
   title: string;
   summary: string;
   stack: string;
-  liveUrl: string;
+  liveUrl?: string;
   year: string;
   role: string;
   overview: string;
@@ -379,7 +379,41 @@ export const projects: Project[] = [
   ],
   "accent": "wash"
 },
-{
+
+  {
+    slug: "precursor",
+    category: "Backend · Messaging reliability",
+    title: "Precursor",
+    summary: "Backend modernization for teams handling customer conversations over WhatsApp.",
+    stack: "Messaging backend · Background processing",
+    year: "2026",
+    role: "Backend engineering",
+    overview: "Precursor modernizes the backend that supports operational teams handling WhatsApp conversations. WhatsApp provides the messaging channel. The reliability work focuses on preserving what operators intend to send and keeping independent background tasks moving.",
+    sections: [
+      {
+        heading: "Keep message content consistent",
+        body:
+          "An attachment caption belongs in both the conversation record and the queued send intent. When a request is retried with conflicting data, the backend preserves the content from the original request.",
+      },
+      {
+        heading: "Isolate failures in background processing",
+        body:
+          "Each independent processing step gets a chance to run even when an earlier step fails.",
+      },
+      {
+        heading: "Illustrative example with fictional data",
+        body:
+          "An operator attaches schedule.pdf with the caption “Schedule for Thursday.” A retry submits “Schedule for Friday” for the same request. The original Thursday caption stays in both the conversation record and the send intent.",
+      },
+      {
+        heading: "Validation scope",
+        body:
+          "Internal tests verified caption preservation, conflicting retries, and isolation between background steps. The automated check passed on a branch awaiting integration into the main branch.",
+      },
+    ],
+    accent: "wash",
+  },
+  {
     slug: "pokedex-98-agent",
     category: "AI Product · Interactive Web",
     title: "Pokédex 98 Agent",
@@ -413,7 +447,7 @@ export const projects: Project[] = [
   },
 ];
 
-const caseStudySlugs = ["neon-arsenal-market", "team-scrapbook", "amber"];
+const caseStudySlugs = ["neon-arsenal-market", "team-scrapbook", "amber", "precursor"];
 
 export function getCaseStudies<T extends { slug: string }>(
   localizedProjects: readonly T[],
