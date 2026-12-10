@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  homepageProfessionalCases,
-  professionalCases,
-} from "../src/content/professional-cases.ts";
+import { professionalCases } from "../src/content/professional-cases.ts";
 import { locales } from "../src/i18n/config.ts";
 import {
   experienceCasePath,
@@ -48,13 +45,6 @@ test("professional cases keep stable, unique slugs and complete copy for both lo
     }
     assert.notEqual(copy.en.summary, copy["pt-br"].summary);
   }
-});
-
-test("the homepage keeps the three established case studies in order", () => {
-  assert.deepEqual(
-    homepageProfessionalCases.map(({ slug }) => slug),
-    ["messaging-platform", "feedback-automation", "manufacturing-operations"],
-  );
 });
 
 test("language switching keeps the case slug, query, and section anchor", () => {

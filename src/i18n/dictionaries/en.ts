@@ -3,22 +3,19 @@ import { experience } from "../../content/experience.ts";
 import { faq } from "../../content/faq.ts";
 import { projects } from "../../content/projects.ts";
 import { sideProjects } from "../../content/side-projects.ts";
-import { footerNav, nav, site, trustedBy } from "../../content/site.ts";
-import { stackGroups } from "../../content/stack.ts";
-import { testimonials } from "../../content/testimonials.ts";
+import { footerNav, nav, site } from "../../content/site.ts";
+import { stack } from "../../content/stack.ts";
 
 export const en = {
   site,
   nav,
   footerNav,
-  trustedBy,
   about,
   experience,
   faq,
   projects,
   sideProjects,
-  stackGroups,
-  testimonials,
+  stack,
   ui: {
     skipLink: "Skip to content",
     header: {
@@ -40,28 +37,31 @@ export const en = {
       copyright: "© 2026 Bruno Ferreira. All rights reserved.",
     },
     home: {
-      heroPrimary: "View Engineering Work",
-      heroSecondary: "Contact Bruno",
-      trustedBy: "Core stack & systems I work with",
-      trustedByAccessible: "Technologies and practices",
-      selectedWorkIndex: "(02) Engineering Case Studies",
-      selectedWorkTitle: "Systems, trade-offs, and evidence you can inspect.",
-      viewAllCaseStudies: "View all case studies",
-      professionalSystemsIndex: "Professional Experience",
-      professionalSystemsTitle: "Professional Systems & Delivery",
-      professionalSystemsIntro:
-        "Rebuilding a customer support platform, automating satisfaction surveys, and building software for manufacturing operations.",
-      experienceIndex: "(03) Professional Experience",
-      experienceTitle:
-        "From full-stack engineering to leadership — and back to hands-on delivery.",
-      stackIndex: "(04) Technical Surface",
-      stackTitle: "Capabilities first. Tools second.",
-      evidenceIndex: "(05) Engineering Evidence",
-      evidenceTitle: "Claims should be one click away from proof.",
-      allSideProjects: "View all side projects",
-      principlesIndex: "(06) Engineering Principles",
-      faqIndex: "(07) FAQ",
-      faqTitle: "How I think about engineering.",
+      heroPrimary: "View selected work",
+      selectedWorkTitle: "Selected work",
+      viewAllCaseStudies: "View all professional cases",
+      viewAllProjects: "View all personal projects",
+      selectedCases: {
+        messaging: {
+          title: "Omnichannel Messaging Platform",
+          context: "Professional work · Production system",
+          challenge: "A tightly coupled support platform needed clearer routing and a data model that could support operational reporting.",
+          contribution: "I led the hands-on rebuild with support from a junior engineer. I restructured the Node.js backend, rewrote the router in Python, and chose MariaDB.",
+          outcome: "Support teams could report on queues, active sessions, and conversation history.",
+        },
+        neon: {
+          title: "Neon Arsenal Market",
+          context: "Personal project · Controlled tests",
+          challenge: "Two buyers could race for one listing, and payment webhooks could arrive more than once.",
+          contribution: "I implemented PostgreSQL transactions, idempotent order and webhook handling, and a transactional outbox.",
+          outcome: "Integration tests show that only one buyer can reserve a listing, duplicate webhooks have no duplicate effect, and queued events survive a failed publish attempt.",
+        },
+      },
+      viewCareer: "View career timeline",
+      stackTitle: "Backend toolkit",
+      evidenceTitle: "Engineering evidence and FAQ",
+      allSideProjects: "Browse experiments and evidence",
+      contactTitle: "Get in touch",
     },
     projectCard: {
       readStoryPrefix: "Read the story of",
@@ -76,8 +76,11 @@ export const en = {
       title: "Let’s talk about hard engineering problems.",
       intro:
         "Backend architecture, reliability, system design, AI-assisted development, or a role where those things matter — the best starting points are email, LinkedIn, and GitHub.",
+      copyEmail: "Copy email address",
+      emailCopied: "Email address copied.",
+      copyEmailFallback: "Select and copy the address to use it in webmail.",
       form: {
-        help: "This form opens a pre-filled draft in your email app. Nothing is sent automatically.",
+        help: "This form opens a pre-filled draft in your email app. You send it from there. To use webmail instead, copy the address above.",
         name: "Name",
         namePlaceholder: "Jane Smith",
         email: "Email",

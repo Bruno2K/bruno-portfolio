@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Dictionary } from "@/i18n/types";
+import { contactDraftUrl } from "@/lib/contact-draft";
 
 type Status = "idle" | "error";
 
@@ -26,21 +27,8 @@ export function ContactForm({ recipient, copy }: ContactFormProps) {
           return;
         }
 
-        const formData = new FormData(form);
-        const name = String(formData.get("name") ?? "").trim();
-        const email = String(formData.get("email") ?? "").trim();
-        const message = String(formData.get("message") ?? "").trim();
-        const subject = `${copy.subjectPrefix} ${name}`;
-        const body = [
-          `${copy.bodyName}: ${name}`,
-          `${copy.bodyEmail}: ${email}`,
-          "",
-          message,
-        ].join("\n");
-        const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
         try {
-          window.location.assign(mailto);
+          window.location.assign(contactDraftUrl(recipient, new FormData(form), copy));
         } catch {
           setStatus("error");
         }

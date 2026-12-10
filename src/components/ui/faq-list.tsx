@@ -41,6 +41,7 @@ export function FaqList({ items }: { items: readonly FaqItemType[] }) {
             <div
               id={panelId}
               role="region"
+              aria-hidden={!open}
               aria-labelledby={buttonId}
               className={cx(
                 "grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[var(--ease-standard)]",

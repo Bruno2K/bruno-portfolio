@@ -1,21 +1,20 @@
-import { experiencePath } from "../routing.ts";
+import { experiencePath, projectsPath } from "../routing.ts";
+import { stack } from "../../content/stack.ts";
 import type { Dictionary } from "../types.ts";
 
 export const ptBr = {
   site: {
     name: "Bruno Ferreira",
-    role: "Engenheiro de Software Sênior",
-    location: "Brasil · Remoto",
+    role: "Engenheiro de Backend Sênior",
+    location: "No Brasil · Disponível para trabalho remoto",
     contactEmail: "brunoharry2009@gmail.com",
     contactAvailability: "Aberto a conversas sobre engenharia de software sênior",
-    tagline:
-      "Construo sistemas de software desde a descoberta do negócio até a entrega, com uma base sólida em backend, arquitetura, dados e integrações.",
-    lead: "Da implementação hands-on à liderança de equipes de engenharia, priorizo trade-offs claros, fluxos confiáveis e entregas sustentadas por evidências — agora fortalecidas por desenvolvimento assistido por IA.",
+    lead: "Construo e modernizo sistemas de backend para atendimento ao cliente, pagamentos e operações de negócio, atuando diretamente com APIs, bancos de dados e integrações.",
     description:
-      "Engenheiro de Software Sênior com base em backend, entregando sistemas de negócio em arquitetura, dados, APIs e integrações.",
+      "Engenheiro de Backend Sênior com foco na construção e modernização de sistemas de atendimento, pagamentos e operações de negócio.",
     footerBlurb:
-      "Engenheiro de Software Sênior construindo sistemas de negócio da descoberta à entrega confiável.",
-    ogTitle: "Bruno Ferreira — Engenheiro de Software Sênior",
+      "Engenheiro de Backend Sênior que constrói sistemas de atendimento, pagamentos e operações de negócio.",
+    ogTitle: "Bruno Ferreira — Engenheiro de Backend Sênior",
     ogImageAlt: "Bruno Ferreira — Portfólio de Engenharia de Software",
     social: {
       github: "https://github.com/Bruno2K",
@@ -29,42 +28,18 @@ export const ptBr = {
   nav: [
     { label: "Sobre", href: "/#about" },
     { label: "Experiência Profissional", href: experiencePath },
-    { label: "Projetos Pessoais", href: "/#projects" },
+    { label: "Projetos Pessoais", href: projectsPath },
   ],
   footerNav: [
     { label: "Sobre", href: "/#about" },
     { label: "Experiência Profissional", href: experiencePath },
-    { label: "Projetos Pessoais", href: "/projects" },
+    { label: "Projetos Pessoais", href: projectsPath },
     { label: "Contato", href: "/contact" },
   ],
-  trustedBy: [
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
-    "Docker",
-    "GitHub Actions",
-    "OpenAPI",
-    "Prisma",
-    "k6",
-    "Python",
-    "Redis",
-    "Linux",
-    "Desenvolvimento assistido por IA",
-  ],
   about: {
-    index: "(01) Sobre",
-    heading:
-      "Engenharia de software end to end fundamentada no contexto de negócio, em sistemas backend e em entregas confiáveis.",
-    paragraphs: [
-      "Comecei minha carreira em engenharia de software em 2017, construindo sistemas de negócio entre frontend, backend, bancos de dados e integrações. Depois avancei para arquitetura de sistemas e liderança de engenharia, coordenando três equipes e gerenciando diretamente seus tech leads, sem deixar de participar da descoberta de produto e das decisões técnicas.",
-      "Meu trabalho mais forte conecta restrições de negócio ao desenho técnico: modernização de fluxos legados de mensageria, construção de pipelines de automação, evolução de modelos de dados e entrega de software operacional end to end. Hoje atuo diretamente na entrega e manutenção de software e uso desenvolvimento assistido por IA para acelerar a implementação, mantendo a responsabilidade por revisão, testes e julgamento arquitetural.",
-    ],
-    stats: [
-      { value: "Desde 2017", label: "Engenharia de software" },
-      { value: "End to end", label: "Escopo de entrega" },
-      { value: "System Design", label: "Arquitetura" },
-      { value: "Assistido por IA", label: "Fluxo de desenvolvimento" },
-    ],
+    heading: "Trajetória profissional",
+    summary:
+      "Comecei no desenvolvimento full-stack e passei para arquitetura de sistemas e liderança de engenharia. Na implementação, modernizei sistemas legados de mensageria, reformulei modelos de dados e automatizei fluxos operacionais.",
   },
   experience: [
     {
@@ -94,29 +69,9 @@ export const ptBr = {
   ],
   faq: [
     {
-      question: "Que tipo de engenheiro você é?",
-      answer:
-        "Um engenheiro de software sênior com base em backend. Atuo entre descoberta de negócio, arquitetura, APIs, dados, integrações e entrega, com profundidade especial em correção e confiabilidade.",
-    },
-    {
-      question: "O que você prioriza?",
-      answer:
-        "Primeiro correção; depois, manutenibilidade e operabilidade. Prefiro invariantes explícitos, evidências mensuráveis e arquiteturas simples que possam evoluir quando requisitos reais justificarem mais complexidade.",
-    },
-    {
-      question: "Como você aborda sistemas distribuídos?",
-      answer:
-        "Com ceticismo. Filas, caches, event streams e fronteiras de serviços são ferramentas, não símbolos de senioridade. Eu os adiciono quando escala, isolamento, latência, ownership ou recuperação de falhas tornam o trade-off justificável.",
-    },
-    {
       question: "Como você usa IA em engenharia?",
       answer:
         "Como acelerador de implementação e revisão. Agentes podem escrever, investigar, testar e questionar ideias, mas requisitos, arquitetura, trade-offs, verificação e aceite final continuam sob responsabilidade humana.",
-    },
-    {
-      question: "Por qual estudo de caso devo começar?",
-      answer:
-        "Veja o Neon Arsenal para evidências de testes de transações concorrentes, webhooks de pagamento duplicados e recuperação de falhas. Veja o Team Scrapbook para mensageria em tempo real e entrega de notificações. Veja o Amber para governança, incluindo aprovações de documentos e exceções formais.",
     },
   ],
   projects: [
@@ -605,38 +560,7 @@ export const ptBr = {
       linkLabel: "Inspecionar ADRs",
     },
   ],
-  stackGroups: [
-    { label: "Backend e Runtime", items: ["TypeScript", "Node.js", "Express"] },
-    { label: "Dados e Consistência", items: ["PostgreSQL", "Prisma", "Redis"] },
-    { label: "Sistemas Distribuídos", items: ["Mensageria", "Caching", "Idempotência"] },
-    {
-      label: "Entrega e Operações",
-      items: ["Linux", "Docker", "GitHub Actions", "OpenAPI", "k6"],
-    },
-  ],
-  testimonials: [
-    {
-      quote:
-        "Correção é uma funcionalidade. Concorrência, retries, requisições duplicadas e falhas parciais devem ser modelados antes que a produção imponha a lição.",
-      name: "Correção primeiro",
-      role: "Concorrência · Idempotência",
-      company: "Backend",
-    },
-    {
-      quote:
-        "Sistemas externos falham de maneiras inconvenientes. Software confiável precisa de um caminho de volta a um estado válido, não apenas de um happy path bem-sucedido.",
-      name: "Projetar para recuperação",
-      role: "Retries · Reconciliação",
-      company: "Confiabilidade",
-    },
-    {
-      quote:
-        "Uma afirmação técnica se torna útil quando outra pessoa consegue inspecioná-la ou reproduzi-la. Testes, contratos, traces, benchmarks e ADRs transformam confiança em evidência.",
-      name: "Evidência acima de afirmações",
-      role: "Testes · Observabilidade · Carga",
-      company: "Operações",
-    },
-  ],
+  stack,
   ui: {
     skipLink: "Pular para o conteúdo",
     header: {
@@ -658,28 +582,31 @@ export const ptBr = {
       copyright: "© 2026 Bruno Ferreira. Todos os direitos reservados.",
     },
     home: {
-      heroPrimary: "Ver trabalhos de engenharia",
-      heroSecondary: "Falar com Bruno",
-      trustedBy: "Stack principal e sistemas com que trabalho",
-      trustedByAccessible: "Tecnologias e práticas",
-      selectedWorkIndex: "(02) Cases de Engenharia",
-      selectedWorkTitle: "Sistemas, trade-offs e evidências que você pode inspecionar.",
-      viewAllCaseStudies: "Ver todos os estudos de caso",
-      professionalSystemsIndex: "Experiência Profissional",
-      professionalSystemsTitle: "Sistemas Profissionais e Entrega",
-      professionalSystemsIntro:
-        "Reconstrução de um sistema de atendimento, automação de pesquisas de satisfação e desenvolvimento de software para operações industriais.",
-      experienceIndex: "(03) Experiência Profissional",
-      experienceTitle:
-        "Da engenharia full-stack à liderança — e de volta à entrega hands-on.",
-      stackIndex: "(04) Superfície Técnica",
-      stackTitle: "Capacidades primeiro. Ferramentas depois.",
-      evidenceIndex: "(05) Evidências de Engenharia",
-      evidenceTitle: "Cada afirmação deve estar a um clique da evidência.",
-      allSideProjects: "Ver todos os side projects",
-      principlesIndex: "(06) Princípios de Engenharia",
-      faqIndex: "(07) FAQ",
-      faqTitle: "Como penso sobre engenharia.",
+      heroPrimary: "Ver trabalhos selecionados",
+      selectedWorkTitle: "Trabalhos selecionados",
+      viewAllCaseStudies: "Ver todos os cases profissionais",
+      viewAllProjects: "Ver todos os projetos pessoais",
+      selectedCases: {
+        messaging: {
+          title: "Plataforma de Mensageria Omnichannel",
+          context: "Trabalho profissional · Sistema em produção",
+          challenge: "Uma plataforma de atendimento com forte acoplamento precisava de um roteamento mais claro e de um modelo de dados que permitisse gerar relatórios operacionais.",
+          contribution: "Liderei a reconstrução e atuei na implementação com o apoio de um desenvolvedor júnior. Reestruturei o backend em Node.js, reescrevi o roteador em Python e escolhi o MariaDB.",
+          outcome: "As equipes de atendimento passaram a gerar relatórios sobre filas, sessões ativas e histórico de conversas.",
+        },
+        neon: {
+          title: "Neon Arsenal Market",
+          context: "Projeto pessoal · Testes controlados",
+          challenge: "Dois compradores podiam disputar o mesmo item, e o provedor de pagamentos podia reenviar webhooks.",
+          contribution: "Implementei transações no PostgreSQL, processamento idempotente de pedidos e webhooks e um outbox transacional.",
+          outcome: "Testes de integração mostram que só um comprador consegue reservar o item, webhooks duplicados não repetem o processamento e eventos pendentes permanecem disponíveis após uma falha de publicação.",
+        },
+      },
+      viewCareer: "Ver trajetória profissional completa",
+      stackTitle: "Ferramentas de backend",
+      evidenceTitle: "Evidências de engenharia e perguntas frequentes",
+      allSideProjects: "Explorar experimentos e evidências",
+      contactTitle: "Vamos conversar",
     },
     projectCard: {
       readStoryPrefix: "Ler o case de",
@@ -694,8 +621,11 @@ export const ptBr = {
       title: "Vamos conversar sobre problemas difíceis de engenharia.",
       intro:
         "Arquitetura backend, confiabilidade, system design, desenvolvimento assistido por IA ou uma posição em que esses temas importem — os melhores pontos de partida são email, LinkedIn e GitHub.",
+      copyEmail: "Copiar endereço de e-mail",
+      emailCopied: "Endereço de e-mail copiado.",
+      copyEmailFallback: "Selecione e copie o endereço para usá-lo no webmail.",
       form: {
-        help: "Este formulário abre um rascunho preenchido no seu aplicativo de email. Nada é enviado automaticamente.",
+        help: "Este formulário abre um rascunho preenchido no seu aplicativo de e-mail. O envio é feito pelo aplicativo. Se preferir usar webmail, copie o endereço acima.",
         name: "Nome",
         namePlaceholder: "Maria Silva",
         email: "Email",

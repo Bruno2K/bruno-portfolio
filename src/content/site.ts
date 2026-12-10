@@ -1,20 +1,17 @@
-import { experiencePath } from "../i18n/routing.ts";
+import { experiencePath, projectsPath } from "../i18n/routing.ts";
 
 export const site = {
   name: "Bruno Ferreira",
-  role: "Senior Software Engineer",
-  location: "Brazil · Remote",
+  role: "Senior Backend Engineer",
+  location: "Based in Brazil · Open to remote roles",
   contactEmail: "brunoharry2009@gmail.com",
   contactAvailability: "Open to senior software engineering conversations",
-  tagline:
-    "I build software systems from business discovery to delivery, with a strong foundation in backend engineering, architecture, data, and integrations.",
-  lead:
-    "From hands-on implementation to leading engineering teams, I focus on clear trade-offs, dependable workflows, and evidence-backed delivery — now strengthened by AI-assisted development.",
+  lead: "I build and modernize backend systems for customer support, payments, and business operations, working hands-on with APIs, databases, and integrations.",
   description:
-    "Senior Software Engineer with a backend foundation, delivering business systems across architecture, data, APIs, and integrations.",
+    "Senior Backend Engineer building and modernizing systems for customer support, payments, and business operations.",
   footerBlurb:
-    "Senior Software Engineer building business systems from discovery through reliable delivery.",
-  ogTitle: "Bruno Ferreira — Senior Software Engineer",
+    "Senior Backend Engineer building systems for customer support, payments, and business operations.",
+  ogTitle: "Bruno Ferreira — Senior Backend Engineer",
   ogImageAlt: "Bruno Ferreira — Software Engineering Portfolio",
   social: {
     github: "https://github.com/Bruno2K",
@@ -29,27 +26,7 @@ export const site = {
 export const nav = [
   { label: "About", href: "/#about" },
   { label: "Professional Experience", href: experiencePath },
-  { label: "Personal Projects", href: "/#projects" },
+  { label: "Personal Projects", href: projectsPath },
 ] as const;
 
-export const footerNav = [
-  { label: "About", href: "/#about" },
-  { label: "Professional Experience", href: experiencePath },
-  { label: "Personal Projects", href: "/projects" },
-  { label: "Contact", href: "/contact" },
-] as const;
-
-export const trustedBy = [
-  "TypeScript",
-  "Node.js",
-  "PostgreSQL",
-  "Docker",
-  "GitHub Actions",
-  "OpenAPI",
-  "Prisma",
-  "k6",
-  "Python",
-  "Redis",
-  "Linux",
-  "AI-assisted Development",
-] as const;
+export const footerNav = [...nav, { label: "Contact", href: "/contact" }] as const;
