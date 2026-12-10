@@ -115,3 +115,36 @@ test("professional navigation and stable case anchors work in both locales", () 
     }
   }
 });
+
+test("personal projects use the same catalog destination in the menu and footer", () => {
+  for (const [locale, label, dictionary] of [
+    ["en", "Personal Projects", en],
+    ["pt-br", "Projetos Pessoais", ptBr],
+  ] as const) {
+    for (const links of [dictionary.nav, dictionary.footerNav]) {
+      const item = links.find((link) => link.label === label);
+      assert.ok(item);
+      assert.equal(localizePath(locale, item.href), `/${locale}/projects`);
+    }
+  }
+});
+
+test("recruiter selection distinguishes professional work from personal test evidence", () => {
+  for (const [dictionary, production, controlled] of [
+    [en, /production/i, /controlled tests/i],
+    [ptBr, /produção/i, /testes controlados/i],
+  ] as const) {
+    const { messaging, neon } = dictionary.ui.home.selectedCases;
+    assert.match(messaging.context, production);
+    assert.match(neon.context, controlled);
+    assert.equal(
+      neon.title,
+      dictionary.projects.find(({ slug }) => slug === "neon-arsenal-market")?.title,
+    );
+    const experiment = dictionary.sideProjects.find(
+      ({ slug }) => slug === "pokedex-98-agent",
+    );
+    assert.equal(experiment?.href, "/projects/pokedex-98-agent");
+  }
+  assert.equal(en.site.contactEmail, ptBr.site.contactEmail);
+});

@@ -19,14 +19,16 @@ Do not treat Framer’s floating badge, editor chrome, or custom cursor utilitie
 | Route | Type | Purpose |
 | --- | --- | --- |
 | `/` | static page | Home with in-page sections |
-| `/projects` | static page | Selected work index |
+| `/experience` | static page | Professional case catalog and career timeline |
+| `/experience/[slug]` | static, `generateStaticParams` | Professional case study |
+| `/projects` | static page | Personal project catalog |
 | `/projects/[slug]` | static, `generateStaticParams` | Case study |
 | `/side-projects` | static page | Open-source index |
 | `/side-projects/[slug]` | static, `generateStaticParams` | Side-project detail |
 | `/contact` | static page | Contact + form |
 | `not-found` | App Router `not-found.tsx` | 404 |
 
-In-page anchors on `/`: `#top`, `#about`, `#experience`, `#projects`. Smooth scroll, offset for the sticky header.
+Home anchors include `#top`, `#projects`, and `#about`. The older `#professional-systems` and `#experience` links land on the selection and career headings. Offset section jumps for the sticky header.
 
 Nav **Blog** must navigate to `/` (template behavior). It must not create a blog.
 
@@ -45,15 +47,12 @@ Unknown slugs render the 404 page.
 
 Rendered in this order:
 
-1. **Hero** — occupies approximately the first viewport on desktop (`min-height: 100vh`). Left column: eyebrow “Senior Backend Engineer”, H1, lead paragraph, primary CTA “View Projects” (`/#projects`), and a secondary professional CTA backed by a real destination. Optional right-column media placeholder on desktop; stacks under copy on phone.
-2. **Trusted by** — label “Trusted by teams building at” + infinite logo ticker.
-3. **About (`#about`)** — `(01) About`, H2, two body paragraphs, four stats.
-4. **Stack** — `(02) Stack`, H3 “The tools I reach for, day to day.”, chip row.
-5. **Experience (`#experience`)** — `(03) Experience`, H2 “Where I’ve been building.”, four role rows (dates | title — company | summary | stack).
-6. **Selected work (`#projects`)** — `(04) Selected Work`, H2, four project cards in a 2-column grid from 810px, 1 column below.
-7. **Side projects** — `(05) On the Side`, H2, six items with name, star count, description, tech, GitHub, Live Demo.
-8. **Testimonials** — `(06) Testimonials`, infinite quote ticker (three unique quotes, duplicated for loop).
-9. **FAQ** — `(07) FAQ`, H2 “Frequently asked.”, five accordion items. Only one open at a time is acceptable; multiple-open is also acceptable if height animation is stable.
+1. **Hero** — short Senior Backend Engineer headline, scope, location and remote availability, primary action to `#projects`, LinkedIn, and public email. On phone the copy and actions precede the portrait.
+2. **Selected work (`#projects`)** — two recruiter-facing cards for the production Omnichannel Messaging Platform and the personal Neon Arsenal Market with controlled test evidence. Link separately to the full professional and personal catalogs.
+3. **Career (`#about`)** — short background and link to the published career timeline.
+4. **Skills** — one list of relevant backend tools.
+5. **Evidence and FAQ** — link to experiments and engineering artifacts, including Pokédex, plus an answer about how Bruno uses AI.
+6. **Contact** — link to the localized contact page.
 
 ### Projects index
 
@@ -81,9 +80,7 @@ Index lists the six experiments. Detail: title, stars, description, tech, GitHub
 
 ### Contact
 
-Eyebrow `Contact`. H1 and supporting paragraph aligned with the professional positioning. Use a verified contact channel owned by Bruno. Availability and location claims must be confirmed before publication. Form: Name, Email, Message, `Send Message`.
-
-No backend. Client validation. On valid submit, replace the form with a success state that does not navigate away. Do not claim the message was emailed if it was not.
+Show the public email address with a copy control and manual selection fallback, alongside LinkedIn and GitHub. The validated form opens a pre-filled draft in the visitor's email app. Visitors send it from that app or copy the address into webmail.
 
 ### 404
 
@@ -104,7 +101,6 @@ Expected:
 - `ExperienceItem`
 - `ProjectCard`
 - `SideProjectItem`
-- `LogoTicker`, `QuoteTicker`
 - `FaqItem` / `FaqList`
 - `ContactForm`
 - `MediaPlaceholder` (never a raw hotlinked `<img>` to Framer)
@@ -171,7 +167,7 @@ Headings: `--color-ink`. Body, lead, eyebrows, nav idle: `--color-muted`. Nav ho
 
 - Centered container, max 1200px.
 - Horizontal gutter 36px from 810px; 22px below.
-- Hero `min-height: 100vh` including the header overlay (content padded below the sticky header).
+- Hero uses content height and a portrait capped at 400px wide. The headline, lead, location and primary action fit without scrolling at 959 × 941, 1366 × 768, and 390 × 844.
 - Section vertical padding desktop ≈ 72–120px; phone ≈ 64–88px.
 - Numbered labels use format `(01)` with a space before the section name.
 - Project card media: landscape ~ 16:10, rounded `--radius-media` / `--radius-card`, no layout shift on hover.
@@ -189,11 +185,9 @@ Breakpoints must match the template, not Tailwind defaults, for layout switches:
 Requirements:
 
 - Header desktop links hidden on phone; menu button visible only on phone.
-- Stats: 4 columns ≥810px, 2×2 below.
 - Project cards: 2 columns ≥810px, 1 below.
 - Side projects: 2 columns ≥810px, 1 below.
 - Hero media hidden or stacked full-width on phone; two-column on ≥810px if a media slot exists.
-- Tickers remain horizontal and do not wrap; they may slow slightly on phone but must not overflow the page width (`overflow-x: hidden` on the section, not on `body` in a way that kills sticky).
 - Type sizes follow the table above — H1 actually **increases** 62→64 between wide and mid, matching the template. Do not “fix” this.
 
 ## Interactions
@@ -206,7 +200,7 @@ Requirements:
 - Project card hover: image scales ≤1.04 inside `overflow: hidden`; optional overlay opacity change; **no** width/height/margin change.
 - FAQ: keyboard operable (Enter/Space). Chevron rotates. Answer height animates; `overflow: hidden` during animation. Closed items show question only.
 - Mobile nav: `aria-expanded`, `aria-controls`, focus trap not required if the panel is in-flow; restore focus to the toggle on close. Escape closes it. Body scroll locked while open.
-- Contact form: native `required`, email type, accessible labels. Disable submit while pending. Success text is a live region (`role="status"`).
+- Contact form: native `required`, email type, and accessible labels. The email copy control announces its result in a live region.
 - Custom cursor: optional, desktop-only, disabled when `pointer: coarse` or `prefers-reduced-motion: reduce`. Default OS cursor must remain usable if the custom cursor is off.
 
 ## Animation Behaviour
@@ -214,7 +208,6 @@ Requirements:
 Implement with CSS first. Add a client component only for intersection observe / ticker duplication / accordion height if CSS cannot do it cleanly.
 
 - Initial hero reveal: fade + 26px rise, 700ms `--ease-appear`. Media: fade + scale 1.04→1, 900ms. Play once per page load.
-- Logo ticker and quote ticker: linear infinite translate. Pause on hover and when `prefers-reduced-motion: reduce` (show a static row instead).
 - Scroll-reveal for later sections: opacity 0→1 and 16–24px rise when ~15% visible. Disabled under reduced motion (elements start visible).
 - No parallax that moves backgrounds independently of scroll in a way that causes jank.
 - No animation library unless CSS + a <2KB helper is insufficient. If Motion is introduced, it requires an ADR update.
@@ -233,7 +226,7 @@ Implement with CSS first. Add a client component only for intersection observe /
 ## Performance Requirements
 
 - App Router, React Server Components by default.
-- Client components: header (mobile menu), tickers, FAQ, form, reveal observer, optional cursor.
+- Client components include the header (mobile menu), FAQ, form, email copy control, and reveal observer.
 - `next/font` with subsetting; no Google Fonts `<link>` tags.
 - Placeholders are local SVG/CSS, not remote Framer URLs.
 - LCP: hero heading or hero placeholder, not a third-party image.
@@ -253,13 +246,13 @@ The current portfolio experience is done when all of the following are true:
 
 1. Routes in the table exist and internal links resolve.
 2. Home section order matches this spec.
-3. Desktop 1440 and 1280: header, hero, about stats, project grid, footer align with the reference within a small typographic delta caused by Geist vs Neue Montreal.
-4. Phone 390 and 375: single-column cards, 2×2 stats, working menu, no horizontal page scroll.
-5. FAQ opens/closes with visible answers from discovery.
-6. Contact form validates and shows a success state without a server.
+3. Desktop 1440 and 1280: header, hero, project grid, footer align with the reference within a small typographic delta caused by Geist vs Neue Montreal.
+4. Phone 390 and 375: single-column cards, working menu, no horizontal page scroll.
+5. FAQ opens and closes and shows the answer about AI.
+6. Contact form validates and opens an email draft. The public address can be copied.
 7. `npm run lint` and `npm run build` succeed.
 8. Keyboard can reach every interactive control; focus is visible.
-9. Reduced-motion users get no infinite tickers and no large translate reveals.
+9. Reduced-motion users get no large translate reveals.
 10. No Framer-hosted image URLs in the shipped app.
 11. Documentation (`AGENTS.md`, spec, ADRs, plan, README) is present.
 12. Work is committed on a focused feature branch and is ready for review before merge to `main`.
@@ -268,6 +261,5 @@ The current portfolio experience is done when all of the following are true:
 
 - Case-study long-form copy and exact media sequence on `/projects/[slug]` and `/side-projects/[slug]`.
 - Pixel-perfect custom cursor artwork.
-- Exact SVG paths of trusted-by logos (intentionally replaced with generic wordmarks).
 - Whether mid-size H1 64px vs wide 62px is an optical quirk; we reproduce it.
 - Canonical GitHub repository is `https://github.com/Bruno2K/bruno-portfolio` (`main` published).

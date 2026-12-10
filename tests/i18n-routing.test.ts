@@ -7,6 +7,7 @@ import {
   negotiateLocale,
   parseAcceptLanguage,
   serializeLocaleCookie,
+  selectedWorkAnchor,
 } from "../src/i18n/routing.ts";
 
 test("maps Portuguese browser preferences to pt-br", () => {
@@ -71,4 +72,17 @@ test("switching from Portuguese-only services opens the English home", () => {
     getLanguageSwitchPath("en", "/pt-br/contact?source=services#main"),
     "/en/contact?source=services#main",
   );
+});
+
+test("home bookmarks and the selected work action survive locale switching", () => {
+  assert.equal(selectedWorkAnchor, "projects");
+  for (const anchor of [
+    "top",
+    selectedWorkAnchor,
+    "professional-systems",
+    "about",
+    "experience",
+  ]) {
+    assert.equal(getLanguageSwitchPath("pt-br", `/en#${anchor}`), `/pt-br/#${anchor}`);
+  }
 });
