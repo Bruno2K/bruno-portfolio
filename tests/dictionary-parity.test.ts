@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { professionalCaseIds } from "../src/content/professional-systems.ts";
+import { professionalCases } from "../src/content/professional-cases.ts";
 import { getCaseStudies, getNextProject } from "../src/content/projects.ts";
 import { en } from "../src/i18n/dictionaries/en.ts";
 import { ptBr } from "../src/i18n/dictionaries/pt-br.ts";
@@ -94,7 +94,6 @@ test("case studies have the same index and next links in both locales", () => {
 });
 
 test("professional navigation and stable case anchors work in both locales", () => {
-  assert.deepEqual(professionalCaseIds, ["messaging-platform", "feedback-automation"]);
   for (const [locale, otherLocale, dictionary] of [
     ["en", "pt-br", en],
     ["pt-br", "en", ptBr],
@@ -106,13 +105,12 @@ test("professional navigation and stable case anchors work in both locales", () 
       assert.equal(localizePath(locale, experience.href), `/${locale}/experience`);
     }
 
-    assert.deepEqual(Object.keys(dictionary.professionalCases), [...professionalCaseIds]);
-    for (const id of professionalCaseIds) {
-      const href = localizePath(locale, `/experience#${id}`);
-      assert.equal(href, `/${locale}/experience#${id}`);
+    for (const { slug } of professionalCases) {
+      const href = localizePath(locale, `/experience#${slug}`);
+      assert.equal(href, `/${locale}/experience#${slug}`);
       assert.equal(
         getLanguageSwitchPath(otherLocale, href),
-        `/${otherLocale}/experience#${id}`,
+        `/${otherLocale}/experience#${slug}`,
       );
     }
   }

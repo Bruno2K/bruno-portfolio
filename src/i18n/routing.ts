@@ -9,6 +9,10 @@ import {
 export const experiencePath = "/experience";
 export const servicesPath = "/servicos";
 
+export function experienceCasePath(slug: string): string {
+  return `${experiencePath}/${slug}`;
+}
+
 type LanguagePreference = {
   language: string;
   quality: number;

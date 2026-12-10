@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { professionalCases } from "../src/content/professional-cases.ts";
 import { htmlLanguages } from "../src/i18n/config.ts";
 import { en } from "../src/i18n/dictionaries/en.ts";
 
@@ -59,6 +60,7 @@ test("sitemap covers every public static and dynamic route in both languages", a
   const paths = [
     "/",
     "/experience",
+    ...professionalCases.map(({ slug }) => `/experience/${slug}`),
     "/projects",
     "/side-projects",
     "/contact",
