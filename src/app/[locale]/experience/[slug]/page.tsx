@@ -119,7 +119,7 @@ export default async function CasePage({ params }: CasePageProps) {
             id="failure-scenario"
             className="border-line scroll-mt-[calc(var(--header-height)+12px)] rounded-[var(--radius-card)] border p-6"
           >
-            <h2 className="text-h3">{labels.failure}</h2>
+            <h2 className="text-h3">{details.failure.heading ?? labels.failure}</h2>
             <h3 className="text-h4 mt-4">{details.failure.title}</h3>
             <ol className="text-body mt-4 list-decimal space-y-3 ps-6">
               {details.failure.steps.map((step) => (

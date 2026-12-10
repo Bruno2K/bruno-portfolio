@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExperienceItem } from "@/components/ui/experience-item";
 import { Container } from "@/components/layout/container";
 import { professionalCases } from "@/content/professional-cases";
 import { isLocale } from "@/i18n/config";
@@ -38,6 +39,21 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
         <h1 className="text-display max-w-[20ch]">{copy.title}</h1>
         <p className="text-lead mt-6 max-w-[60ch]">{copy.description}</p>
 
+        <section
+          id="career-timeline"
+          className="mt-12 scroll-mt-[calc(var(--header-height)+12px)]"
+          aria-labelledby="career-timeline-heading"
+        >
+          <h2 id="career-timeline-heading" className="text-h2">
+            {copy.chronology}
+          </h2>
+          <ol className="border-line mt-8 border-t">
+            {experience.map((phase) => (
+              <ExperienceItem key={phase.period} phase={phase} locale={locale} />
+            ))}
+          </ol>
+        </section>
+
         <section className="mt-16" aria-labelledby="professional-case-studies">
           <h2 id="professional-case-studies" className="text-h2">
             {copy.cases}
@@ -64,23 +80,6 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
               );
             })}
           </ul>
-        </section>
-
-        <section className="mt-12" aria-labelledby="career-timeline">
-          <h2 id="career-timeline" className="text-h2">
-            {copy.chronology}
-          </h2>
-          <ol className="border-line mt-8 border-t">
-            {experience.map(({ period, title }) => (
-              <li
-                key={period}
-                className="border-line mid:grid-cols-[200px_1fr] mid:gap-10 grid gap-3 border-b py-5"
-              >
-                <p className="text-eyebrow pt-1">{period}</p>
-                <p className="text-h4">{title}</p>
-              </li>
-            ))}
-          </ol>
         </section>
       </Container>
     </main>
