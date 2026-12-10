@@ -395,24 +395,24 @@ export const projects: Project[] = [
     overview: "Precursor modernizes the backend that supports operational teams handling WhatsApp conversations. WhatsApp provides the messaging channel. The reliability work focuses on preserving what operators intend to send and keeping independent background tasks moving.",
     sections: [
       {
-        heading: "Keep message content consistent",
+        heading: "Keep WhatsApp at the boundary",
         body:
-          "An attachment caption belongs in both the conversation record and the queued send intent. When a request is retried with conflicting data, the backend preserves the content from the original request.",
+          "WhatsApp and the core support workflow were coupled. The design calls for keeping channel-specific behavior at the messaging boundary and keeping conversation history in the support core. The public case describes this as a design decision. Implementation of that split is unverified here.",
       },
       {
-        heading: "Isolate failures in background processing",
+        heading: "Keep the history and send intent consistent",
         body:
-          "Each independent processing step gets a chance to run even when an earlier step fails.",
+          "Keep the attachment caption in both the conversation history and the queued send intent. A retry with conflicting data preserves the first record. If writing the history fails, roll back the operation so a send intent cannot remain without its matching history entry.",
       },
       {
-        heading: "Illustrative example with fictional data",
+        heading: "What an operator could see",
         body:
-          "An operator attaches schedule.pdf with the caption “Schedule for Thursday.” A retry submits “Schedule for Friday” for the same request. The original Thursday caption stays in both the conversation record and the send intent.",
+          "In a fictional example, an operator attaches schedule.pdf with “Schedule for Thursday.” A retry of the same request carries “Schedule for Friday,” but the operator would still see Thursday in the history, matching the original send intent. If a background step fails, independent steps can continue. Any internal recovery must stay separate from sending another message to the contact.",
       },
       {
         heading: "Validation scope",
         body:
-          "Internal tests verified caption preservation, conflicting retries, and isolation between background steps. The automated check passed on a branch awaiting integration into the main branch.",
+          "Internal checks on a branch covered caption preservation, conflicting retries, rollback on history-write failure, and continuation of independent background steps. These branch checks establish internal behavior only. Production rollout and exactly-once delivery remain unverified.",
       },
     ],
     accent: "wash",

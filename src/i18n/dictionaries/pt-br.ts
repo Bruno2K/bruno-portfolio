@@ -527,24 +527,24 @@ export const ptBr = {
       overview: "O Precursor moderniza o backend usado por equipes operacionais no atendimento por WhatsApp. O WhatsApp é o canal de mensageria. O trabalho de confiabilidade preserva o que os atendentes pretendem enviar e permite que tarefas independentes prossigam em segundo plano.",
       sections: [
         {
-          heading: "Manter o conteúdo da mensagem consistente",
+          heading: "Separar o canal do núcleo de atendimento",
           body:
-            "A legenda de um anexo fica no registro da conversa e na intenção de envio enfileirada. Quando uma nova tentativa traz dados conflitantes, o backend preserva o conteúdo da solicitação original.",
+            "O WhatsApp e o núcleo do atendimento estavam acoplados. A decisão de design é concentrar o comportamento específico do canal na camada de mensageria e manter o histórico das conversas no núcleo do atendimento. A implementação dessa separação segue sem verificação pública.",
         },
         {
-          heading: "Isolar falhas no processamento em segundo plano",
+          heading: "Manter o histórico e a intenção de envio consistentes",
           body:
-            "Cada etapa independente tem a oportunidade de rodar mesmo quando uma etapa anterior falha.",
+            "A legenda do anexo fica tanto no histórico da conversa quanto na intenção de envio enfileirada. Uma nova tentativa com dados divergentes preserva o primeiro registro. Se a gravação do histórico falhar, a operação é revertida para evitar que fique uma intenção de envio sem a entrada correspondente no histórico.",
         },
         {
-          heading: "Exemplo ilustrativo com dados fictícios",
+          heading: "O que um atendente poderia ver",
           body:
-            "Um atendente anexa agenda.pdf com a legenda “Agenda de quinta-feira”. Uma nova tentativa envia “Agenda de sexta-feira” para a mesma solicitação. A legenda original de quinta-feira permanece no registro da conversa e na intenção de envio.",
+            "Em um exemplo fictício, um atendente anexa agenda.pdf com “Agenda de quinta-feira”. Uma nova tentativa da mesma solicitação traz “Agenda de sexta-feira”, mas o atendente ainda veria quinta-feira no histórico, como na intenção de envio original. Se uma etapa em segundo plano falhar, as etapas independentes podem continuar. Qualquer recuperação interna deve ocorrer separadamente de um novo envio ao contato.",
         },
         {
           heading: "Escopo da validação",
           body:
-            "Testes internos verificaram a preservação da legenda, as novas tentativas com dados conflitantes e o isolamento entre etapas em segundo plano. A verificação automatizada passou em uma branch que aguarda integração à principal.",
+            "Verificações internas em uma branch cobriram a preservação da legenda, novas tentativas com dados divergentes, a reversão em caso de falha ao gravar o histórico e a continuidade de etapas independentes em segundo plano. Essas verificações se limitam ao comportamento interno na branch. A implantação em produção e a garantia de uma única entrega ao contato seguem sem confirmação.",
         },
       ],
       accent: "wash",
