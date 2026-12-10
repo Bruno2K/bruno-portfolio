@@ -26,7 +26,7 @@ export function About({ about }: { about: Dictionary["about"] }) {
                 key={stat.label}
                 className="border-line px-0 py-8 max-[559px]:border-b max-[559px]:last:border-b-0 max-[809px]:py-6 min-[560px]:max-[809px]:odd:pr-6 min-[560px]:max-[809px]:even:border-l min-[560px]:max-[809px]:even:pl-6 mid:border-r mid:px-8 mid:last:border-r-0"
               >
-                <dt className="text-stat">{stat.value}</dt>
+                <dt className="text-stat wrap-break-word">{stat.value}</dt>
                 <dd className="text-eyebrow mt-3">{stat.label}</dd>
               </div>
             ))}

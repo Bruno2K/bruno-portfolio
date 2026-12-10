@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -22,6 +22,7 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) {
@@ -31,6 +32,7 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
@@ -71,6 +73,7 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
           </Button>
         </div>
         <button
+          ref={menuButtonRef}
           type="button"
           className="mid:hidden flex h-11 w-11 shrink-0 items-center justify-center"
           aria-expanded={open}
