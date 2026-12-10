@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { professionalCases } from "../src/content/professional-cases.ts";
-import { htmlLanguages } from "../src/i18n/config.ts";
+import { htmlLanguages, locales } from "../src/i18n/config.ts";
+import { experienceCasePath, localizePath } from "../src/i18n/routing.ts";
 import { en } from "../src/i18n/dictionaries/en.ts";
 
 process.env.NEXT_PUBLIC_SITE_URL = "https://portfolio.example";
@@ -32,6 +33,35 @@ test("localized metadata uses self-canonicals and reciprocal language alternates
       : undefined,
     "pt_BR",
   );
+});
+
+test("each case uses localized copy, a self-canonical, and reciprocal alternates", async () => {
+  const { createLocalizedPageMetadata } = await import("../src/lib/metadata.ts");
+  const origin = "https://portfolio.example";
+
+  for (const { slug, copy } of professionalCases) {
+    const path = experienceCasePath(slug);
+    for (const locale of locales) {
+      const { title, summary } = copy[locale];
+      const metadata = createLocalizedPageMetadata({
+        title,
+        description: summary,
+        path,
+        locale,
+        siteName: en.site.name,
+        defaultTitle: en.site.ogTitle,
+      });
+
+      assert.equal(metadata.title, title);
+      assert.equal(metadata.description, summary);
+      assert.equal(metadata.alternates?.canonical, origin + localizePath(locale, path));
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: origin + localizePath("en", path),
+        "pt-BR": origin + localizePath("pt-br", path),
+        "x-default": origin + path,
+      });
+    }
+  }
 });
 
 test("localized sitemap contains both languages and reciprocal alternates", async () => {

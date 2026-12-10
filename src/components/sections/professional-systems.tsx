@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { professionalCases } from "@/content/professional-cases";
+import { homepageProfessionalCases } from "@/content/professional-cases";
 import type { Locale } from "@/i18n/config";
 import { experienceCasePath, localizePath } from "@/i18n/routing";
 import type { Dictionary } from "@/i18n/types";
@@ -24,7 +24,7 @@ export function ProfessionalSystems({
           />
           <p className="text-lead mt-6 max-w-[68ch]">{copy.professionalSystemsIntro}</p>
           <div className="mid:grid-cols-2 mt-12 grid gap-6">
-            {professionalCases.map(({ slug, copy: caseCopy }) => {
+            {homepageProfessionalCases.map(({ slug, copy: caseCopy }) => {
               const { title, summary } = caseCopy[locale];
               return (
                 <article

@@ -94,7 +94,7 @@ export const en = {
     experiencePage: {
       title: "Professional Experience",
       description:
-        "Case studies on backend systems I built for customer operations, followed by my career timeline.",
+        "Case studies on backend engineering and technical leadership, followed by my career timeline.",
       cases: "Professional case studies",
       chronology: "Career timeline",
       challenge: "Challenge",

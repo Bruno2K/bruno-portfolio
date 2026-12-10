@@ -713,7 +713,7 @@ export const ptBr = {
     experiencePage: {
       title: "Experiência Profissional",
       description:
-        "Estudos de caso sobre sistemas backend que desenvolvi para operações de atendimento, seguidos da minha trajetória profissional.",
+        "Estudos de caso sobre engenharia de backend e liderança técnica, seguidos da minha trajetória profissional.",
       cases: "Estudos de caso profissionais",
       chronology: "Trajetória profissional",
       challenge: "Desafio",
