@@ -468,16 +468,16 @@ export const ptBr = {
   "slug": "amber",
   "category": "Coordenação BIM",
   "title": "Amber",
-  "summary": "Monólito modular para coordenar entregas BIM entre organizações. É possível acompanhar um documento desde a revisão até a aprovação.",
+  "summary": "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
   "stack": "NestJS · Prisma · PostgreSQL · Next.js",
   "liveUrl": "https://github.com/Bruno2K/monolito-amber",
   "year": "2026",
-  "role": "Engenharia de software",
+  "role": "Engenharia de software em documentos e revisões",
   "overview": "Equipes de projeto precisam saber qual revisão podem usar. O Amber mantém a identidade do documento entre revisões e separa a publicação da aprovação.",
   "sections": [
     {
       "heading": "Fronteira de governança",
-      "body": "A participação na organização delimita o acesso. Quem publica uma revisão não pode aprová-la. Uma exceção formal registra a decisão de governança separadamente da aprovação normal."
+      "body": "O acesso aos documentos depende da organização ativa e das permissões do usuário no projeto. Quem publica uma revisão não pode aprová-la. Uma exceção formal aprovada permite liberar uma etapa do projeto mantendo visível o requisito pendente. A aprovação documental segue seu próprio fluxo de revisão."
     },
     {
       "heading": "Escopo da entrega",
@@ -493,12 +493,12 @@ export const ptBr = {
     {
       "label": "Testes de isolamento entre organizações",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
-      "description": "Verificação de acesso entre organizações."
+      "description": "Testes que verificam se o acesso respeita os limites de cada organização."
     },
     {
       "label": "Decisão de governança",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "Como o projeto registra uma exceção formal."
+      "description": "Como uma exceção aprovada permite liberar uma etapa com um requisito ainda pendente e visível."
     }
   ],
   "accent": "wash"

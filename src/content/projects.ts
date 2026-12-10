@@ -337,16 +337,16 @@ export const projects: Project[] = [
   "slug": "amber",
   "category": "BIM coordination",
   "title": "Amber",
-  "summary": "A modular monolith for coordinating BIM deliverables across organizations. Reviewers can trace a document from revision through approval.",
+  "summary": "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
   "stack": "NestJS · Prisma · PostgreSQL · Next.js",
   "liveUrl": "https://github.com/Bruno2K/monolito-amber",
   "year": "2026",
-  "role": "Software engineering",
+  "role": "Software engineering for documents and revisions",
   "overview": "Project teams need to agree on which revision they can use. Amber keeps a stable document identity across revisions and separates publishing a revision from approving it.",
   "sections": [
     {
       "heading": "Governance boundary",
-      "body": "Organization membership bounds access. A publisher cannot approve their own revision. A formal exception records a governance decision separately from the ordinary gate."
+      "body": "Document access depends on the active organization and the user’s permissions in the project. A publisher cannot approve their own revision. An approved formal exception allows a project stage to be released while the unmet requirement remains visible. Document approval follows its own revision workflow."
     },
     {
       "heading": "Delivery scope",
@@ -362,12 +362,12 @@ export const projects: Project[] = [
     {
       "label": "Organization isolation tests",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/f04-tenant-isolation.integration.test.ts",
-      "description": "Access checks across organization boundaries."
+      "description": "Tests that access respects organization boundaries."
     },
     {
       "label": "Governance decision",
       "href": "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/docs/architecture/decisions/ADR-017-governance-gates-formal-exceptions.md",
-      "description": "How a project records a formal exception."
+      "description": "How an approved exception allows a stage to be released with an unmet requirement still visible."
     }
   ],
   "accent": "wash"
