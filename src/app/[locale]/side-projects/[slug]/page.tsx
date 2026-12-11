@@ -25,7 +25,9 @@ export async function generateMetadata({
   const project = dictionary.sideProjects.find((item) => item.slug === slug);
   if (!project) return { title: dictionary.ui.sideProjectPage.fallbackTitle };
   return createLocalizedPageMetadata({
-    title: project.title,
+    title: project.href.startsWith("/")
+      ? `${project.title} (${dictionary.ui.sideProjectPage.experiment})`
+      : project.title,
     description: project.description,
     path: `/side-projects/${project.slug}`,
     locale,
@@ -44,7 +46,7 @@ export default async function SideProjectPage({ params }: SideProjectPageProps) 
   const href = external ? project.href : `/${locale}${project.href}`;
 
   return (
-    <main id="main" className="section-block min-h-[60vh]">
+    <main id="main" tabIndex={-1} className="section-block min-h-[60vh]">
       <Container className="flex max-w-[640px] flex-col gap-6">
         <p className="text-eyebrow">{project.tech}</p>
         <h1 className="text-display">{project.title}</h1>

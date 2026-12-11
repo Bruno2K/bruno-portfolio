@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const linkClass = "inline-flex min-h-6 w-fit items-center underline underline-offset-4";
 
   return (
-    <main id="main" className="section-block">
+    <main id="main" tabIndex={-1} className="section-block">
       <Container className="max-w-[820px]">
         <header
           id={isNeon ? "neon-overview" : undefined}

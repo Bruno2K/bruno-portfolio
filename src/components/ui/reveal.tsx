@@ -49,7 +49,7 @@ export function Reveal({
       className={cx(
         "transition-[opacity,transform] duration-700 ease-[var(--ease-appear)]",
         hidden
-          ? "translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
+          ? "translate-y-6 opacity-0 focus-within:translate-y-0 focus-within:opacity-100 focus-within:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none"
           : "translate-y-0 opacity-100",
         className,
       )}

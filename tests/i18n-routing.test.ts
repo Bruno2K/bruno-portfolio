@@ -50,6 +50,10 @@ test("language switching preserves path, query, and fragment", () => {
     "/pt-br/projects/team-scrapbook?source=nav#evidence",
   );
   assert.equal(localizePath("en", "/pt-br/side-projects"), "/en/side-projects");
+  assert.equal(
+    getLanguageSwitchPath("pt-br", "/en/projects?ref=screen?round=1#note#example"),
+    "/pt-br/projects?ref=screen?round=1#note#example",
+  );
 });
 
 test("manual preference cookie is persistent, site-wide, Lax, and Secure on HTTPS", () => {
@@ -76,6 +80,10 @@ test("switching from Portuguese-only services opens the English home", () => {
 
 test("home bookmarks and the selected work action survive locale switching", () => {
   assert.equal(selectedWorkAnchor, "projects");
+  assert.equal(
+    getLanguageSwitchPath("pt-br", "/en?ref=screen?round=1#projects"),
+    "/pt-br?ref=screen?round=1#projects",
+  );
   for (const anchor of [
     "top",
     selectedWorkAnchor,
@@ -83,6 +91,6 @@ test("home bookmarks and the selected work action survive locale switching", () 
     "about",
     "experience",
   ]) {
-    assert.equal(getLanguageSwitchPath("pt-br", `/en#${anchor}`), `/pt-br/#${anchor}`);
+    assert.equal(getLanguageSwitchPath("pt-br", `/en#${anchor}`), `/pt-br#${anchor}`);
   }
 });

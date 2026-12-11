@@ -104,14 +104,13 @@ export function stripLocale(pathname: string): string {
 }
 
 export function localizePath(locale: Locale, path: string): string {
-  const [pathAndSearch = "/", hash] = path.split("#", 2);
-  const [pathname = "/", search] = pathAndSearch.split("?", 2);
+  const suffixStart = path.search(/[?#]/);
+  const pathname = suffixStart === -1 ? path : path.slice(0, suffixStart);
+  const suffix = suffixStart === -1 ? "" : path.slice(suffixStart);
   const normalizedPathname = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  const localizedPathname = `/${locale}${stripLocale(normalizedPathname)}`;
-  const query = search ? `?${search}` : "";
-  const fragment = hash ? `#${hash}` : "";
 
-  return `${localizedPathname}${query}${fragment}`;
+  const unlocalizedPath = stripLocale(normalizedPathname);
+  return `/${locale}${unlocalizedPath === "/" ? "" : unlocalizedPath}${suffix}`;
 }
 
 export function getLanguageSwitchPath(locale: Locale, currentLocation: string): string {

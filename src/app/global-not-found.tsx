@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { geist, inter } from "@/lib/fonts";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: "Page not found · Bruno Ferreira",
   description: "The requested page does not exist.",
 };

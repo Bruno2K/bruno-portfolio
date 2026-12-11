@@ -80,9 +80,9 @@ export const en = {
       metadataDescription:
         "Contact Bruno Ferreira about senior software engineering, backend architecture, reliable APIs, integrations, and system design.",
       eyebrow: "Contact",
-      title: "Let’s talk about hard engineering problems.",
+      title: "Get in touch",
       intro:
-        "Backend architecture, reliability, system design, AI-assisted development, or a role where those things matter — the best starting points are email, LinkedIn, and GitHub.",
+        "Email me about senior backend roles or work on APIs, integrations, and existing systems. You can also find me on LinkedIn or GitHub.",
       copyEmail: "Copy email address",
       emailCopied: "Email address copied.",
       copyEmailFallback: "Select and copy the address to use it in webmail.",
@@ -95,7 +95,7 @@ export const en = {
         message: "Message",
         messagePlaceholder: "Tell me about the project.",
         submit: "Open Email Draft",
-        errorBeforeEmail: "Your email app could not be opened. Email me directly at",
+        errorBeforeEmail: "The draft could not be prepared. Email me directly at",
         subjectPrefix: "Portfolio contact from",
         bodyName: "Name",
         bodyEmail: "Email",
@@ -158,6 +158,7 @@ export const en = {
       backHome: "Back to Home",
     },
     sideProjectPage: {
+      experiment: "Experiment",
       fallbackTitle: "Engineering evidence",
       back: "Back to engineering evidence",
     },

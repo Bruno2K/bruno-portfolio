@@ -46,7 +46,7 @@ export function ContactForm({ recipient, copy }: ContactFormProps) {
           required
           placeholder={copy.namePlaceholder}
           autoComplete="name"
-          className="border-line bg-surface text-ink placeholder:text-muted-2 rounded-[var(--radius-control)] border px-4 py-3 text-[16px] outline-none"
+          className="border-muted bg-surface text-ink placeholder:text-muted rounded-[var(--radius-control)] border px-4 py-3 text-[16px]"
         />
       </label>
       <label className="flex flex-col gap-2">
@@ -57,7 +57,7 @@ export function ContactForm({ recipient, copy }: ContactFormProps) {
           required
           placeholder={copy.emailPlaceholder}
           autoComplete="email"
-          className="border-line bg-surface text-ink placeholder:text-muted-2 rounded-[var(--radius-control)] border px-4 py-3 text-[16px] outline-none"
+          className="border-muted bg-surface text-ink placeholder:text-muted rounded-[var(--radius-control)] border px-4 py-3 text-[16px]"
         />
       </label>
       <label className="flex flex-col gap-2">
@@ -67,7 +67,7 @@ export function ContactForm({ recipient, copy }: ContactFormProps) {
           required
           rows={6}
           placeholder={copy.messagePlaceholder}
-          className="border-line bg-surface text-ink placeholder:text-muted-2 resize-y rounded-[var(--radius-control)] border px-4 py-3 text-[16px] outline-none"
+          className="border-muted bg-surface text-ink placeholder:text-muted resize-y rounded-[var(--radius-control)] border px-4 py-3 text-[16px]"
         />
       </label>
       {status === "error" ? (

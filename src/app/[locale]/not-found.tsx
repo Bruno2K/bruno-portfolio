@@ -9,7 +9,7 @@ export default async function LocalizedNotFound() {
   const locale = isLocale(localeHeader) ? localeHeader : "en";
   const copy = getDictionary(locale).ui.notFound;
   return (
-    <main id="main" className="flex min-h-[70vh] items-center">
+    <main id="main" tabIndex={-1} className="flex min-h-[70vh] items-center">
       <Container className="flex max-w-[640px] flex-col gap-6 py-24">
         <p className="text-eyebrow">{copy.eyebrow}</p>
         <h1 className="text-display">{copy.title}</h1>

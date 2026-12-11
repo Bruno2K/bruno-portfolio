@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getSocialImageAlt } from "@/i18n/seo";
+import { getSocialImageAlt } from "@/lib/metadata";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -54,7 +54,7 @@ export default async function OpenGraphImage({
           color: "#777777",
         }}
       >
-        {dictionary.site.name} · {dictionary.site.role}
+        {`${dictionary.site.name} · ${dictionary.site.role}`}
       </div>
       <div style={{ fontSize: 64, lineHeight: 1.05, maxWidth: 920, fontWeight: 500 }}>
         {statement}

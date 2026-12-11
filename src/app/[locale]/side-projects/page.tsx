@@ -30,7 +30,7 @@ export default async function SideProjectsPage({ params }: SideProjectsPageProps
   if (!isLocale(locale)) notFound();
   const dictionary = getDictionary(locale);
   return (
-    <main id="main" className="section-block">
+    <main id="main" tabIndex={-1} className="section-block">
       <Container>
         <p className="text-eyebrow">{dictionary.ui.sideProjectsIndex.eyebrow}</p>
         <h1 className="text-display mt-5">{dictionary.ui.sideProjectsIndex.title}</h1>

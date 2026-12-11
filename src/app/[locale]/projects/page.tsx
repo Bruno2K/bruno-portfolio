@@ -31,7 +31,7 @@ export default async function ProjectsPage({ params }: ProjectsPageProps) {
   const caseStudies = getCaseStudies(dictionary.projects);
 
   return (
-    <main id="main" className="section-block">
+    <main id="main" tabIndex={-1} className="section-block">
       <Container>
         <p className="text-eyebrow">{dictionary.ui.projectsIndex.eyebrow}</p>
         <h1 className="text-display mt-5 max-w-[18ch]">

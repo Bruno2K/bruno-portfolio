@@ -45,7 +45,7 @@ export const ptBr = {
   about: {
     heading: "Trajetória profissional",
     summary:
-      "Comecei no desenvolvimento full-stack e passei para arquitetura de sistemas e liderança de engenharia. Na implementação, modernizei sistemas legados de mensageria, reformulei modelos de dados e automatizei fluxos operacionais.",
+      "Comecei no frontend, passei a trabalhar com backend e desenvolvimento full-stack e depois liderei equipes e defini diretrizes de arquitetura. Reconstruí sistemas legados de mensageria, reformulei modelos de dados e automatizei fluxos operacionais.",
   },
   experience: getExperience("pt-br"),
   faq: [
@@ -622,9 +622,9 @@ export const ptBr = {
       metadataDescription:
         "Entre em contato com Bruno Ferreira para conversar sobre engenharia de software sênior, arquitetura backend, APIs confiáveis, integrações e system design.",
       eyebrow: "Contato",
-      title: "Vamos conversar sobre problemas difíceis de engenharia.",
+      title: "Entre em contato",
       intro:
-        "Arquitetura backend, confiabilidade, system design, desenvolvimento assistido por IA ou uma posição em que esses temas importem — os melhores pontos de partida são email, LinkedIn e GitHub.",
+        "Escreva para mim sobre vagas sênior de backend ou projetos com APIs, integrações e sistemas existentes. Você também me encontra no LinkedIn e no GitHub.",
       copyEmail: "Copiar endereço de e-mail",
       emailCopied: "Endereço de e-mail copiado.",
       copyEmailFallback: "Selecione e copie o endereço para usá-lo no webmail.",
@@ -632,16 +632,16 @@ export const ptBr = {
         help: "Este formulário abre um rascunho preenchido no seu aplicativo de e-mail. O envio é feito pelo aplicativo. Se preferir usar webmail, copie o endereço acima.",
         name: "Nome",
         namePlaceholder: "Maria Silva",
-        email: "Email",
+        email: "E-mail",
         emailPlaceholder: "maria@empresa.com",
         message: "Mensagem",
         messagePlaceholder: "Conte-me sobre o projeto.",
-        submit: "Abrir rascunho de email",
+        submit: "Abrir rascunho de e-mail",
         errorBeforeEmail:
-          "Não foi possível abrir seu aplicativo de email. Escreva diretamente para",
+          "Não foi possível preparar o rascunho. Escreva diretamente para",
         subjectPrefix: "Contato pelo portfólio de",
         bodyName: "Nome",
-        bodyEmail: "Email",
+        bodyEmail: "E-mail",
       },
     },
     experiencePage: {
@@ -701,6 +701,7 @@ export const ptBr = {
       backHome: "Voltar ao início",
     },
     sideProjectPage: {
+      experiment: "Experimento",
       fallbackTitle: "Evidências de engenharia",
       back: "Voltar às evidências de engenharia",
     },

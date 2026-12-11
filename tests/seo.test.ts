@@ -72,8 +72,8 @@ test("localized sitemap contains both languages and reciprocal alternates", asyn
   assert.deepEqual(
     entries.map((entry) => entry.url),
     [
-      "https://portfolio.example/en/",
-      "https://portfolio.example/pt-br/",
+      "https://portfolio.example/en",
+      "https://portfolio.example/pt-br",
       "https://portfolio.example/en/projects/neon-arsenal-market",
       "https://portfolio.example/pt-br/projects/neon-arsenal-market",
     ],
@@ -104,8 +104,8 @@ test("sitemap covers every public static and dynamic route in both languages", a
     entries.some(({ url }) => url === "https://portfolio.example/pt-br/servicos"),
   );
   for (const path of paths) {
-    const enUrl = `https://portfolio.example/en${path}`;
-    const ptBrUrl = `https://portfolio.example/pt-br${path}`;
+    const enUrl = `https://portfolio.example/en${path === "/" ? "" : path}`;
+    const ptBrUrl = `https://portfolio.example/pt-br${path === "/" ? "" : path}`;
     for (const url of [enUrl, ptBrUrl]) {
       const entry = entries.find((candidate) => candidate.url === url);
       assert.deepEqual(entry?.alternates?.languages, {
@@ -122,7 +122,7 @@ test("HTML language values match the semantic locales", () => {
 });
 
 test("social image alt text follows the route locale", async () => {
-  const { getSocialImageAlt } = await import("../src/i18n/seo.ts");
+  const { getSocialImageAlt } = await import("../src/lib/metadata.ts");
 
   assert.equal(
     getSocialImageAlt("en"),

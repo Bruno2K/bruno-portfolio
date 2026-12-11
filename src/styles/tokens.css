@@ -68,6 +68,12 @@ body {
   outline-offset: 3px;
 }
 
+#main,
+:where(main, footer) :focus-visible,
+#top {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
 .container-shell {
   width: min(100% - (var(--gutter-phone) * 2), var(--container-max));
   margin-inline: auto;
