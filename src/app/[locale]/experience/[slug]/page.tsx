@@ -64,7 +64,7 @@ export default async function CasePage({ params }: CasePageProps) {
   const linkClass = "inline-flex min-h-6 items-center underline underline-offset-4";
 
   return (
-    <main id="main" className="section-block">
+    <main id="main" tabIndex={-1} className="section-block">
       <Container className="max-w-[820px]">
         <article className="flex flex-col gap-12">
           <header>

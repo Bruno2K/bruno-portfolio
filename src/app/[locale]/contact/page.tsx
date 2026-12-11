@@ -31,7 +31,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const copy = dictionary.ui.contact;
 
   return (
-    <main id="main" className="section-block min-h-[70vh]">
+    <main id="main" tabIndex={-1} className="section-block min-h-[70vh]">
       <Container className="mid:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] grid gap-16">
         <div className="flex max-w-[520px] flex-col gap-6">
           <p className="text-eyebrow">{copy.eyebrow}</p>

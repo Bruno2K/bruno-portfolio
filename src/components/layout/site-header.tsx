@@ -36,17 +36,33 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
       }
     };
 
+    const desktop = window.matchMedia("(min-width: 810px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setOpen(false);
+      }
+    };
+
     document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", closeOnDesktop);
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = "";
     };
   }, [open]);
 
   return (
-    <header className="border-line/80 bg-canvas/80 sticky top-0 z-40 border-b backdrop-blur-md">
+    <header
+      className="border-line/80 bg-canvas/80 sticky top-0 z-40 border-b backdrop-blur-md"
+      onBlur={(event) => {
+        if (open && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
+    >
       <Container className="flex h-[72px] items-center justify-between gap-6">
         <Link
           href={`/${locale}`}
@@ -85,19 +101,19 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
           <span aria-hidden="true" className="relative block h-4 w-4">
             <span
               className={cx(
-                "bg-ink absolute top-1/2 left-0 block h-px w-4 transition-transform",
+                "bg-ink absolute top-1/2 left-0 block h-px w-4 transition-transform motion-reduce:transition-none",
                 open ? "rotate-45" : "-translate-y-[5px]",
               )}
             />
             <span
               className={cx(
-                "bg-ink absolute top-1/2 left-0 block h-px w-4 transition-opacity",
+                "bg-ink absolute top-1/2 left-0 block h-px w-4 transition-opacity motion-reduce:transition-none",
                 open && "opacity-0",
               )}
             />
             <span
               className={cx(
-                "bg-ink absolute top-1/2 left-0 block h-px w-4 transition-transform",
+                "bg-ink absolute top-1/2 left-0 block h-px w-4 transition-transform motion-reduce:transition-none",
                 open ? "-rotate-45" : "translate-y-[5px]",
               )}
             />
@@ -107,7 +123,7 @@ export function SiteHeader({ locale, site, nav, copy }: SiteHeaderProps) {
       <div
         id={panelId}
         hidden={!open}
-        className="mid:hidden border-line bg-canvas border-t"
+        className="mid:hidden border-line bg-canvas max-h-[calc(100dvh-var(--header-height))] overflow-y-auto border-t"
       >
         <Container className="flex flex-col gap-6 py-8">
           <nav aria-label={copy.mobileNavigation} className="flex flex-col gap-5">

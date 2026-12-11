@@ -29,7 +29,7 @@ export function FaqList({ items }: { items: readonly FaqItemType[] }) {
                 <span
                   aria-hidden="true"
                   className={cx(
-                    "relative block h-4 w-4 shrink-0 transition-transform duration-300",
+                    "relative block h-4 w-4 shrink-0 transition-transform duration-300 motion-reduce:transition-none",
                     open && "rotate-45",
                   )}
                 >
@@ -44,11 +44,13 @@ export function FaqList({ items }: { items: readonly FaqItemType[] }) {
               aria-hidden={!open}
               aria-labelledby={buttonId}
               className={cx(
-                "grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[var(--ease-standard)]",
+                "grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[var(--ease-standard)] motion-reduce:transition-none",
                 open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
-              <p className="text-body min-h-0 pb-6">{item.answer}</p>
+              <div className="min-h-0">
+                <p className="text-body pb-6">{item.answer}</p>
+              </div>
             </div>
           </div>
         );

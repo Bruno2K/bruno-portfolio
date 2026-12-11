@@ -21,7 +21,7 @@ export default async function HomePage({
   const { site, about, faq, stack, ui } = getDictionary(locale);
 
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <Hero
         site={site}
         copy={ui.home}

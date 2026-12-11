@@ -60,7 +60,7 @@ export function SiteFooter({ locale, site, footerNav, copy }: SiteFooterProps) {
         </div>
       </Container>
       <Container className="mt-16">
-        <p className="text-muted-2 text-[13px]">{copy.copyright}</p>
+        <p className="text-muted text-[13px]">{copy.copyright}</p>
       </Container>
     </footer>
   );

@@ -34,7 +34,7 @@ export default async function ExperiencePage({ params }: ExperiencePageProps) {
   const copy = ui.experiencePage;
 
   return (
-    <main id="main" className="section-block">
+    <main id="main" tabIndex={-1} className="section-block">
       <Container>
         <h1 className="text-display max-w-[20ch]">{copy.title}</h1>
         <p className="text-lead mt-6 max-w-[60ch]">{copy.description}</p>
