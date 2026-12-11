@@ -81,13 +81,18 @@ export function NeonEngineeringDossier({ project, copy }: NeonEngineeringDossier
             <h3 className="text-h3 mt-2">{copy.flows.concurrency.title}</h3>
           </div>
           <div className="border-line border p-5 mid:p-7">
-            <div className="mid:grid-cols-[1fr_auto_1fr] grid items-center gap-3 text-center">
-              <div className="border-line border p-4"><p className="text-h4">{copy.flows.concurrency.buyerA}</p></div>
-              <span className="text-muted" aria-hidden="true">→</span>
-              <div className="border-line border p-4"><p className="text-h4">POST /orders</p></div>
-              <div className="border-line border p-4"><p className="text-h4">{copy.flows.concurrency.buyerB}</p></div>
-              <span className="text-muted" aria-hidden="true">→</span>
-              <div className="border-line border p-4"><p className="text-h4">{copy.flows.concurrency.sameListing}</p></div>
+            <div className="grid grid-cols-2 gap-3 text-center">
+              <div className="border-line border p-4">
+                <p className="text-h4">{copy.flows.concurrency.buyerA}</p>
+              </div>
+              <div className="border-line border p-4">
+                <p className="text-h4">{copy.flows.concurrency.buyerB}</p>
+              </div>
+            </div>
+            <div className="text-muted my-3 text-center" aria-hidden="true">↓</div>
+            <div className="border-line mx-auto max-w-[480px] border p-4 text-center">
+              <p className="text-h4">POST /orders</p>
+              <p className="text-body mt-2">{copy.flows.concurrency.sameListing}</p>
             </div>
             <div className="text-muted my-3 text-center" aria-hidden="true">↓</div>
             <div className="border-ink mx-auto max-w-[480px] border-2 p-5 text-center">
