@@ -85,34 +85,6 @@ export const ptBr = {
           { label: "Relatório de carga do catálogo", href: neonCatalog },
         ],
       },
-      architecture: {
-        heading: "Arquitetura atual",
-        intro:
-          "O sistema atual é deliberadamente um monólito modular, não uma vitrine de microservices. Uma SPA Vite roda na Vercel, uma API Express roda como um único serviço Docker no Render e o PostgreSQL mantém o estado autoritativo do negócio. PayPal, Resend e um importador opcional de catálogo ficam fora do processo.",
-        nodes: [
-          {
-            label: "Vercel · SPA Vite",
-            detail:
-              "Frontend estático e interação no navegador. Não é uma fronteira de segurança.",
-          },
-          {
-            label: "Render · API Express",
-            detail:
-              "Único deployable Node.js com módulos HTTP e jobs idempotentes em processo para expiração, reconciliação de pagamentos, reconciliação do ledger e publicação do outbox.",
-          },
-          {
-            label: "Render · PostgreSQL",
-            detail:
-              "Fonte da verdade para anúncios, pedidos, pagamentos, usuários, estado do ledger do vendedor, registros de idempotência, eventos de webhook e eventos de outbox.",
-          },
-          {
-            label: "Fronteiras externas",
-            detail:
-              "PayPal para create/capture/GET/webhooks, Resend para email transacional e importação opcional do catálogo cs2.sh.",
-          },
-        ],
-        note: "Redis, Kafka, SQS, um worker separado, ECS/Fargate, RDS e um ALB não são apresentados como arquitetura atual porque não estão ativos no deploy canônico do repositório.",
-      },
       criticalFlows: [
         {
           title: "Compra concorrente de um anúncio único",
@@ -485,7 +457,7 @@ export const ptBr = {
         contribution:
           "Atuei no backend para manter consistentes o histórico da conversa e a fila de envio.",
         decision:
-          "Gravar os dois registros na mesma transação e preservar os dados da primeira solicitação aceita em novas tentativas.",
+          "Gravar os dois registros na mesma transação e preservar a legenda do anexo da primeira solicitação aceita em novas tentativas.",
         outcome:
           "Verificações internas na branch cobriram tentativas com dados divergentes, reversão se a gravação do histórico falhar e continuidade de etapas independentes após uma falha.",
         proof:

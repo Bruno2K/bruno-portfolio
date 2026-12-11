@@ -83,33 +83,6 @@ export const projects: Project[] = [
         { label: "Catalog load report", href: neonCatalog },
       ],
     },
-    architecture: {
-      heading: "Current architecture",
-      intro:
-        "The current system is deliberately a modular monolith, not a microservice showcase. A Vite SPA runs on Vercel, an Express API runs as one Dockerized Render service, and PostgreSQL is the authoritative business state. PayPal, Resend, and an optional catalog importer sit outside the process.",
-      nodes: [
-        {
-          label: "Vercel · Vite SPA",
-          detail: "Static frontend and browser interaction. Not a security boundary.",
-        },
-        {
-          label: "Render · Express API",
-          detail:
-            "Single Node.js deployable containing HTTP modules plus idempotent in-process jobs for expiry, payment reconciliation, ledger reconciliation, and outbox publication.",
-        },
-        {
-          label: "Render · PostgreSQL",
-          detail:
-            "Source of truth for listings, orders, payments, users, seller ledger state, idempotency records, webhook events, and outbox events.",
-        },
-        {
-          label: "External boundaries",
-          detail:
-            "PayPal for create/capture/GET/webhooks, Resend for transactional email, and optional cs2.sh catalog import.",
-        },
-      ],
-      note: "Redis, Kafka, SQS, a separate worker service, ECS/Fargate, RDS, and an ALB are explicitly not presented as current architecture because they are not live in the repository's canonical deployment.",
-    },
     criticalFlows: [
       {
         title: "Concurrent purchase of one unique listing",
@@ -480,7 +453,7 @@ export const projects: Project[] = [
       contribution:
         "I worked on backend consistency between the conversation history and the send queue.",
       decision:
-        "Write both records in one transaction and preserve the first accepted payload on retries.",
+        "Write both records in one transaction and preserve the first accepted attachment caption on retries.",
       outcome:
         "Internal branch checks covered conflicting retries, rollback if the history write fails, and independent background steps continuing after a failure.",
       proof:
