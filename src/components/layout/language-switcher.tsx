@@ -48,6 +48,7 @@ export function LanguageSwitcher({ locale, labels, onNavigate }: LanguageSwitche
         )}
         aria-current={locale === "en" ? "true" : undefined}
         aria-label={labels.switchToEnglish}
+        lang="en"
         onClick={() => selectLocale("en")}
       >
         {labels.english}
@@ -63,6 +64,7 @@ export function LanguageSwitcher({ locale, labels, onNavigate }: LanguageSwitche
         )}
         aria-current={locale === "pt-br" ? "true" : undefined}
         aria-label={labels.switchToPortuguese}
+        lang="pt-BR"
         onClick={() => selectLocale("pt-br")}
       >
         {labels.portuguese}

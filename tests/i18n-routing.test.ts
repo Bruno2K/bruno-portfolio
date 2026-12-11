@@ -50,6 +50,10 @@ test("language switching preserves path, query, and fragment", () => {
     "/pt-br/projects/team-scrapbook?source=nav#evidence",
   );
   assert.equal(localizePath("en", "/pt-br/side-projects"), "/en/side-projects");
+  assert.equal(
+    getLanguageSwitchPath("pt-br", "/en/projects?ref=screen?round=1#note#example"),
+    "/pt-br/projects?ref=screen?round=1#note#example",
+  );
 });
 
 test("manual preference cookie is persistent, site-wide, Lax, and Secure on HTTPS", () => {
