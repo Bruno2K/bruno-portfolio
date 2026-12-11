@@ -229,7 +229,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Older and newer modules coexist in the same application. Changes to order and revision handling had to preserve established business rules across module boundaries.",
         contribution:
-          "I worked hands-on across the APIs, relational data models, and operations dashboard, carrying changes through those layers as the application evolved.",
+          "I worked across APIs, relational models, and the operations dashboard in a platform where technical sheets captured measurements and pilot samples, costing used product information, and production orders carried that work into operations.",
         outcome:
           "In a synthetic before-and-after check, the revised lookup returned the intended revision over HTTP. A database check confirmed that the revision belonged to the intended order.",
         before: [
@@ -254,17 +254,18 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
+          heading: "Standalone synthetic example",
           title: "An order number matches another order’s internal ID",
           steps: [
-            "Create two synthetic orders with distinct revisions. Give the first order a visible number equal to the second order’s internal ID.",
-            "Request the first order’s revision over HTTP. With the two identifiers treated as interchangeable, the response contains the second order’s revision. Check the revision’s order relationship in the database to confirm the mismatch.",
-            "Repeat the request after separating the identifiers in the lookup. Check that the HTTP response contains the first order’s revision and that the database links it to the first order’s internal ID.",
+            "Input. Request the revision for visible order number 1042. The fictional records are order 1042 with internal ID 77 and revision A, and order 2090 with internal ID 1042 and revision B.",
+            "Incorrect response. Looking up internal ID 1042 returns revision B, which belongs to order number 2090.",
+            "Expected response and relationship. Resolve visible number 1042 to internal ID 77 first. Return revision A and verify that its order reference points to ID 77.",
           ],
           boundary:
-            "This check establishes which order the revision lookup resolves in the synthetic scenario. Production behavior and business impact are outside its scope.",
+            "The identifiers and response are illustrative. The check covers the revision lookup and its database relationship. Production behavior and business impact are outside its scope.",
         },
         evidence:
-          "A standalone reproduction compares the before-and-after HTTP responses with the revision’s order relationship in a relational database. The reproduction uses synthetic records.",
+          "A standalone check with synthetic records compared the HTTP responses before and after the lookup change and confirmed the revision’s order relationship in the database. The example above gives the input and expected result without access to the system.",
       },
       "pt-br": {
         title: "Plataforma de Operações Industriais",
@@ -275,7 +276,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Módulos mais antigos e mais novos convivem na mesma aplicação. Alterações na consulta de ordens e revisões precisavam preservar as regras de negócio já usadas pelos módulos envolvidos.",
         contribution:
-          "Trabalhei diretamente nas APIs, nos modelos relacionais e no painel operacional, implementando mudanças de ponta a ponta nessas camadas conforme a aplicação evoluía.",
+          "Atuei nas APIs, nos modelos relacionais e no painel operacional de uma plataforma em que a ficha técnica registrava medidas e amostras piloto, a apuração de custos usava dados do produto e as ordens levavam esse trabalho à produção.",
         outcome:
           "Na comparação com dados sintéticos, a consulta revisada retornou por HTTP a revisão esperada. A conferência no banco confirmou que ela pertencia à ordem selecionada.",
         before: [
@@ -300,17 +301,18 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
+          heading: "Exemplo sintético autocontido",
           title: "O número de uma ordem coincide com o identificador interno de outra",
           steps: [
-            "Crie duas ordens sintéticas, cada uma com sua própria revisão. Use como número da primeira ordem o identificador interno da segunda.",
-            "Solicite por HTTP a revisão da primeira ordem. Com os identificadores tratados como equivalentes, a resposta traz a revisão da segunda. Confira o vínculo da revisão no banco para confirmar a divergência.",
-            "Repita a solicitação após distinguir os identificadores na consulta. Confira se a resposta HTTP traz a revisão da primeira ordem e se o banco vincula essa revisão ao identificador interno da primeira ordem.",
+            "Entrada. Solicite a revisão da ordem de número visível 1042. Os registros fictícios são a ordem 1042, com ID interno 77 e revisão A, e a ordem 2090, com ID interno 1042 e revisão B.",
+            "Resposta incorreta. Buscar pelo ID interno 1042 retorna a revisão B, que pertence à ordem de número 2090.",
+            "Resposta e vínculo esperados. Primeiro localize o ID interno 77 pelo número visível 1042. Retorne a revisão A e confira se ela aponta para a ordem de ID 77.",
           ],
           boundary:
-            "A verificação confirma qual ordem a consulta resolve no cenário sintético. Comportamento em produção e impacto no negócio estão fora do escopo.",
+            "Os identificadores e a resposta são ilustrativos. A verificação cobre a consulta da revisão e seu vínculo com a ordem no banco. Comportamento em produção e impacto no negócio estão fora do escopo.",
         },
         evidence:
-          "Uma reprodução isolada com dados sintéticos compara as respostas HTTP de antes e depois com o vínculo entre revisão e ordem em um banco relacional.",
+          "Uma verificação isolada com dados sintéticos comparou as respostas HTTP antes e depois da alteração e conferiu o vínculo entre revisão e ordem no banco. O exemplo acima traz a entrada e o resultado esperado sem exigir acesso ao sistema.",
       },
     },
   },
