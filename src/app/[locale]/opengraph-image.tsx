@@ -54,7 +54,7 @@ export default async function OpenGraphImage({
           color: "#777777",
         }}
       >
-        {dictionary.site.name} · {dictionary.site.role}
+        {`${dictionary.site.name} · ${dictionary.site.role}`}
       </div>
       <div style={{ fontSize: 64, lineHeight: 1.05, maxWidth: 920, fontWeight: 500 }}>
         {statement}
