@@ -1,3 +1,10 @@
+import {
+  neonConcurrency,
+  neonPayment,
+  neonCatalog,
+  scrapbookRecovery,
+  amberRevisions,
+} from "../../content/projects.ts";
 import { getExperience } from "../../content/experience.ts";
 import { site } from "../../content/site.ts";
 import { experiencePath, projectsPath } from "../routing.ts";
@@ -54,16 +61,30 @@ export const ptBr = {
       category: "Sistemas Backend · Marketplace",
       title: "Neon Arsenal Market",
       summary:
-        "Um marketplace de itens únicos projetado para evitar overselling e divergência de estado por meio de reservas transacionais, pedidos idempotentes, reconciliação de pagamentos e evidências documentadas de modos de falha.",
+        "Dois compradores podem tentar reservar o mesmo anúncio, e um pagamento confirmado pelo PayPal pode chegar depois que a reserva expira.",
       stack: "TypeScript · Node.js · Express · PostgreSQL · Prisma · Docker · k6",
       liveUrl: "https://neon.brunoalgumacoisa.com/",
-      liveLabel: "Navegar pelo marketplace",
-      liveNote:
-        "O catálogo público pode estar vazio. Os testes e a documentação de arquitetura mostram como o checkout funciona.",
+      liveLabel: "Abrir a demonstração da loja",
       year: "2026",
       role: "Arquitetura e implementação de backend",
-      overview:
-        "Neon Arsenal é meu principal case de engenharia backend. O produto é um marketplace de itens únicos de Counter-Strike 2, mas o tema real é correção: o que acontece quando dois compradores disputam o mesmo anúncio, um provedor de pagamento confirma enquanto o estado local falha, um webhook é duplicado ou um processo cai no meio de um fluxo.",
+      caseOpening: {
+        contribution:
+          "Projetei e implementei o backend, incluindo o checkout e a recuperação de pagamentos.",
+        decision:
+          "O PostgreSQL decide quem consegue reservar o item. Eventos verificados e a conciliação com o provedor passam pela mesma rotina local de confirmação.",
+        outcome:
+          "O teste de reserva confirma um único vencedor. A conciliação permite recuperar um webhook perdido ou registrar a obrigação de reembolso quando há captura, mas o pedido não pode ser atendido.",
+        proof:
+          "Teste público de integração, ADR de pagamentos e relatório de carga. O catálogo sustentou 150 RPS por 60 segundos em execuções isoladas no GitHub Actions. A demonstração pode ter o catálogo vazio e sua capacidade não foi medida nesse teste.",
+        links: [
+          {
+            label: "Teste de concorrência na reserva",
+            href: neonConcurrency + "#L24-L78",
+          },
+          { label: "Decisão sobre recuperação de pagamentos", href: neonPayment },
+          { label: "Relatório de carga do catálogo", href: neonCatalog },
+        ],
+      },
       architecture: {
         heading: "Arquitetura atual",
         intro:
@@ -148,7 +169,7 @@ export const ptBr = {
       evidence: [
         {
           label: "Checkout concorrente",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts",
+          href: neonConcurrency,
           description:
             "Oito tentativas simultâneas de pedido para um único item; só uma reserva é confirmada.",
         },
@@ -166,71 +187,71 @@ export const ptBr = {
         },
         {
           label: "Arquitetura C4",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/c4.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/architecture/c4.md",
           description:
             "Deployables canônicos, componentes da API, fronteiras externas e o que explicitamente não está ativo.",
         },
         {
           label: "Diagramas de sequência",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/sequences.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/architecture/sequences.md",
           description:
             "Fluxos de checkout, reserva concorrente, verificação de webhook e reconciliação alinhados ao código atual.",
         },
         {
           label: "Modos de falha",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/failure-modes.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/architecture/failure-modes.md",
           description: "Cenários de falha documentados e comportamento de recuperação.",
         },
         {
           label: "Invariantes de domínio",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/domain-invariants.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/domain/invariants.md",
           description:
             "Invariantes que a implementação deve preservar sob retries, concorrência e falhas parciais.",
         },
         {
           label: "ADR de confiabilidade de pagamentos",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0002-paypal-webhook-reliability.md",
+          href: neonPayment,
           description:
             "Fronteira de confiança dos webhooks, duplicação e escolhas de recuperação.",
         },
         {
           label: "ADR de idempotência de pedidos",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0003-order-creation-idempotency.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/adr/0003-order-creation-idempotency.md",
           description:
             "Estratégia de idempotência vinculada ao cliente e convergência de requisições.",
         },
         {
           label: "ADR de transactional outbox",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0012-transactional-outbox.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/adr/0012-transactional-outbox.md",
           description:
             "Coordenação durável de efeitos colaterais sem alegar um broker inexistente.",
         },
         {
           label: "Observabilidade",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/observability.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/observability.md",
           description:
             "Logging, correlação de requisições, métricas, tracing e sinais operacionais.",
         },
         {
           label: "Runbook de operações",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/operations/runbook.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/operations/runbook.md",
           description: "Procedimentos de recuperação e operação do sistema implantado.",
         },
         {
           label: "Evidência de performance",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/performance.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/performance.md",
           description:
             "Query plans medidos do PostgreSQL, timings do serviço, gargalos e gatilhos de escala.",
         },
         {
           label: "Procedimento de load testing",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/performance/load-testing.md",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/performance/load-testing.md",
           description:
             "Metodologia reproduzível com k6, requisitos de evidência e limites das afirmações.",
         },
         {
           label: "Workflow controlado de carga em CI",
-          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/.github/workflows/load-test-catalog-claim.yml",
+          href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/.github/workflows/load-test-catalog-claim.yml",
           description:
             "Workflow inspecionável para evidência repetível e isolada de capacidade do catálogo.",
         },
@@ -250,16 +271,28 @@ export const ptBr = {
       category: "Sistemas Real-time · Plataforma Social",
       title: "Team Scrapbook",
       summary:
-        "Se alguém perde a conexão em tempo real com o chat, o Team Scrapbook ainda consegue recuperar as notificações que já gravou.",
+        "O Team Scrapbook precisava recuperar notificações do chat mesmo quando alguém perdia a conexão ou um worker parava no meio do processamento.",
       stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
       liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
       liveLabel: "Abrir app (requer login)",
-      liveNote:
-        "Para avaliar a mensageria sem conta, consulte os testes de chat e de sessão na seção de evidências de engenharia acima.",
       year: "2026",
       role: "Arquitetura e implementação full-stack",
-      overview:
-        "Projetei e implementei o Team Scrapbook, do frontend em React ao backend. Em uma plataforma de comunidades e conversas, as pessoas precisam conseguir consultar as notificações do chat mesmo se a conexão cair. O Socket.io envia eventos em tempo real conforme a conexão permite. Um outbox separado no PostgreSQL permite que o backend retome o processamento de notificações pendentes após uma falha.",
+      caseOpening: {
+        contribution:
+          "Projetei e implementei o cliente React e o backend da plataforma social.",
+        decision:
+          "Gravei a mensagem e seu evento de outbox na mesma transação no PostgreSQL. O Socket.io continua enviando os eventos ao vivo conforme a conexão permite.",
+        outcome:
+          "Se um worker cai, outro pode retomar o evento quando o prazo da reserva de processamento expira. Reprocessar o evento mantém uma única notificação gravada por mensagem e destinatário.",
+        proof:
+          "Testes públicos de integração com PostgreSQL cobrem retomada e reprocessamento. O aplicativo exige login.",
+        links: [
+          {
+            label: "Testes de retomada e deduplicação do outbox",
+            href: scrapbookRecovery + "#L87-L132",
+          },
+        ],
+      },
       architecture: {
         heading: "Fronteiras HTTP e real-time",
         intro:
@@ -286,10 +319,19 @@ export const ptBr = {
               "Persiste identidade, sessões de refresh, relações sociais, conversas, mensagens, notificações, feeds e participação em comunidades.",
           },
         ],
-        note:
-          "Os testes de recuperação do outbox, na seção de evidências, mostram como o worker retoma o processamento após uma falha e evita gravar notificações duplicadas.",
+        note: "Os testes de recuperação do outbox, na seção de evidências, mostram como o worker retoma o processamento após uma falha e evita gravar notificações duplicadas.",
       },
       criticalFlows: [
+        {
+          title: "Retomada de uma notificação depois da queda do worker",
+          steps: [
+            "O PostgreSQL grava juntos a mensagem e o evento de outbox. Se a transação falhar, nenhum dos dois registros fica no banco.",
+            "Um worker assume o evento e para antes de concluí-lo. Quando a reserva de processamento expira, outro worker pode retomá-lo. As novas tentativas têm um limite.",
+            "Se o evento for executado de novo depois de gravar a notificação, a chave formada pelo destinatário e pelo ID da mensagem impede uma segunda notificação.",
+          ],
+          outcome:
+            "A notificação persistida fica disponível para consulta. O evento ao vivo do Socket.io é efêmero e não é reenviado pelo outbox.",
+        },
         {
           title: "Entrega autenticada de mensagens real-time",
           steps: [
@@ -322,15 +364,11 @@ export const ptBr = {
           heading: "Sessão do navegador em HTTP e Socket.io",
           body: "O navegador mantém o JWT de acesso de curta duração em memória e o usa nas requisições HTTP e no handshake do Socket.io. Um cookie HttpOnly de renovação serve de credencial para uma sessão revogável no PostgreSQL. O login inicia a conexão, a renovação atualiza as credenciais para o próximo handshake e o logout encerra a conexão.",
         },
-        {
-          heading: "Recuperação de notificações do chat",
-          body: "Quando uma mensagem exige notificação, o backend grava a mensagem e o evento de outbox na mesma transação. Após expirar o prazo de reserva do evento, o worker pode retomá-lo e repetir o processamento até um limite definido. O processamento ocorre pelo menos uma vez, e o ID da mensagem evita duplicatas na notificação persistida.",
-        },
       ],
       evidence: [
         {
           label: "Testes de recuperação do outbox",
-          href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+          href: scrapbookRecovery,
           description:
             "A suíte com PostgreSQL verifica recuperação após falha, limite de tentativas e deduplicação da notificação persistida ao reprocessar um evento.",
         },
@@ -371,40 +409,45 @@ export const ptBr = {
       slug: "amber",
       category: "Coordenação BIM",
       title: "Amber",
-      summary: "Monólito modular para coordenar entregas BIM nos projetos de cada organização. É possível acompanhar um documento desde a revisão até a aprovação.",
+      summary:
+        "Equipes de BIM precisam saber qual revisão do desenho podem usar e se a próxima etapa já foi liberada.",
       stack: "NestJS · Prisma · PostgreSQL · Next.js",
       liveUrl: "https://github.com/Bruno2K/monolito-amber",
       liveLabel: "Ver repositório",
       year: "2026",
       role: "Engenharia de software · Documentos e revisões",
-      overview:
-        "Uma equipe de BIM precisa saber qual desenho está em análise e se já pode começar a próxima etapa. Trabalhei nos fluxos de documentos e revisões do Amber. O sistema trata publicação, aprovação e liberação da etapa como decisões distintas. Os testes de integração mostram que uma etapa pode ser liberada com uma exceção aprovada, mantendo visível o requisito que continua pendente.",
+      caseOpening: {
+        contribution: "Trabalhei nos fluxos de documentos e revisões do Amber.",
+        decision:
+          "O produto separa a publicação, a aprovação e a escolha da revisão vigente. A liberação da etapa segue regras próprias de governança.",
+        outcome:
+          "Os testes de revisão mostram que quem publica não pode aprovar a própria revisão e que o acesso respeita os limites de organização e projeto.",
+        proof:
+          "Testes públicos de integração cobrem aprovação e isolamento. O exemplo abaixo usa um projeto fictício. As verificações publicadas da versão candidata foram feitas em ambiente local.",
+        links: [{ label: "Testes de aprovação e isolamento", href: amberRevisions }],
+      },
       sections: [
         {
           heading: "Publicar um desenho para análise",
-          body:
-            "Em um projeto fictício, a coordenação envia uma nova revisão da planta. O Amber mantém o mesmo identificador para o documento ao longo das revisões e permite publicar a nova versão depois que o arquivo passa pela verificação de segurança e atende às regras de nomenclatura. A equipe pode então analisar aquela revisão específica.",
+          body: "Em um projeto fictício, a coordenação envia uma nova revisão da planta. O Amber mantém o mesmo identificador para o documento ao longo das revisões e permite publicar a nova versão depois que o arquivo passa pela verificação de segurança e atende às regras de nomenclatura. A equipe pode então analisar aquela revisão específica.",
         },
         {
           heading: "Aprovar a revisão e definir o desenho vigente",
-          body:
-            "A aprovação cabe a outra pessoa com permissão de revisão. Tornar a revisão vigente é uma ação separada que verifica a versão do registro, evitando que uma solicitação desatualizada troque o desenho de referência da equipe. O acesso aos documentos depende da organização ativa e das permissões no projeto.",
+          body: "A aprovação cabe a outra pessoa com permissão de revisão. Tornar a revisão vigente é uma ação separada que verifica a versão do registro, evitando que uma solicitação desatualizada troque o desenho de referência da equipe. O acesso aos documentos depende da organização ativa e das permissões no projeto.",
         },
         {
           heading: "Liberar a etapa com a aprovação pendente",
-          body:
-            "Mesmo quando a etapa está pronta, a liberação exige uma ação explícita. Imagine que essa etapa depende da aprovação da nova revisão e a análise ainda está em andamento. Cada requisito obrigatório que ainda estiver pendente precisa de uma exceção própria, aprovada e vigente, para que alguém com permissão libere a etapa explicitamente. Quem solicitou a exceção fica impedido de aprová-la ou usá-la para liberar a etapa. O Amber registra a decisão como RELEASED_WITH_EXCEPTION, vincula as exceções usadas e mantém pendente a aprovação do desenho.",
+          body: "Mesmo quando a etapa está pronta, a liberação exige uma ação explícita. Imagine que essa etapa depende da aprovação da nova revisão e a análise ainda está em andamento. Cada requisito obrigatório que ainda estiver pendente precisa de uma exceção própria, aprovada e vigente, para que alguém com permissão libere a etapa explicitamente. Quem solicitou a exceção fica impedido de aprová-la ou usá-la para liberar a etapa. O Amber registra a decisão como RELEASED_WITH_EXCEPTION, vincula as exceções usadas e mantém pendente a aprovação do desenho.",
         },
         {
           heading: "Preservar o registro da liberação",
-          body:
-            "Esperar por todas as aprovações pode atrasar trabalhos que já poderiam começar. Uma exceção registrada permite que a equipe avance com a aprovação ainda visível como pendência. Se uma revogação ou expiração deixar um requisito pendente sem cobertura, uma reavaliação pode bloquear a etapa de novo e preservar o registro original da liberação. A evidência pública cobre os testes de integração e uma versão candidata a lançamento documentada em ambiente local.",
+          body: "Esperar por todas as aprovações pode atrasar trabalhos que já poderiam começar. Uma exceção registrada permite que a equipe avance com a aprovação ainda visível como pendência. Se uma revogação ou expiração deixar um requisito pendente sem cobertura, uma reavaliação pode bloquear a etapa de novo e preservar o registro original da liberação. A evidência pública cobre os testes de integração e uma versão candidata a lançamento documentada em ambiente local.",
         },
       ],
       evidence: [
         {
           label: "Testes de revisão documental",
-          href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+          href: amberRevisions,
           description:
             "Verificam o identificador estável do documento, as regras para publicar, aprovar e definir a revisão vigente e os limites de acesso entre organizações e projetos.",
         },
@@ -433,32 +476,40 @@ export const ptBr = {
       slug: "precursor",
       category: "Backend · Confiabilidade de mensagens",
       title: "Precursor",
-      summary: "Modernização do backend de atendimento por WhatsApp para equipes operacionais.",
+      summary:
+        "O histórico da conversa e a fila de envio do WhatsApp podem divergir quando são gravados separadamente ou quando uma nova tentativa traz dados diferentes.",
       stack: "Backend de mensageria · Processamento em segundo plano",
       year: "2026",
       role: "Engenharia de backend · Confiabilidade de mensagens",
-      overview:
-        "Quando um atendente envia um anexo pelo WhatsApp, o histórico da conversa deve refletir a mesma legenda que o backend colocou na fila de envio. Meu trabalho no backend foi manter esses registros consistentes. O sistema grava os dois na mesma transação e preserva a legenda original em novas tentativas. Verificações internas em uma branch privada confirmaram esses comportamentos, inclusive a reversão quando a gravação do histórico falhava.",
+      caseOpening: {
+        contribution:
+          "Atuei no backend para manter consistentes o histórico da conversa e a fila de envio.",
+        decision:
+          "Gravar os dois registros na mesma transação e preservar os dados da primeira solicitação aceita em novas tentativas.",
+        outcome:
+          "Verificações internas na branch cobriram tentativas com dados divergentes, reversão se a gravação do histórico falhar e continuidade de etapas independentes após uma falha.",
+        proof:
+          "A verificação interna é privada. O exemplo abaixo usa dados fictícios. As verificações cobriram o comportamento na branch, com implantação e entrega de ponta a ponta pelo WhatsApp fora do escopo.",
+        links: [{ label: "Ler a reprodução sintética", href: "#synthetic-reproduction" }],
+      },
       sections: [
         {
-          heading: "Preservar a primeira legenda em uma nova tentativa",
-          body:
-            "Imagine que um atendente anexe um PDF com a legenda “Agenda de quinta-feira”. Uma nova tentativa da mesma solicitação chega com “Agenda de sexta-feira”. O backend mantém quinta-feira tanto no histórico da conversa quanto no registro do que está na fila para envio. Os dois registros preservam a legenda da primeira solicitação aceita.",
+          id: "synthetic-reproduction",
+          heading: "Reprodução sintética: nova tentativa com dados diferentes",
+          body: "Um atendente envia um PDF fictício com a legenda “Agenda de quinta-feira”. Uma nova tentativa do mesmo envio chega com “Agenda de sexta-feira”. Resultado esperado: uma entrada no histórico e um envio na fila, ambos com “Agenda de quinta-feira”. Se a gravação no histórico falhar na primeira tentativa, nenhum dos dois registros é gravado.",
         },
         {
           heading: "Gravar o histórico e o registro na fila em conjunto",
-          body:
-            "O backend grava a entrada no histórico e o registro na fila na mesma transação. Se a gravação do histórico falha, a transação desfaz as duas gravações. Assim, uma tentativa que falhou não deixa um envio na fila sem a entrada correspondente na conversa.",
+          body: "O backend grava a entrada no histórico e o registro na fila na mesma transação. Se a gravação do histórico falha, a transação desfaz as duas gravações. Assim, uma tentativa que falhou não deixa um envio na fila sem a entrada correspondente na conversa.",
         },
         {
           heading: "Deixar as etapas independentes seguir",
-          body:
-            "Se uma etapa em segundo plano falha, as etapas que podem rodar de forma independente seguem. As verificações internas na branch privada cobriram esse comportamento, a preservação da legenda, as tentativas com dados divergentes e a reversão das gravações.",
+          body: "Se uma etapa em segundo plano falha, as etapas que podem rodar de forma independente seguem. As verificações internas na branch privada cobriram esse comportamento, a preservação da legenda, as tentativas com dados divergentes e a reversão das gravações.",
         },
         {
-          heading: "Manter o histórico no backend de atendimento",
-          body:
-            "A proposta prevê que a camada de mensageria cuide do comportamento específico do WhatsApp e que o backend de atendimento mantenha o histórico das conversas. Essa divisão permitiria mudar a integração do canal sem redefinir como o atendimento registra as conversas. As verificações da branch cobrem os registros das mensagens e o processamento em segundo plano.",
+          heading:
+            "Arquitetura proposta: separar o envio pelo canal do histórico de atendimento",
+          body: "A proposta prevê que a camada de mensageria cuide do comportamento específico do WhatsApp e que o backend de atendimento mantenha o histórico das conversas. Essa divisão permitiria mudar a integração do canal sem redefinir como o atendimento registra as conversas. As verificações internas cobrem registros locais e processamento. A validação dessa divisão exigiria evidência de implantação.",
         },
       ],
       accent: "wash",
@@ -565,16 +616,22 @@ export const ptBr = {
         messaging: {
           title: "Plataforma de Mensageria Omnichannel",
           context: "Trabalho profissional · Sistema em produção",
-          challenge: "Uma plataforma de atendimento com forte acoplamento precisava de um roteamento mais claro e de um modelo de dados que permitisse gerar relatórios operacionais.",
-          contribution: "Liderei a reconstrução e atuei na implementação com o apoio de um desenvolvedor júnior. Reestruturei o backend em Node.js, reescrevi o roteador em Python e escolhi o MariaDB.",
-          outcome: "Atendentes e administradores usaram um painel com indicadores de fila, nível de serviço, abandono e tempo de atendimento.",
+          challenge:
+            "Uma plataforma de atendimento com forte acoplamento precisava de um roteamento mais claro e de um modelo de dados que permitisse gerar relatórios operacionais.",
+          contribution:
+            "Liderei a reconstrução e atuei na implementação com o apoio de um desenvolvedor júnior. Reestruturei o backend em Node.js, reescrevi o roteador em Python e escolhi o MariaDB.",
+          outcome:
+            "Atendentes e administradores usaram um painel com indicadores de fila, nível de serviço, abandono e tempo de atendimento.",
         },
         neon: {
           title: "Neon Arsenal Market",
           context: "Projeto pessoal · Testes controlados",
-          challenge: "Dois compradores podiam disputar o mesmo item, e o provedor de pagamentos podia reenviar webhooks.",
-          contribution: "Implementei transações no PostgreSQL, processamento idempotente de pedidos e webhooks e um outbox transacional.",
-          outcome: "Testes de integração mostram que só um comprador consegue reservar o item, webhooks duplicados não repetem o processamento e eventos pendentes permanecem disponíveis após uma falha de publicação.",
+          challenge:
+            "Dois compradores podiam disputar o mesmo item, e o provedor de pagamentos podia reenviar webhooks.",
+          contribution:
+            "Implementei transações no PostgreSQL, processamento idempotente de pedidos e webhooks e um outbox transacional.",
+          outcome:
+            "Testes de integração mostram que só um comprador consegue reservar o item, webhooks duplicados não repetem o processamento e eventos pendentes permanecem disponíveis após uma falha de publicação.",
         },
       },
       viewCareer: "Ver trajetória profissional completa",
@@ -643,14 +700,16 @@ export const ptBr = {
       backHome: "Voltar ao início",
     },
     projectPage: {
+      contribution: "Minha contribuição",
+      decision: "Decisão",
+      outcome: "Resultado",
+      proof: "Evidência",
+      details: "Ler o dossiê técnico",
       fallbackTitle: "Projeto",
       role: "Papel",
       year: "Ano",
-      architecture: "Arquitetura",
       criticalFlows: "Fluxos críticos",
-      criticalFlowsTitle: "Onde a correção é conquistada ou perdida.",
       evidence: "Evidências de engenharia",
-      evidenceTitle: "Inspecione as afirmações.",
       evidenceIntro:
         "Estes links apontam para os artefatos do repositório que sustentam as afirmações de arquitetura e confiabilidade acima.",
       exploreProject: "Explorar projeto",
@@ -679,70 +738,6 @@ export const ptBr = {
     },
   },
   neonDossier: {
-    overview90: {
-      eyebrow: "Revisão rápida de engenharia",
-      title: "Neon em 90 Segundos",
-      intro:
-        "Comece pelo contexto do produto, pelo problema de backend, pelas decisões sob minha responsabilidade e pelas evidências que as sustentam. O dossier técnico completo permanece disponível abaixo.",
-      sections: [
-        {
-          label: "Contexto",
-          body: "Um marketplace de itens digitais com propriedade individual, em que cada anúncio é único e não pode ser vendido a dois compradores.",
-        },
-        {
-          label: "Desafio de engenharia",
-          body: "Manter reservas, pedidos, estado no PayPal e efeitos assíncronos consistentes diante de concorrência, retentativas, atrasos do provedor e falhas parciais.",
-        },
-        {
-          label: "Meu papel",
-          body: "Projetei e implementei a arquitetura backend deste case de portfólio, assumindo as principais decisões de consistência, integração e recuperação de falhas.",
-        },
-        {
-          label: "Resultado demonstrável",
-          body: "Testes apoiados por PostgreSQL e evidências rastreadas demonstram um vencedor na reserva concorrente, retentativas idempotentes, tratamento seguro de pagamentos duplicados e trabalho assíncrono recuperável.",
-        },
-      ],
-      decisions: {
-        eyebrow: "Decisões principais",
-        title: "Correção antes de amplitude arquitetural.",
-        items: [
-          "Manter o PostgreSQL como fonte autoritativa por meio de transações, constraints e transições condicionais de estado.",
-          "Usar identidades duráveis, claims idempotentes e reconciliação para que retentativas e falhas parciais no PayPal convirjam para o estado persistido.",
-          "Manter um monólito modular com jobs recuperáveis em processo e transactional outbox até que pressão medida justifique infraestrutura distribuída.",
-        ],
-      },
-      limits: {
-        label: "Limites conhecidos",
-        body: "O resultado de 150 RPS vem de um teste controlado de catálogo no GitHub Actions, não de capacidade de produção. Vercel, Render e PostgreSQL descrevem a topologia canônica documentada no repositório; o domínio atual da prévia não comprova sozinho que todos os serviços foram migrados. Redis, Kafka, SQS, workers separados, HA e operação multi-region não são apresentados como implantados.",
-      },
-      evidence: {
-        eyebrow: "Evidências diretas",
-        title: "Três caminhos da afirmação até a prova.",
-        intro:
-          "Estes pontos de entrada levam aos invariantes, decisões, testes e evidências limitadas de performance que sustentam o resumo.",
-        items: [
-          {
-            label: "Segurança sob concorrência",
-            href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/domain/invariants.md#inv-listing-exclusive-reserve",
-            description:
-              "O invariante de reserva exclusiva e seus testes de concorrência com PostgreSQL.",
-          },
-          {
-            label: "Confiabilidade de pagamentos",
-            href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0002-paypal-webhook-reliability.md",
-            description:
-              "O registro de decisão sobre estado confiável do PayPal, entrega duplicada e recuperação.",
-          },
-          {
-            label: "Performance e trade-offs",
-            href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/performance/load-test-report-2026-09-10-catalog.md",
-            description:
-              "A carga controlada em CI, seus limites, repetibilidade e primeiro gargalo observado.",
-          },
-        ],
-      },
-      dossierLink: "Continuar para o dossier técnico completo",
-    },
     evidenceGroups: [
       {
         title: "Testes de integração",
@@ -782,31 +777,31 @@ export const ptBr = {
     reviewerProof: [
       {
         label: "Guia do reviewer",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/portfolio/reviewer-guide.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/portfolio/reviewer-guide.md",
         description:
           "Um percurso de 5 a 15 minutos para hiring managers e reviewers Senior/Staff/Principal.",
       },
       {
         label: "Case de backend",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/portfolio/case-study.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/portfolio/case-study.md",
         description:
           "O problema canônico, as decisões, os modos de falha mais difíceis, os trade-offs e o resultado final de engenharia.",
       },
       {
         label: "Índice de evidências",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/portfolio/evidence-index.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/portfolio/evidence-index.md",
         description:
           "Um mapa de afirmações para provas, conectando invariantes e decisões à implementação, testes e evidências operacionais.",
       },
       {
         label: "Auditoria final de Senior Backend",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/verification/final-senior-backend-audit-2026-09-14.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/verification/final-senior-backend-audit-2026-09-14.md",
         description:
           "Revisão adversarial em 28 dimensões e 34 achados; os sete achados P0 foram corrigidos e reverificados.",
       },
       {
         label: "Provas operacionais e de produção",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/verification/production-operational-proof-2026-09-15.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/verification/production-operational-proof-2026-09-15.md",
         description:
           "Evidência limitada para topologia, probes, recuperação, metas de SLO, game days, runbooks e incógnitas explícitas.",
       },
@@ -869,10 +864,11 @@ export const ptBr = {
     ],
     architecture: {
       eyebrow: "Arquitetura",
-      title: "Sistema documentado, sem infraestrutura decorativa.",
+      title: "Topologia de implantação documentada no repositório",
       description:
-        "A topologia canônica documentada no repositório é intencionalmente pequena: uma SPA Vite na Vercel chama uma API Express no Render, e o PostgreSQL detém a verdade do negócio. Provedores externos permanecem fora dessa fronteira de confiança.",
-      maintenance: "O desenvolvimento de funcionalidades foi encerrado e o projeto está em manutenção.",
+        "O repositório documenta uma SPA Vite na Vercel, uma API Express no Render e o PostgreSQL como fonte da verdade. A demonstração da loja pode ser aberta separadamente. Só o endereço público não confirma onde cada serviço está hospedado.",
+      maintenance:
+        "O desenvolvimento de funcionalidades foi encerrado e o projeto está em manutenção.",
       client: "Cliente",
       browser: "Navegador",
       staticFrontend: "Frontend estático. Não é uma fronteira de segurança.",
@@ -883,7 +879,7 @@ export const ptBr = {
       integrationsDetail:
         "Integrações não confiáveis ao redor do estado autoritativo no banco.",
       limitation:
-        "O domínio público da prévia não verifica de forma independente a hospedagem de todos os serviços. Redis, Kafka, SQS, um worker separado, ECS/Fargate, RDS e um ALB não são apresentados como arquitetura implantada porque o repositório não comprova que estejam ativos.",
+        "O teste de catálogo rodou em outro ambiente: k6, um contêiner da API e o PostgreSQL compartilhavam uma rede Docker isolada em um runner do GitHub Actions. O relatório registra os limites de recursos e o ajuste de limite de requisições usado só nesse teste.",
     },
     guaranteeSection: {
       eyebrow: "O que o desenho garante",

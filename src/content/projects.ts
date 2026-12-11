@@ -1,3 +1,14 @@
+export const neonConcurrency =
+  "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts";
+export const neonPayment =
+  "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/adr/0002-paypal-webhook-reliability.md";
+export const neonCatalog =
+  "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/performance/load-test-report-2026-09-10-catalog.md";
+export const scrapbookRecovery =
+  "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts";
+export const amberRevisions =
+  "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts";
+
 export type ProjectImage = {
   src: string;
   alt: string;
@@ -17,11 +28,17 @@ export type Project = {
   stack: string;
   liveUrl?: string;
   liveLabel?: string;
-  liveNote?: string;
   year: string;
   role: string;
-  overview: string;
-  sections: { heading: string; body: string }[];
+  overview?: string;
+  caseOpening?: {
+    contribution: string;
+    decision: string;
+    outcome: string;
+    proof: string;
+    links: { label: string; href: string }[];
+  };
+  sections: { id?: string; heading: string; body: string }[];
   accent: "blue" | "ink" | "wash" | "line";
   cover?: ProjectImage;
   detail?: ProjectImage;
@@ -45,16 +62,27 @@ export const projects: Project[] = [
     category: "Backend Systems · Marketplace",
     title: "Neon Arsenal Market",
     summary:
-      "A unique-item marketplace designed to prevent overselling and state drift through transactional reservations, idempotent orders, payment reconciliation, and documented failure-mode evidence.",
+      "Two buyers can try to reserve the same unique listing, and a confirmed PayPal payment can arrive after its reservation expires.",
     stack: "TypeScript · Node.js · Express · PostgreSQL · Prisma · Docker · k6",
     liveUrl: "https://neon.brunoalgumacoisa.com/",
-    liveLabel: "Browse the marketplace",
-    liveNote:
-      "The public catalog may be empty. The linked tests and architecture documentation show how checkout works.",
+    liveLabel: "Open the storefront demo",
     year: "2026",
     role: "Backend architecture & implementation",
-    overview:
-      "Neon Arsenal is my main backend engineering case study. The product is a marketplace for unique Counter-Strike 2 items, but the real subject is correctness: what happens when two buyers race for one listing, a payment provider succeeds while local state fails, a webhook is duplicated, or a process crashes halfway through a workflow.",
+    caseOpening: {
+      contribution:
+        "I designed and implemented the backend, including checkout and payment recovery.",
+      decision:
+        "PostgreSQL decides who gets the reservation. Verified payment events and provider reconciliation feed the same local confirmation path.",
+      outcome:
+        "The reservation test shows one winner. Payment recovery can reconcile a missing webhook or record a refund obligation when captured funds cannot be fulfilled.",
+      proof:
+        "Public integration test, payment ADR, and load report. The catalog sustained 150 RPS during a 60-second hold in isolated GitHub Actions runs. The demo may have an empty catalog, and its capacity is unmeasured here.",
+      links: [
+        { label: "Reservation race test", href: neonConcurrency + "#L24-L78" },
+        { label: "PayPal recovery decision", href: neonPayment },
+        { label: "Catalog load report", href: neonCatalog },
+      ],
+    },
     architecture: {
       heading: "Current architecture",
       intro:
@@ -80,8 +108,7 @@ export const projects: Project[] = [
             "PayPal for create/capture/GET/webhooks, Resend for transactional email, and optional cs2.sh catalog import.",
         },
       ],
-      note:
-        "Redis, Kafka, SQS, a separate worker service, ECS/Fargate, RDS, and an ALB are explicitly not presented as current architecture because they are not live in the repository's canonical deployment.",
+      note: "Redis, Kafka, SQS, a separate worker service, ECS/Fargate, RDS, and an ALB are explicitly not presented as current architecture because they are not live in the repository's canonical deployment.",
     },
     criticalFlows: [
       {
@@ -139,7 +166,7 @@ export const projects: Project[] = [
     evidence: [
       {
         label: "Concurrent checkout",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/server/src/__tests__/checkout.concurrency.integration.test.ts",
+        href: neonConcurrency,
         description:
           "Eight concurrent order attempts for a single listing; exactly one reservation succeeds.",
       },
@@ -157,63 +184,71 @@ export const projects: Project[] = [
       },
       {
         label: "C4 architecture",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/c4.md",
-        description: "Canonical deployables, API components, external boundaries, and what is explicitly not live.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/architecture/c4.md",
+        description:
+          "Canonical deployables, API components, external boundaries, and what is explicitly not live.",
       },
       {
         label: "Sequence diagrams",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/sequences.md",
-        description: "Checkout, concurrent reservation, webhook verification, and reconciliation flows matched to current code.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/architecture/sequences.md",
+        description:
+          "Checkout, concurrent reservation, webhook verification, and reconciliation flows matched to current code.",
       },
       {
         label: "Failure modes",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/failure-modes.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/architecture/failure-modes.md",
         description: "Documented failure scenarios and recovery behavior.",
       },
       {
         label: "Domain invariants",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/architecture/domain-invariants.md",
-        description: "The invariants the implementation is expected to preserve under retries, concurrency, and partial failure.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/domain/invariants.md",
+        description:
+          "The invariants the implementation is expected to preserve under retries, concurrency, and partial failure.",
       },
       {
         label: "Payment reliability ADR",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0002-paypal-webhook-reliability.md",
+        href: neonPayment,
         description: "Webhook trust boundary, duplication, and recovery choices.",
       },
       {
         label: "Order idempotency ADR",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0003-order-creation-idempotency.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/adr/0003-order-creation-idempotency.md",
         description: "Customer-scoped idempotency and request convergence strategy.",
       },
       {
         label: "Transactional outbox ADR",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0012-transactional-outbox.md",
-        description: "Durable side-effect coordination without claiming a broker that does not exist.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/adr/0012-transactional-outbox.md",
+        description:
+          "Durable side-effect coordination without claiming a broker that does not exist.",
       },
       {
         label: "Observability",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/observability.md",
-        description: "Logging, request correlation, metrics, tracing, and operational signals.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/observability.md",
+        description:
+          "Logging, request correlation, metrics, tracing, and operational signals.",
       },
       {
         label: "Operations runbook",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/operations/runbook.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/operations/runbook.md",
         description: "Recovery and operational procedures for the deployed system.",
       },
       {
         label: "Performance evidence",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/performance.md",
-        description: "Measured PostgreSQL query plans, service timings, bottlenecks, and scaling triggers.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/performance.md",
+        description:
+          "Measured PostgreSQL query plans, service timings, bottlenecks, and scaling triggers.",
       },
       {
         label: "Load-testing procedure",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/performance/load-testing.md",
-        description: "Reproducible k6 methodology, evidence requirements, and claim boundaries.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/performance/load-testing.md",
+        description:
+          "Reproducible k6 methodology, evidence requirements, and claim boundaries.",
       },
       {
         label: "Controlled CI load workflow",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/.github/workflows/load-test-catalog-claim.yml",
-        description: "Inspectable workflow for repeatable isolated catalog-capacity evidence.",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/.github/workflows/load-test-catalog-claim.yml",
+        description:
+          "Inspectable workflow for repeatable isolated catalog-capacity evidence.",
       },
     ],
     accent: "blue",
@@ -231,16 +266,28 @@ export const projects: Project[] = [
     category: "Real-time Systems · Social Platform",
     title: "Team Scrapbook",
     summary:
-      "When someone loses their live chat connection, Team Scrapbook can still retrieve the chat notifications it has already stored.",
+      "Team Scrapbook needed to keep chat notifications recoverable when someone lost their live connection or a worker stopped mid-job.",
     stack: "TypeScript · React · Express · Prisma · Socket.io · PostgreSQL",
     liveUrl: "https://scrapbook.brunoalgumacoisa.com/",
     liveLabel: "Open app (login required)",
-    liveNote:
-      "To review messaging without an account, see the chat and session tests in the engineering evidence section above.",
     year: "2026",
     role: "Full-stack architecture & implementation",
-    overview:
-      "I designed and implemented Team Scrapbook across the React client and backend. In a product built around communities and conversations, members need to be able to find their chat notifications even if the live connection drops. Socket.io sends live events on a best-effort basis. A separate PostgreSQL outbox lets the backend recover pending notification work after a failure.",
+    caseOpening: {
+      contribution:
+        "I designed and built the React client and the backend for this social app.",
+      decision:
+        "I committed the message and its outbox event in one PostgreSQL transaction. Socket.io still delivers live events on a best-effort basis.",
+      outcome:
+        "After a worker crash, another worker can take over when the lease expires. Replaying the event keeps one stored notification per message and recipient.",
+      proof:
+        "Public PostgreSQL integration tests exercise recovery and duplicate processing. The live app requires login.",
+      links: [
+        {
+          label: "Outbox recovery and deduplication tests",
+          href: scrapbookRecovery + "#L87-L132",
+        },
+      ],
+    },
     architecture: {
       heading: "HTTP and real-time boundaries",
       intro:
@@ -267,10 +314,19 @@ export const projects: Project[] = [
             "Persists identity, refresh sessions, social relationships, conversations, messages, notifications, feeds, and community membership.",
         },
       ],
-      note:
-        "The outbox recovery tests below show how the worker resumes after a crash and avoids storing duplicate notifications.",
+      note: "The outbox recovery tests below show how the worker resumes after a crash and avoids storing duplicate notifications.",
     },
     criticalFlows: [
+      {
+        title: "Recover a notification after a worker crash",
+        steps: [
+          "PostgreSQL commits the chat message and its outbox event together. If the transaction fails, neither record is saved.",
+          "A worker claims the event and stops before finishing. Another worker can reclaim it after the lease expires. Retries have a fixed limit.",
+          "If processing runs again after the notification was saved, the recipient and message ID form the key that prevents a second notification.",
+        ],
+        outcome:
+          "The stored notification is available to read later. The live Socket.io event is ephemeral and the outbox does not resend it.",
+      },
       {
         title: "Authenticated real-time message delivery",
         steps: [
@@ -303,15 +359,11 @@ export const projects: Project[] = [
         heading: "Browser sessions across HTTP and Socket.io",
         body: "The browser keeps its short-lived access JWT in memory and uses it for HTTP requests and the Socket.io handshake. An HttpOnly refresh cookie backs a revocable PostgreSQL session. Login starts the socket, renewal updates its credentials for the next handshake, and logout disconnects it.",
       },
-      {
-        heading: "Recoverable chat notifications",
-        body: "When a message requires a notification, the backend writes the message and its outbox event in one transaction. The worker can reclaim the event after a lease expires and retry within a fixed limit. Processing is at least once, and replay uses the message ID to deduplicate the stored notification.",
-      },
     ],
     evidence: [
       {
         label: "Outbox recovery tests",
-        href: "https://github.com/Bruno2K/team-scrapbook/blob/835118ec477187d69455dc7546a81f5f116e84ae/backend/tests/integration/outbox.test.ts",
+        href: scrapbookRecovery,
         description:
           "The PostgreSQL suite exercises crash recovery, retry limits, and deduplication of stored notifications when an event is processed twice.",
       },
@@ -352,40 +404,45 @@ export const projects: Project[] = [
     slug: "amber",
     category: "BIM coordination",
     title: "Amber",
-    summary: "A modular monolith for coordinating BIM deliverables within each organization’s projects. Reviewers can trace a document from revision through approval.",
+    summary:
+      "BIM teams need to know which drawing revision they can work from and whether the next stage has been released.",
     stack: "NestJS · Prisma · PostgreSQL · Next.js",
     liveUrl: "https://github.com/Bruno2K/monolito-amber",
     liveLabel: "View repository",
     year: "2026",
     role: "Software engineering · Documents and revisions",
-    overview:
-      "A BIM team needs to know which drawing is under review and whether the next stage can start. I worked on Amber’s document and revision workflows. Amber treats publication, approval, and stage release as separate decisions. Integration tests show that a stage can be released under an approved exception while its original requirement remains visibly unmet.",
+    caseOpening: {
+      contribution: "I worked on Amber’s document and revision workflows.",
+      decision:
+        "The product separates publishing a revision, approving it, and marking it current. Stage release follows its own governance rules.",
+      outcome:
+        "The revision tests show that publishers cannot approve their own revisions and access stays within organization and project boundaries.",
+      proof:
+        "Public integration tests cover approval and isolation. The stage-release example below uses a fictional project. The published release-candidate checks were local.",
+      links: [{ label: "Approval and isolation tests", href: amberRevisions }],
+    },
     sections: [
       {
         heading: "Publish a drawing for review",
-        body:
-          "Take a fictional project where a coordinator uploads a revised floor plan. Amber gives the drawing a stable document ID across versions and lets the coordinator publish the new revision once the file passes scanning and naming checks. The team can now review that specific revision.",
+        body: "Take a fictional project where a coordinator uploads a revised floor plan. Amber gives the drawing a stable document ID across versions and lets the coordinator publish the new revision once the file passes scanning and naming checks. The team can now review that specific revision.",
       },
       {
         heading: "Approve the revision and choose the current drawing",
-        body:
-          "An authorized reviewer other than the publisher approves the revision. Making it current is a separate, version-checked action, so a stale request cannot replace the drawing the team should use. Document access is checked against the active organization and the permissions for that project.",
+        body: "An authorized reviewer other than the publisher approves the revision. Making it current is a separate, version-checked action, so a stale request cannot replace the drawing the team should use. Document access is checked against the active organization and the permissions for that project.",
       },
       {
         heading: "Release the stage while approval is pending",
-        body:
-          "A ready stage still needs an explicit release. Suppose this stage requires the new revision’s approval and the review is still open. Each unmet mandatory requirement needs its own active, approved exception before someone with release permission can explicitly release the stage. The requester is ineligible to approve their own exception or release the stage using it. Amber records the decision as RELEASED_WITH_EXCEPTION, links the exceptions used, and leaves the drawing’s approval requirement unmet.",
+        body: "A ready stage still needs an explicit release. Suppose this stage requires the new revision’s approval and the review is still open. Each unmet mandatory requirement needs its own active, approved exception before someone with release permission can explicitly release the stage. The requester is ineligible to approve their own exception or release the stage using it. Amber records the decision as RELEASED_WITH_EXCEPTION, links the exceptions used, and leaves the drawing’s approval requirement unmet.",
       },
       {
         heading: "Keep the release decision on record",
-        body:
-          "Waiting for every approval can delay work that could go ahead. A recorded exception lets the team proceed with the pending approval still visible. If an unmet requirement loses its exception coverage through revocation or expiry, reevaluation can block the stage again while preserving the original release record. The public evidence covers integration tests and a release candidate documented in a local environment.",
+        body: "Waiting for every approval can delay work that could go ahead. A recorded exception lets the team proceed with the pending approval still visible. If an unmet requirement loses its exception coverage through revocation or expiry, reevaluation can block the stage again while preserving the original release record. The public evidence covers integration tests and a release candidate documented in a local environment.",
       },
     ],
     evidence: [
       {
         label: "Document revision tests",
-        href: "https://github.com/Bruno2K/monolito-amber/blob/cc19053e040c17f111773d4dbcd47c66ee5f01f2/api/test/integration/documents-revisions.integration.test.ts",
+        href: amberRevisions,
         description:
           "Covers a stable document ID, publish checks, separate approval and current revision selection, and access across organization and project boundaries.",
       },
@@ -414,32 +471,41 @@ export const projects: Project[] = [
     slug: "precursor",
     category: "Backend · Messaging reliability",
     title: "Precursor",
-    summary: "Backend modernization for teams handling customer conversations over WhatsApp.",
+    summary:
+      "A WhatsApp send can fall out of sync when the conversation history and the queued send are written independently or retried with different content.",
     stack: "Messaging backend · Background processing",
     year: "2026",
     role: "Backend engineering · Messaging reliability",
-    overview:
-      "When a support agent sends an attachment over WhatsApp, the conversation history should reflect the same caption the backend queued to send. My backend work focused on keeping those records in sync. The backend writes them in one transaction and preserves the original caption on retry. Internal checks on a private branch verified both behaviors, including rollback when the history write failed.",
+    caseOpening: {
+      contribution:
+        "I worked on backend consistency between the conversation history and the send queue.",
+      decision:
+        "Write both records in one transaction and preserve the first accepted payload on retries.",
+      outcome:
+        "Internal branch checks covered conflicting retries, rollback if the history write fails, and independent background steps continuing after a failure.",
+      proof:
+        "Internal verification is private. The example below uses fictional data. The checks covered branch behavior, with deployment and end-to-end WhatsApp delivery outside their scope.",
+      links: [
+        { label: "Read the synthetic reproduction", href: "#synthetic-reproduction" },
+      ],
+    },
     sections: [
       {
-        heading: "Keep the first caption on a retry",
-        body:
-          "Imagine an agent attaches a PDF with the caption “Schedule for Thursday.” A retry of the same request arrives with “Schedule for Friday.” The backend keeps Thursday in both the conversation history and the queued record of what to send. Both records preserve the caption from the first accepted request.",
+        id: "synthetic-reproduction",
+        heading: "Synthetic reproduction: a conflicting retry",
+        body: "An agent submits a fictional PDF with the caption “Schedule for Thursday.” A retry of the same send arrives with “Schedule for Friday.” Expected result: one history entry and one queued send, both with “Schedule for Thursday.” If writing the history fails on the first attempt, neither record is committed.",
       },
       {
         heading: "Write the history and queued send together",
-        body:
-          "The history entry and the queued send are written in one transaction. If the history write fails, both writes roll back. This keeps a failed attempt from leaving work queued without a corresponding conversation entry.",
+        body: "The history entry and the queued send are written in one transaction. If the history write fails, both writes roll back. This keeps a failed attempt from leaving work queued without a corresponding conversation entry.",
       },
       {
         heading: "Let independent background steps continue",
-        body:
-          "If a background step fails, other steps that can run independently keep going. Internal checks on the private branch covered this behavior alongside caption preservation, conflicting retries, and rollback.",
+        body: "If a background step fails, other steps that can run independently keep going. Internal checks on the private branch covered this behavior alongside caption preservation, conflicting retries, and rollback.",
       },
       {
-        heading: "Keep support history in the support backend",
-        body:
-          "The proposed boundary gives WhatsApp-specific behavior to the messaging layer and keeps conversation history in the support backend. That would let the team change channel integrations without redefining how support records its conversations. The branch checks above cover message records and background processing.",
+        heading: "Proposed architecture: separate channel delivery from support history",
+        body: "The proposed boundary gives WhatsApp-specific behavior to the messaging layer and keeps conversation history in the support backend. That would let the team change channel integrations without redefining how support records its conversations. The internal branch checks above cover local records and processing. Verifying this proposed service boundary would require deployment evidence.",
       },
     ],
     accent: "wash",

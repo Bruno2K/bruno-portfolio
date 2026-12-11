@@ -46,16 +46,22 @@ export const en = {
         messaging: {
           title: "Omnichannel Messaging Platform",
           context: "Professional work · Production system",
-          challenge: "A tightly coupled support platform needed clearer routing and a data model that could support operational reporting.",
-          contribution: "I led the hands-on rebuild with support from a junior engineer. I restructured the Node.js backend, rewrote the router in Python, and chose MariaDB.",
-          outcome: "Support operators and administrators used a dashboard for queues, service levels, abandonment, and handling time.",
+          challenge:
+            "A tightly coupled support platform needed clearer routing and a data model that could support operational reporting.",
+          contribution:
+            "I led the hands-on rebuild with support from a junior engineer. I restructured the Node.js backend, rewrote the router in Python, and chose MariaDB.",
+          outcome:
+            "Support operators and administrators used a dashboard for queues, service levels, abandonment, and handling time.",
         },
         neon: {
           title: "Neon Arsenal Market",
           context: "Personal project · Controlled tests",
-          challenge: "Two buyers could race for one listing, and payment webhooks could arrive more than once.",
-          contribution: "I implemented PostgreSQL transactions, idempotent order and webhook handling, and a transactional outbox.",
-          outcome: "Integration tests show that only one buyer can reserve a listing, duplicate webhooks have no duplicate effect, and queued events survive a failed publish attempt.",
+          challenge:
+            "Two buyers could race for one listing, and payment webhooks could arrive more than once.",
+          contribution:
+            "I implemented PostgreSQL transactions, idempotent order and webhook handling, and a transactional outbox.",
+          outcome:
+            "Integration tests show that only one buyer can reserve a listing, duplicate webhooks have no duplicate effect, and queued events survive a failed publish attempt.",
         },
       },
       viewCareer: "View career timeline",
@@ -123,14 +129,16 @@ export const en = {
       backHome: "Back to Home",
     },
     projectPage: {
+      contribution: "My contribution",
+      decision: "Decision",
+      outcome: "Result",
+      proof: "Evidence",
+      details: "Read the technical dossier",
       fallbackTitle: "Project",
       role: "Role",
       year: "Year",
-      architecture: "Architecture",
       criticalFlows: "Critical flows",
-      criticalFlowsTitle: "Where correctness is won or lost.",
       evidence: "Engineering evidence",
-      evidenceTitle: "Inspect the claims.",
       evidenceIntro:
         "These links point to the repository artifacts behind the architecture and reliability claims above.",
       exploreProject: "Explore Project",
@@ -159,70 +167,6 @@ export const en = {
     },
   },
   neonDossier: {
-    overview90: {
-      eyebrow: "Quick engineering review",
-      title: "Neon in 90 Seconds",
-      intro:
-        "Start here for the product context, the backend problem, the decisions I owned, and the evidence behind them. The full technical dossier remains available below.",
-      sections: [
-        {
-          label: "Context",
-          body: "A marketplace for individually owned digital items, where each listing is unique and cannot be sold to two buyers.",
-        },
-        {
-          label: "Engineering challenge",
-          body: "Keep reservations, orders, PayPal state, and asynchronous effects consistent under concurrency, retries, provider delays, and partial failure.",
-        },
-        {
-          label: "My role",
-          body: "I designed and implemented the backend architecture for this portfolio case, owning its main consistency, integration, and failure-recovery decisions.",
-        },
-        {
-          label: "Demonstrated outcome",
-          body: "PostgreSQL-backed tests and tracked evidence demonstrate one reservation winner under concurrency, idempotent retries, duplicate-safe payment handling, and recoverable asynchronous work.",
-        },
-      ],
-      decisions: {
-        eyebrow: "Key decisions",
-        title: "Correctness before architectural breadth.",
-        items: [
-          "Keep PostgreSQL authoritative through transactions, constraints, and conditional state transitions.",
-          "Use durable identities, idempotent claims, and reconciliation so PayPal retries and partial failures converge on persisted state.",
-          "Keep a modular monolith with recoverable in-process jobs and a transactional outbox until measured pressure justifies distributed infrastructure.",
-        ],
-      },
-      limits: {
-        label: "Known limits",
-        body: "The 150 RPS result is a controlled GitHub Actions catalog test, not production capacity. Vercel, Render, and PostgreSQL describe the repository's canonical documented topology; the current preview domain alone does not prove that every service was migrated. Redis, Kafka, SQS, separate workers, HA, and multi-region operation are not presented as deployed.",
-      },
-      evidence: {
-        eyebrow: "Direct evidence",
-        title: "Three paths from claim to proof.",
-        intro:
-          "These focused entry points lead to the invariants, decisions, tests, and bounded performance evidence behind the summary.",
-        items: [
-          {
-            label: "Concurrency safety",
-            href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/domain/invariants.md#inv-listing-exclusive-reserve",
-            description:
-              "The exclusive-reservation invariant and its PostgreSQL concurrency tests.",
-          },
-          {
-            label: "Payment reliability",
-            href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/adr/0002-paypal-webhook-reliability.md",
-            description:
-              "The decision record for trusted PayPal state, duplicate delivery, and recovery.",
-          },
-          {
-            label: "Performance & trade-offs",
-            href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/performance/load-test-report-2026-09-10-catalog.md",
-            description:
-              "The controlled CI workload, limits, repeatability, and first observed bottleneck.",
-          },
-        ],
-      },
-      dossierLink: "Continue to the full technical dossier",
-    },
     evidenceGroups: [
       {
         title: "Integration tests",
@@ -262,31 +206,31 @@ export const en = {
     reviewerProof: [
       {
         label: "Reviewer guide",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/portfolio/reviewer-guide.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/portfolio/reviewer-guide.md",
         description:
           "A 5–15 minute path for hiring managers and Senior/Staff/Principal reviewers.",
       },
       {
         label: "Backend case study",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/portfolio/case-study.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/portfolio/case-study.md",
         description:
           "The canonical problem, decisions, hardest failure modes, trade-offs, and final engineering result.",
       },
       {
         label: "Evidence index",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/portfolio/evidence-index.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/portfolio/evidence-index.md",
         description:
           "A claim-to-proof map connecting invariants and decisions to implementation, tests, and operational evidence.",
       },
       {
         label: "Final Senior Backend audit",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/verification/final-senior-backend-audit-2026-09-14.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/verification/final-senior-backend-audit-2026-09-14.md",
         description:
           "Adversarial review across 28 dimensions and 34 findings; all seven P0 findings were corrected and re-verified.",
       },
       {
         label: "Production & operational proof",
-        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/main/docs/verification/production-operational-proof-2026-09-15.md",
+        href: "https://github.com/Bruno2K/neon-arsenal-market/blob/781b5daf5cf8d8d8ddb2d76ed444cbdbb63ee0f4/docs/verification/production-operational-proof-2026-09-15.md",
         description:
           "Bounded evidence for topology, probes, recovery, SLO targets, game days, runbooks, and explicit unknowns.",
       },
@@ -349,10 +293,11 @@ export const en = {
     ],
     architecture: {
       eyebrow: "Architecture",
-      title: "Documented system, without decorative infrastructure.",
+      title: "Deployment topology documented in the repository",
       description:
-        "The repository's canonical documented topology is intentionally small: a Vite SPA on Vercel calls one Express API on Render, and PostgreSQL owns business truth. External providers remain outside that trust boundary.",
-      maintenance: "The feature roadmap is complete, and the project is in maintenance mode.",
+        "The repository documents a Vite SPA on Vercel, one Express API on Render, and PostgreSQL as the source of truth. The storefront demo is accessible separately. Its URL alone cannot confirm where each service is hosted.",
+      maintenance:
+        "The feature roadmap is complete, and the project is in maintenance mode.",
       client: "Client",
       browser: "Browser",
       staticFrontend: "Static frontend. Not a security boundary.",
@@ -363,7 +308,7 @@ export const en = {
       integrationsDetail:
         "Untrusted integrations around the authoritative database state.",
       limitation:
-        "The public preview domain does not independently verify the hosting of every service. Redis, Kafka, SQS, a separate worker service, ECS/Fargate, RDS, and an ALB are not presented as deployed architecture because the repository does not prove them live.",
+        "The catalog benchmark ran separately: k6, one API container, and PostgreSQL shared an isolated Docker network on a GitHub Actions runner. The report records the resource limits and the catalog-only rate-limit override.",
     },
     guaranteeSection: {
       eyebrow: "What the design guarantees",
