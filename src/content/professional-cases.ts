@@ -14,7 +14,9 @@ type CaseDetails = {
   outcome: string;
   before: readonly string[];
   after: readonly string[];
-  decisions: readonly [CaseDecision, CaseDecision, ...CaseDecision[]];
+  flowLabels?: { title: string; before: string; after: string };
+  decisions: readonly [CaseDecision, ...CaseDecision[]];
+  retrospective?: readonly [CaseDecision, ...CaseDecision[]];
   failure: { heading?: string; title: string; steps: readonly string[]; boundary: string };
   evidence: string;
 };
@@ -229,7 +231,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Older and newer modules coexist in the same application. Changes to order and revision handling had to preserve established business rules across module boundaries.",
         contribution:
-          "I worked hands-on across the APIs, relational data models, and operations dashboard, carrying changes through those layers as the application evolved.",
+          "I worked across APIs, relational models, and the operations dashboard in a platform where technical sheets captured measurements and pilot samples, costing used product information, and production orders carried that work into operations.",
         outcome:
           "In a synthetic before-and-after check, the revised lookup returned the intended revision over HTTP. A database check confirmed that the revision belonged to the intended order.",
         before: [
@@ -254,17 +256,18 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
+          heading: "Standalone synthetic example",
           title: "An order number matches another order’s internal ID",
           steps: [
-            "Create two synthetic orders with distinct revisions. Give the first order a visible number equal to the second order’s internal ID.",
-            "Request the first order’s revision over HTTP. With the two identifiers treated as interchangeable, the response contains the second order’s revision. Check the revision’s order relationship in the database to confirm the mismatch.",
-            "Repeat the request after separating the identifiers in the lookup. Check that the HTTP response contains the first order’s revision and that the database links it to the first order’s internal ID.",
+            "Input. Request the revision for visible order number 1042. The fictional records are order 1042 with internal ID 77 and revision A, and order 2090 with internal ID 1042 and revision B.",
+            "Incorrect response. Looking up internal ID 1042 returns revision B, which belongs to order number 2090.",
+            "Expected response and relationship. Resolve visible number 1042 to internal ID 77 first. Return revision A and verify that its order reference points to ID 77.",
           ],
           boundary:
-            "This check establishes which order the revision lookup resolves in the synthetic scenario. Production behavior and business impact are outside its scope.",
+            "The identifiers and response are illustrative. The check covers the revision lookup and its database relationship. Production behavior and business impact are outside its scope.",
         },
         evidence:
-          "A standalone reproduction compares the before-and-after HTTP responses with the revision’s order relationship in a relational database. The reproduction uses synthetic records.",
+          "A standalone check with synthetic records compared the HTTP responses before and after the lookup change and confirmed the revision’s order relationship in the database. The example above gives the input and expected result without access to the system.",
       },
       "pt-br": {
         title: "Plataforma de Operações Industriais",
@@ -275,7 +278,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Módulos mais antigos e mais novos convivem na mesma aplicação. Alterações na consulta de ordens e revisões precisavam preservar as regras de negócio já usadas pelos módulos envolvidos.",
         contribution:
-          "Trabalhei diretamente nas APIs, nos modelos relacionais e no painel operacional, implementando mudanças de ponta a ponta nessas camadas conforme a aplicação evoluía.",
+          "Atuei nas APIs, nos modelos relacionais e no painel operacional de uma plataforma em que a ficha técnica registrava medidas e amostras piloto, a apuração de custos usava dados do produto e as ordens levavam esse trabalho à produção.",
         outcome:
           "Na comparação com dados sintéticos, a consulta revisada retornou por HTTP a revisão esperada. A conferência no banco confirmou que ela pertencia à ordem selecionada.",
         before: [
@@ -300,17 +303,18 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
+          heading: "Exemplo sintético autocontido",
           title: "O número de uma ordem coincide com o identificador interno de outra",
           steps: [
-            "Crie duas ordens sintéticas, cada uma com sua própria revisão. Use como número da primeira ordem o identificador interno da segunda.",
-            "Solicite por HTTP a revisão da primeira ordem. Com os identificadores tratados como equivalentes, a resposta traz a revisão da segunda. Confira o vínculo da revisão no banco para confirmar a divergência.",
-            "Repita a solicitação após distinguir os identificadores na consulta. Confira se a resposta HTTP traz a revisão da primeira ordem e se o banco vincula essa revisão ao identificador interno da primeira ordem.",
+            "Entrada. Solicite a revisão da ordem de número visível 1042. Os registros fictícios são a ordem 1042, com ID interno 77 e revisão A, e a ordem 2090, com ID interno 1042 e revisão B.",
+            "Resposta incorreta. Buscar pelo ID interno 1042 retorna a revisão B, que pertence à ordem de número 2090.",
+            "Resposta e vínculo esperados. Primeiro localize o ID interno 77 pelo número visível 1042. Retorne a revisão A e confira se ela aponta para a ordem de ID 77.",
           ],
           boundary:
-            "A verificação confirma qual ordem a consulta resolve no cenário sintético. Comportamento em produção e impacto no negócio estão fora do escopo.",
+            "Os identificadores e a resposta são ilustrativos. A verificação cobre a consulta da revisão e seu vínculo com a ordem no banco. Comportamento em produção e impacto no negócio estão fora do escopo.",
         },
         evidence:
-          "Uma reprodução isolada com dados sintéticos compara as respostas HTTP de antes e depois com o vínculo entre revisão e ordem em um banco relacional.",
+          "Uma verificação isolada com dados sintéticos comparou as respostas HTTP antes e depois da alteração e conferiu o vínculo entre revisão e ordem no banco. O exemplo acima traz a entrada e o resultado esperado sem exigir acesso ao sistema.",
       },
     },
   },
@@ -326,9 +330,9 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Optical character recognition (OCR) and fixed extraction rules worked for regular fields. A concise update about a change in the body of a document called for a different approach.",
         contribution:
-          "As a technical manager, I set and reviewed the architectural direction with the tech lead. I supported code reviews and advised on the use of AI and on production issues. The engineering team implemented and operated the pipeline.",
+          "I set the architectural direction with the tech lead, reviewed code, and advised on model use and production issues. The engineering team implemented and operated the pipeline. Operations staff ran the comparison reviews.",
         outcome:
-          "Legal staff used the pipeline in production for preliminary review, reducing the amount of routine manual reading they had to do.",
+          "Legal staff used the structured fields and summaries in production for preliminary review. The team moved from intensive sample comparison to lighter review with monitoring.",
         before: [
           "Scheduled jobs collected documents for processing.",
           "OCR made scanned text available to deterministic rules, which were useful for extracting fields with a predictable format.",
@@ -352,13 +356,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
-          title: "A summary omits a rescheduled date",
+          heading: "Synthetic example",
+          title: "A generated summary omits the new date",
           steps: [
-            "Imagine a multi-page document whose main change is a date being moved. A reviewer identifies the revised date in the original and includes it in a short manual summary.",
-            "The generated summary mentions the rescheduling in passing or leaves it out. The comparison checks whether the new date comes through clearly enough for someone scanning the update.",
+            "A fictional notice moves an appointment from Tuesday to Thursday. The reviewer’s independent summary includes Thursday.",
+            "The model says only that the appointment moved. The reviewer flags the omission, checks the source, and adds Thursday to the update. This gives the team a concrete check for the next prompt or context revision.",
           ],
           boundary:
-            "This example tests whether the update preserves the specific change a reviewer would need to act on.",
+            "This fictional example illustrates the comparison and correction mechanism. The case records no specific production omission.",
         },
         evidence:
           "The sample comparisons guided revisions to the summaries. They did not measure how much reading the pipeline saved or establish accuracy across all documents.",
@@ -372,9 +377,9 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "O reconhecimento óptico de caracteres (OCR) e as regras fixas de extração funcionavam para campos regulares. Resumir uma alteração no corpo de um documento exigia outra abordagem.",
         contribution:
-          "Na gestão técnica, defini as linhas gerais da arquitetura e revisei as decisões com a liderança técnica. Apoiei revisões de código e orientei a equipe sobre o uso de IA e questões de produção. A equipe de engenharia implementou e operou o pipeline.",
+          "Defini a direção da arquitetura com a liderança técnica, revisei código e orientei a equipe sobre o uso do modelo e questões de produção. A engenharia implementou e operou o pipeline. A equipe de operações conduziu as comparações.",
         outcome:
-          "A equipe jurídica passou a usar o pipeline em produção na análise preliminar, o que reduziu a leitura manual de rotina.",
+          "A equipe jurídica usou os campos estruturados e os resumos em produção para a análise preliminar. A equipe passou da comparação intensiva por amostragem para uma revisão mais leve, com monitoramento.",
         before: [
           "Rotinas agendadas coletavam os documentos para processamento.",
           "O OCR disponibilizava o texto digitalizado para regras determinísticas, úteis para extrair campos com formato previsível.",
@@ -398,13 +403,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
-          title: "O resumo omite a nova data",
+          heading: "Exemplo sintético",
+          title: "O resumo gerado omite a nova data",
           steps: [
-            "Imagine um documento de várias páginas cuja principal alteração é a mudança de uma data. Quem revisa identifica a nova data no original e a inclui em um resumo manual.",
-            "O resumo gerado menciona a alteração de passagem ou a omite. A comparação verifica se a nova data está clara para quem precisa ler a atualização rapidamente.",
+            "Um aviso fictício transfere um compromisso de terça para quinta-feira. Quem revisa inclui quinta-feira no resumo escrito de forma independente.",
+            "O modelo diz apenas que a data mudou. Quem revisa sinaliza a omissão, confere o original e inclui quinta-feira na atualização. Isso dá à equipe uma verificação concreta para o próximo ajuste nas instruções ou no contexto.",
           ],
           boundary:
-            "O exemplo verifica se a atualização preserva a informação específica de que a pessoa precisa para agir.",
+            "O exemplo fictício ilustra como a equipe comparava e corrigia resumos. O caso não registra uma omissão específica em produção.",
         },
         evidence:
           "As comparações por amostragem orientaram os ajustes nos resumos. Elas não mediram a redução da leitura manual nem estabeleceram a precisão em todo o conjunto de documentos.",
@@ -423,9 +429,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Dispatch needed to reach staff already on shift, on duty, and available. The system also needed a record of who accepted the work and how it progressed after acceptance.",
         contribution:
-          "I made the main architecture decisions and planned the work with the tech lead. I took part in technical reviews and advised the squad as it implemented the system.",
+          "I decided how request state and live updates would fit together, planned with the tech lead, and reviewed technical work. The squad implemented the field app and dashboard workflows.",
         outcome:
-          "The mobile app reached the app stores. Day-to-day adoption fell short of what the team had intended.",
+          "The team published the mobile app to the stores. Day-to-day adoption remained below expectations.",
+        flowLabels: {
+          title: "Request lifecycle",
+          before: "Opening and routing",
+          after: "Assignment and follow-through",
+        },
         before: [
           "When a requester opens a request, their location gives the operator a place to go.",
           "The request stays in an awaiting-acceptance state while eligible operators receive it. Seeing the location gives an operator context for accepting the work.",
@@ -456,7 +467,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
             "This example illustrates the states an operations user can distinguish. It does not establish how the system handled simultaneous acceptances, interrupted connections, or background location updates.",
         },
         evidence:
-          "The store release and limited adoption describe how far the rollout went. This case provides no measurements of update latency, availability, or field performance.",
+          "The release and limited adoption are historical observations. The workflow shows the states the dashboard could represent. There are no published measurements of update latency, availability, or field performance.",
       },
       "pt-br": {
         title: "Operações de Campo em Tempo Real",
@@ -467,9 +478,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Os chamados precisavam chegar a profissionais em turno, em serviço e disponíveis. O sistema também precisava registrar quem assumiu o chamado e como o atendimento avançou depois do aceite.",
         contribution:
-          "Tomei as principais decisões de arquitetura e planejei o trabalho com a liderança técnica. Participei das revisões e orientei a equipe de desenvolvimento durante a implementação.",
+          "Decidi como o estado do chamado e as atualizações em tempo real se integrariam, planejei com a liderança técnica e participei das revisões. A equipe implementou os fluxos do aplicativo de campo e do painel.",
         outcome:
-          "O aplicativo foi publicado nas lojas. O uso no dia a dia ficou abaixo do que a equipe esperava.",
+          "A equipe publicou o aplicativo nas lojas. O uso no dia a dia ficou abaixo do esperado.",
+        flowLabels: {
+          title: "Ciclo do chamado",
+          before: "Abertura e encaminhamento",
+          after: "Atribuição e acompanhamento",
+        },
         before: [
           "Quando alguém abre um chamado, a localização da pessoa solicitante indica onde o atendimento precisa acontecer.",
           "Enquanto os profissionais elegíveis recebem o chamado, ele fica aguardando aceite. Quem vê a localização tem mais contexto para decidir se assume o trabalho.",
@@ -500,7 +516,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
             "O exemplo mostra os estados que a operação consegue distinguir. Ele não demonstra como o sistema lidava com aceites simultâneos, interrupções de conexão ou atualizações de localização em segundo plano.",
         },
         evidence:
-          "A publicação e a adoção limitada mostram até onde a implantação avançou. O caso não apresenta medições de tempo de atualização, disponibilidade ou desempenho em campo.",
+          "A publicação e a adoção limitada são observações históricas. O fluxo mostra os estados que o painel podia representar. Não há medições públicas de tempo de atualização, disponibilidade ou desempenho em campo.",
       },
     },
   },
@@ -518,7 +534,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         contribution:
           "I set technical direction, worked with the tech lead on delivery planning, and mediated competing requests as I tried to stabilize the release scope. The squad built the product.",
         outcome:
-          "The squad shipped an MVP to the app stores. It was not accepted as the final delivery, and adoption did not follow.",
+          "The squad published an MVP to the app stores. The release never received final acceptance, and adoption did not follow.",
         before: [
           "Community, course progress, and commerce each brought their own requirements to the first release.",
           "As stakeholders revisited which capabilities were essential, the scope changed without a single decision-maker who could settle what would count as accepted.",
@@ -528,6 +544,13 @@ export const professionalCases: readonly ProfessionalCase[] = [
           "Publication completed a release step. Acceptance of the delivered scope remained unresolved.",
         ],
         decisions: [
+          {
+            title: "Keep the team working toward a store release",
+            explanation:
+              "I chose to replan with the tech lead and mediate competing requests as the release scope shifted. The squad continued toward a publishable MVP while the decision about who could accept the delivery remained open.",
+          },
+        ],
+        retrospective: [
           {
             title: "Start with a single journey and agree on who can accept it",
             explanation:
@@ -562,7 +585,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         contribution:
           "Defini a direção técnica, planejei a entrega com a liderança técnica e mediei pedidos com prioridades diferentes para tentar estabilizar o escopo. A equipe de desenvolvimento implementou o produto.",
         outcome:
-          "A equipe publicou um MVP nas lojas de aplicativos. A versão não foi aceita como entrega final, e a adoção não aconteceu.",
+          "A equipe publicou um MVP nas lojas de aplicativos. A versão não recebeu aceite final, e a adoção não aconteceu.",
         before: [
           "Comunidade, progresso nos cursos e comércio traziam requisitos próprios para a primeira versão.",
           "À medida que as pessoas envolvidas reviam quais recursos eram essenciais, o escopo mudava sem que alguém pudesse decidir o que seria suficiente para o aceite.",
@@ -572,6 +595,13 @@ export const professionalCases: readonly ProfessionalCase[] = [
           "A publicação concluiu uma etapa do lançamento. O aceite do escopo entregue continuou em aberto.",
         ],
         decisions: [
+          {
+            title: "Manter o trabalho voltado à publicação nas lojas",
+            explanation:
+              "Optei por replanejar a entrega com a liderança técnica e mediar pedidos concorrentes à medida que o escopo mudava. A equipe seguiu em direção a um MVP publicável enquanto a decisão sobre quem podia aceitar a entrega seguia em aberto.",
+          },
+        ],
+        retrospective: [
           {
             title: "Começar com uma jornada e definir quem pode aceitá-la",
             explanation:
