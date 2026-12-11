@@ -701,6 +701,7 @@ export const ptBr = {
       backHome: "Voltar ao início",
     },
     sideProjectPage: {
+      experiment: "Experimento",
       fallbackTitle: "Evidências de engenharia",
       back: "Voltar às evidências de engenharia",
     },

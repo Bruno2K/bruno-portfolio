@@ -25,7 +25,9 @@ export async function generateMetadata({
   const project = dictionary.sideProjects.find((item) => item.slug === slug);
   if (!project) return { title: dictionary.ui.sideProjectPage.fallbackTitle };
   return createLocalizedPageMetadata({
-    title: project.title,
+    title: project.href.startsWith("/")
+      ? `${project.title} (${dictionary.ui.sideProjectPage.experiment})`
+      : project.title,
     description: project.description,
     path: `/side-projects/${project.slug}`,
     locale,

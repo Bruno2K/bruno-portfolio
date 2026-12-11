@@ -158,6 +158,7 @@ export const en = {
       backHome: "Back to Home",
     },
     sideProjectPage: {
+      experiment: "Experiment",
       fallbackTitle: "Engineering evidence",
       back: "Back to engineering evidence",
     },
