@@ -44,6 +44,19 @@ export default async function CasePage({ params }: CasePageProps) {
   const { ui } = getDictionary(locale);
   const labels = ui.experiencePage;
   const details = caseStudy.copy[locale];
+  const flow = details.flowLabels ?? labels;
+  const decisionSections = [
+    {
+      heading: details.retrospective ? labels.historicalDecision : labels.decisions,
+      decisions: details.decisions,
+    },
+  ];
+  if (details.retrospective) {
+    decisionSections.push({
+      heading: labels.retrospective,
+      decisions: details.retrospective,
+    });
+  }
   const next =
     professionalCases[
       (professionalCases.indexOf(caseStudy) + 1) % professionalCases.length
@@ -82,11 +95,11 @@ export default async function CasePage({ params }: CasePageProps) {
           </section>
 
           <section className="border-line border-t pt-8">
-            <h2 className="text-h3">{labels.flow}</h2>
+            <h2 className="text-h3">{details.flowLabels?.title ?? labels.flow}</h2>
             <div className="mid:grid-cols-2 mt-6 grid gap-6">
               {[
-                { title: labels.before, steps: details.before },
-                { title: labels.after, steps: details.after },
+                { title: flow.before, steps: details.before },
+                { title: flow.after, steps: details.after },
               ].map(({ title, steps }) => (
                 <div
                   key={title}
@@ -103,17 +116,19 @@ export default async function CasePage({ params }: CasePageProps) {
             </div>
           </section>
 
-          <section className="border-line border-t pt-8">
-            <h2 className="text-h3">{labels.decisions}</h2>
-            <div className="mt-6 grid gap-6">
-              {details.decisions.map(({ title, explanation }) => (
-                <div key={title}>
-                  <h3 className="text-h4">{title}</h3>
-                  <p className="text-body mt-3">{explanation}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          {decisionSections.map(({ heading, decisions }) => (
+            <section key={heading} className="border-line border-t pt-8">
+              <h2 className="text-h3">{heading}</h2>
+              <div className="mt-6 grid gap-6">
+                {decisions.map(({ title, explanation }) => (
+                  <div key={title}>
+                    <h3 className="text-h4">{title}</h3>
+                    <p className="text-body mt-3">{explanation}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
 
           <section
             id="failure-scenario"

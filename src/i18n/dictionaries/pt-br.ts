@@ -686,6 +686,8 @@ export const ptBr = {
       flow: "Como o fluxo mudou",
       before: "Antes",
       after: "Depois",
+      historicalDecision: "Decisão na época",
+      retrospective: "O que eu faria diferente",
       decisions: "Decisões de engenharia",
       failure: "Cenário ilustrativo de falha",
       evidence: "Evidências e limites",

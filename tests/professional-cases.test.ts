@@ -40,7 +40,13 @@ test("professional cases keep stable, unique slugs and complete copy for both lo
       assert.ok(title && summary && introduction && evidence);
       assert.ok(problem && contribution && outcome);
       assert.ok(before.length && after.length);
-      assert.ok(decisions.length >= 2);
+      if (slug === "mvp-scope-leadership") {
+        assert.ok(decisions.length >= 1);
+        assert.ok(copy[locale].retrospective?.length === 2);
+      } else {
+        assert.ok(decisions.length >= 2);
+        assert.equal(copy[locale].retrospective, undefined);
+      }
       assert.ok(failure.steps.length && failure.boundary);
     }
     assert.notEqual(copy.en.summary, copy["pt-br"].summary);

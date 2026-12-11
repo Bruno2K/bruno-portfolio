@@ -14,7 +14,9 @@ type CaseDetails = {
   outcome: string;
   before: readonly string[];
   after: readonly string[];
-  decisions: readonly [CaseDecision, CaseDecision, ...CaseDecision[]];
+  flowLabels?: { title: string; before: string; after: string };
+  decisions: readonly [CaseDecision, ...CaseDecision[]];
+  retrospective?: readonly [CaseDecision, ...CaseDecision[]];
   failure: { heading?: string; title: string; steps: readonly string[]; boundary: string };
   evidence: string;
 };
@@ -328,9 +330,9 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Optical character recognition (OCR) and fixed extraction rules worked for regular fields. A concise update about a change in the body of a document called for a different approach.",
         contribution:
-          "As a technical manager, I set and reviewed the architectural direction with the tech lead. I supported code reviews and advised on the use of AI and on production issues. The engineering team implemented and operated the pipeline.",
+          "I set the architectural direction with the tech lead, reviewed code, and advised on model use and production issues. The engineering team implemented and operated the pipeline. Operations staff ran the comparison reviews.",
         outcome:
-          "Legal staff used the pipeline in production for preliminary review, reducing the amount of routine manual reading they had to do.",
+          "Legal staff used the structured fields and summaries in production for preliminary review. The team moved from intensive sample comparison to lighter review with monitoring.",
         before: [
           "Scheduled jobs collected documents for processing.",
           "OCR made scanned text available to deterministic rules, which were useful for extracting fields with a predictable format.",
@@ -354,13 +356,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
-          title: "A summary omits a rescheduled date",
+          heading: "Synthetic example",
+          title: "A generated summary omits the new date",
           steps: [
-            "Imagine a multi-page document whose main change is a date being moved. A reviewer identifies the revised date in the original and includes it in a short manual summary.",
-            "The generated summary mentions the rescheduling in passing or leaves it out. The comparison checks whether the new date comes through clearly enough for someone scanning the update.",
+            "A fictional notice moves an appointment from Tuesday to Thursday. The reviewer’s independent summary includes Thursday.",
+            "The model says only that the appointment moved. The reviewer flags the omission, checks the source, and adds Thursday to the update. This gives the team a concrete check for the next prompt or context revision.",
           ],
           boundary:
-            "This example tests whether the update preserves the specific change a reviewer would need to act on.",
+            "This fictional example illustrates the comparison and correction mechanism. The case records no specific production omission.",
         },
         evidence:
           "The sample comparisons guided revisions to the summaries. They did not measure how much reading the pipeline saved or establish accuracy across all documents.",
@@ -374,9 +377,9 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "O reconhecimento óptico de caracteres (OCR) e as regras fixas de extração funcionavam para campos regulares. Resumir uma alteração no corpo de um documento exigia outra abordagem.",
         contribution:
-          "Na gestão técnica, defini as linhas gerais da arquitetura e revisei as decisões com a liderança técnica. Apoiei revisões de código e orientei a equipe sobre o uso de IA e questões de produção. A equipe de engenharia implementou e operou o pipeline.",
+          "Defini a direção da arquitetura com a liderança técnica, revisei código e orientei a equipe sobre o uso do modelo e questões de produção. A engenharia implementou e operou o pipeline. A equipe de operações conduziu as comparações.",
         outcome:
-          "A equipe jurídica passou a usar o pipeline em produção na análise preliminar, o que reduziu a leitura manual de rotina.",
+          "A equipe jurídica usou os campos estruturados e os resumos em produção para a análise preliminar. A equipe passou da comparação intensiva por amostragem para uma revisão mais leve, com monitoramento.",
         before: [
           "Rotinas agendadas coletavam os documentos para processamento.",
           "O OCR disponibilizava o texto digitalizado para regras determinísticas, úteis para extrair campos com formato previsível.",
@@ -400,13 +403,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
           },
         ],
         failure: {
-          title: "O resumo omite a nova data",
+          heading: "Exemplo sintético",
+          title: "O resumo gerado omite a nova data",
           steps: [
-            "Imagine um documento de várias páginas cuja principal alteração é a mudança de uma data. Quem revisa identifica a nova data no original e a inclui em um resumo manual.",
-            "O resumo gerado menciona a alteração de passagem ou a omite. A comparação verifica se a nova data está clara para quem precisa ler a atualização rapidamente.",
+            "Um aviso fictício transfere um compromisso de terça para quinta-feira. Quem revisa inclui quinta-feira no resumo escrito de forma independente.",
+            "O modelo diz apenas que a data mudou. Quem revisa sinaliza a omissão, confere o original e inclui quinta-feira na atualização. Isso dá à equipe uma verificação concreta para o próximo ajuste nas instruções ou no contexto.",
           ],
           boundary:
-            "O exemplo verifica se a atualização preserva a informação específica de que a pessoa precisa para agir.",
+            "O exemplo fictício ilustra como a equipe comparava e corrigia resumos. O caso não registra uma omissão específica em produção.",
         },
         evidence:
           "As comparações por amostragem orientaram os ajustes nos resumos. Elas não mediram a redução da leitura manual nem estabeleceram a precisão em todo o conjunto de documentos.",
@@ -425,9 +429,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Dispatch needed to reach staff already on shift, on duty, and available. The system also needed a record of who accepted the work and how it progressed after acceptance.",
         contribution:
-          "I made the main architecture decisions and planned the work with the tech lead. I took part in technical reviews and advised the squad as it implemented the system.",
+          "I decided how request state and live updates would fit together, planned with the tech lead, and reviewed technical work. The squad implemented the field app and dashboard workflows.",
         outcome:
-          "The mobile app reached the app stores. Day-to-day adoption fell short of what the team had intended.",
+          "The team published the mobile app to the stores. Day-to-day adoption remained below expectations.",
+        flowLabels: {
+          title: "Request lifecycle",
+          before: "Opening and routing",
+          after: "Assignment and follow-through",
+        },
         before: [
           "When a requester opens a request, their location gives the operator a place to go.",
           "The request stays in an awaiting-acceptance state while eligible operators receive it. Seeing the location gives an operator context for accepting the work.",
@@ -458,7 +467,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
             "This example illustrates the states an operations user can distinguish. It does not establish how the system handled simultaneous acceptances, interrupted connections, or background location updates.",
         },
         evidence:
-          "The store release and limited adoption describe how far the rollout went. This case provides no measurements of update latency, availability, or field performance.",
+          "The release and limited adoption are historical observations. The workflow shows the states the dashboard could represent. There are no published measurements of update latency, availability, or field performance.",
       },
       "pt-br": {
         title: "Operações de Campo em Tempo Real",
@@ -469,9 +478,14 @@ export const professionalCases: readonly ProfessionalCase[] = [
         problem:
           "Os chamados precisavam chegar a profissionais em turno, em serviço e disponíveis. O sistema também precisava registrar quem assumiu o chamado e como o atendimento avançou depois do aceite.",
         contribution:
-          "Tomei as principais decisões de arquitetura e planejei o trabalho com a liderança técnica. Participei das revisões e orientei a equipe de desenvolvimento durante a implementação.",
+          "Decidi como o estado do chamado e as atualizações em tempo real se integrariam, planejei com a liderança técnica e participei das revisões. A equipe implementou os fluxos do aplicativo de campo e do painel.",
         outcome:
-          "O aplicativo foi publicado nas lojas. O uso no dia a dia ficou abaixo do que a equipe esperava.",
+          "A equipe publicou o aplicativo nas lojas. O uso no dia a dia ficou abaixo do esperado.",
+        flowLabels: {
+          title: "Ciclo do chamado",
+          before: "Abertura e encaminhamento",
+          after: "Atribuição e acompanhamento",
+        },
         before: [
           "Quando alguém abre um chamado, a localização da pessoa solicitante indica onde o atendimento precisa acontecer.",
           "Enquanto os profissionais elegíveis recebem o chamado, ele fica aguardando aceite. Quem vê a localização tem mais contexto para decidir se assume o trabalho.",
@@ -502,7 +516,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
             "O exemplo mostra os estados que a operação consegue distinguir. Ele não demonstra como o sistema lidava com aceites simultâneos, interrupções de conexão ou atualizações de localização em segundo plano.",
         },
         evidence:
-          "A publicação e a adoção limitada mostram até onde a implantação avançou. O caso não apresenta medições de tempo de atualização, disponibilidade ou desempenho em campo.",
+          "A publicação e a adoção limitada são observações históricas. O fluxo mostra os estados que o painel podia representar. Não há medições públicas de tempo de atualização, disponibilidade ou desempenho em campo.",
       },
     },
   },
@@ -520,7 +534,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         contribution:
           "I set technical direction, worked with the tech lead on delivery planning, and mediated competing requests as I tried to stabilize the release scope. The squad built the product.",
         outcome:
-          "The squad shipped an MVP to the app stores. It was not accepted as the final delivery, and adoption did not follow.",
+          "The squad published an MVP to the app stores. The release never received final acceptance, and adoption did not follow.",
         before: [
           "Community, course progress, and commerce each brought their own requirements to the first release.",
           "As stakeholders revisited which capabilities were essential, the scope changed without a single decision-maker who could settle what would count as accepted.",
@@ -530,6 +544,13 @@ export const professionalCases: readonly ProfessionalCase[] = [
           "Publication completed a release step. Acceptance of the delivered scope remained unresolved.",
         ],
         decisions: [
+          {
+            title: "Keep the team working toward a store release",
+            explanation:
+              "I chose to replan with the tech lead and mediate competing requests as the release scope shifted. The squad continued toward a publishable MVP while the decision about who could accept the delivery remained open.",
+          },
+        ],
+        retrospective: [
           {
             title: "Start with a single journey and agree on who can accept it",
             explanation:
@@ -564,7 +585,7 @@ export const professionalCases: readonly ProfessionalCase[] = [
         contribution:
           "Defini a direção técnica, planejei a entrega com a liderança técnica e mediei pedidos com prioridades diferentes para tentar estabilizar o escopo. A equipe de desenvolvimento implementou o produto.",
         outcome:
-          "A equipe publicou um MVP nas lojas de aplicativos. A versão não foi aceita como entrega final, e a adoção não aconteceu.",
+          "A equipe publicou um MVP nas lojas de aplicativos. A versão não recebeu aceite final, e a adoção não aconteceu.",
         before: [
           "Comunidade, progresso nos cursos e comércio traziam requisitos próprios para a primeira versão.",
           "À medida que as pessoas envolvidas reviam quais recursos eram essenciais, o escopo mudava sem que alguém pudesse decidir o que seria suficiente para o aceite.",
@@ -574,6 +595,13 @@ export const professionalCases: readonly ProfessionalCase[] = [
           "A publicação concluiu uma etapa do lançamento. O aceite do escopo entregue continuou em aberto.",
         ],
         decisions: [
+          {
+            title: "Manter o trabalho voltado à publicação nas lojas",
+            explanation:
+              "Optei por replanejar a entrega com a liderança técnica e mediar pedidos concorrentes à medida que o escopo mudava. A equipe seguiu em direção a um MVP publicável enquanto a decisão sobre quem podia aceitar a entrega seguia em aberto.",
+          },
+        ],
+        retrospective: [
           {
             title: "Começar com uma jornada e definir quem pode aceitá-la",
             explanation:

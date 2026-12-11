@@ -115,6 +115,8 @@ export const en = {
       flow: "How the workflow changed",
       before: "Before",
       after: "After",
+      historicalDecision: "Decision at the time",
+      retrospective: "What I’d change",
       decisions: "Engineering decisions",
       failure: "Illustrative failure scenario",
       evidence: "Evidence and limitations",
