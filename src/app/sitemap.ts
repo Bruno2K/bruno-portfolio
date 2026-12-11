@@ -19,8 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectPaths,
     ...evidencePaths,
   ]);
-  const servicesUrl = getLocalizedCanonicalUrl("pt-br", servicesPath);
-  if (servicesUrl) entries.push({ url: servicesUrl });
+  entries.push({ url: getLocalizedCanonicalUrl("pt-br", servicesPath) });
 
   return entries;
 }

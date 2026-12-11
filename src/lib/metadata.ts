@@ -3,16 +3,14 @@ import { site } from "../content/site.ts";
 import type { Locale } from "../i18n/config.ts";
 import { localizePath } from "../i18n/routing.ts";
 
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const publicSiteUrl = "https://portfolio.brunoalgumacoisa.com";
 
-function resolveSiteUrl() {
-  if (!configuredSiteUrl) {
-    return undefined;
-  }
-
-  const url = new URL(configuredSiteUrl);
+function resolveSiteUrl(value: string) {
+  const url = new URL(value);
   if (
     url.protocol !== "https:" ||
+    url.username ||
+    url.password ||
     url.pathname !== "/" ||
     url.search ||
     url.hash
@@ -25,14 +23,14 @@ function resolveSiteUrl() {
   return url;
 }
 
-export const siteUrl = resolveSiteUrl();
+export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || publicSiteUrl);
 
 export function getCanonicalUrl(path: string) {
-  return siteUrl ? new URL(path, siteUrl).toString() : undefined;
+  return new URL(path, siteUrl).toString();
 }
 
 export function getLocalizedCanonicalUrl(locale: Locale, path: string) {
-  return getCanonicalUrl(localizePath(locale, path));
+  return getCanonicalUrl(path === "/" ? `/${locale}` : localizePath(locale, path));
 }
 
 type PageMetadata = {
@@ -52,7 +50,7 @@ export function createPageMetadata({
   return {
     title,
     description,
-    alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title: socialTitle,
       description,
