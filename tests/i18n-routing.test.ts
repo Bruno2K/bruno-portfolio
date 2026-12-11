@@ -80,6 +80,10 @@ test("switching from Portuguese-only services opens the English home", () => {
 
 test("home bookmarks and the selected work action survive locale switching", () => {
   assert.equal(selectedWorkAnchor, "projects");
+  assert.equal(
+    getLanguageSwitchPath("pt-br", "/en?ref=screen?round=1#projects"),
+    "/pt-br?ref=screen?round=1#projects",
+  );
   for (const anchor of [
     "top",
     selectedWorkAnchor,
@@ -87,6 +91,6 @@ test("home bookmarks and the selected work action survive locale switching", () 
     "about",
     "experience",
   ]) {
-    assert.equal(getLanguageSwitchPath("pt-br", `/en#${anchor}`), `/pt-br/#${anchor}`);
+    assert.equal(getLanguageSwitchPath("pt-br", `/en#${anchor}`), `/pt-br#${anchor}`);
   }
 });

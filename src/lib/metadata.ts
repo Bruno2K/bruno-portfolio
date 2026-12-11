@@ -31,7 +31,7 @@ export function getCanonicalUrl(path: string) {
 }
 
 export function getLocalizedCanonicalUrl(locale: Locale, path: string) {
-  return getCanonicalUrl(path === "/" ? `/${locale}` : localizePath(locale, path));
+  return getCanonicalUrl(localizePath(locale, path));
 }
 
 type PageMetadata = {

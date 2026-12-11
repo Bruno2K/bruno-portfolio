@@ -109,7 +109,8 @@ export function localizePath(locale: Locale, path: string): string {
   const suffix = suffixStart === -1 ? "" : path.slice(suffixStart);
   const normalizedPathname = pathname.startsWith("/") ? pathname : `/${pathname}`;
 
-  return `/${locale}${stripLocale(normalizedPathname)}${suffix}`;
+  const unlocalizedPath = stripLocale(normalizedPathname);
+  return `/${locale}${unlocalizedPath === "/" ? "" : unlocalizedPath}${suffix}`;
 }
 
 export function getLanguageSwitchPath(locale: Locale, currentLocation: string): string {
