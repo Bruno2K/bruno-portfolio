@@ -122,7 +122,7 @@ test("HTML language values match the semantic locales", () => {
 });
 
 test("social image alt text follows the route locale", async () => {
-  const { getSocialImageAlt } = await import("../src/i18n/seo.ts");
+  const { getSocialImageAlt } = await import("../src/lib/metadata.ts");
 
   assert.equal(
     getSocialImageAlt("en"),

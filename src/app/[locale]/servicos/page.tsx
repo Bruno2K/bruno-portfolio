@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { services } from "@/content/services";
 import { localizePath, servicesPath } from "@/i18n/routing";
-import { createPageMetadata } from "@/lib/metadata";
+import { getDictionary } from "@/i18n/dictionaries";
+import { createLocalizedPageMetadata } from "@/lib/metadata";
 
 type ServicesPageProps = { params: Promise<{ locale: string }> };
 
@@ -14,17 +15,16 @@ export async function generateMetadata({ params }: ServicesPageProps): Promise<M
   const { locale } = await params;
   if (locale !== "pt-br") return {};
 
-  const metadata = createPageMetadata({
+  const { site } = getDictionary(locale);
+  return createLocalizedPageMetadata({
     title: services.title,
     description: services.description,
-    path: localizePath(locale, servicesPath),
+    path: servicesPath,
+    locale,
+    siteName: site.name,
+    defaultTitle: site.ogTitle,
+    translated: false,
   });
-
-  return {
-    ...metadata,
-    alternates: metadata.alternates ?? {},
-    openGraph: { ...metadata.openGraph, locale: "pt_BR" },
-  };
 }
 
 export default async function ServicesPage({ params }: ServicesPageProps) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "../content/site.ts";
 import type { Locale } from "../i18n/config.ts";
+import { ptBr } from "../i18n/dictionaries/pt-br.ts";
 import { localizePath } from "../i18n/routing.ts";
 
 const publicSiteUrl = "https://portfolio.brunoalgumacoisa.com";
@@ -39,37 +40,15 @@ type PageMetadata = {
   path: string;
 };
 
-export function createPageMetadata({
-  title,
-  description,
-  path,
-}: PageMetadata): Metadata {
-  const canonicalUrl = getCanonicalUrl(path);
-  const socialTitle = title === site.ogTitle ? title : `${title} · ${site.name}`;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: canonicalUrl },
-    openGraph: {
-      title: socialTitle,
-      description,
-      type: "website",
-      siteName: site.name,
-      url: canonicalUrl,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description,
-    },
-  };
+export function getSocialImageAlt(locale: string) {
+  return locale === "pt-br" ? ptBr.site.ogImageAlt : site.ogImageAlt;
 }
 
 type LocalizedPageMetadata = PageMetadata & {
   locale: Locale;
   siteName: string;
   defaultTitle: string;
+  translated?: boolean;
 };
 
 export function createLocalizedPageMetadata({
@@ -79,23 +58,24 @@ export function createLocalizedPageMetadata({
   locale,
   siteName,
   defaultTitle,
+  translated = true,
 }: LocalizedPageMetadata): Metadata {
   const canonicalUrl = getLocalizedCanonicalUrl(locale, path);
-  const englishUrl = getLocalizedCanonicalUrl("en", path);
-  const portugueseUrl = getLocalizedCanonicalUrl("pt-br", path);
-  const defaultUrl = getCanonicalUrl(path === "/" ? "/" : path);
   const socialTitle = title === defaultTitle ? title : `${title} · ${siteName}`;
+  const image = { width: 1200, height: 630, alt: getSocialImageAlt(locale) };
 
   return {
     title,
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        en: englishUrl,
-        "pt-BR": portugueseUrl,
-        "x-default": defaultUrl,
-      },
+      languages: translated
+        ? {
+            en: getLocalizedCanonicalUrl("en", path),
+            "pt-BR": getLocalizedCanonicalUrl("pt-br", path),
+            "x-default": getCanonicalUrl(path),
+          }
+        : undefined,
     },
     openGraph: {
       title: socialTitle,
@@ -103,11 +83,13 @@ export function createLocalizedPageMetadata({
       type: "website",
       siteName,
       locale: locale === "pt-br" ? "pt_BR" : "en_US",
-      alternateLocale: locale === "pt-br" ? ["en_US"] : ["pt_BR"],
+      alternateLocale: translated ? (locale === "pt-br" ? "en_US" : "pt_BR") : undefined,
+      images: [{ ...image, url: getLocalizedCanonicalUrl(locale, "/opengraph-image/default"), type: "image/png" }],
       url: canonicalUrl,
     },
     twitter: {
       card: "summary_large_image",
+      images: [{ ...image, url: getLocalizedCanonicalUrl(locale, "/twitter-image/default") }],
       title: socialTitle,
       description,
     },
